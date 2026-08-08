@@ -87,6 +87,43 @@
     });
   }
 
+  const alphabetLetters = Object.freeze('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
+
+  function validateAbcBackup(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data) || data.version !== 1) return false;
+    if (!Array.isArray(data.completedLetters) || !Array.isArray(data.currentRunCompletedLetters)) return false;
+    const completedLetters = alphabetLetters.filter((letter) => data.completedLetters.includes(letter));
+    if (completedLetters.length !== data.completedLetters.length
+      || completedLetters.some((letter, index) => letter !== data.completedLetters[index])) return false;
+    const runLength = data.currentRunCompletedLetters.length;
+    if (runLength > 26 || data.currentRunCompletedLetters.some((letter, index) => letter !== alphabetLetters[index])) return false;
+    const expectedCurrentLevel = runLength === 26 ? 26 : runLength + 1;
+    const furthestCompleted = completedLetters.reduce(
+      (highest, letter) => Math.max(highest, alphabetLetters.indexOf(letter) + 1),
+      0,
+    );
+    const expectedHighest = Math.min(26, Math.max(1, furthestCompleted + (furthestCompleted < 26 ? 1 : 0)));
+    if (data.currentLevel !== expectedCurrentLevel || data.highestUnlockedLevel !== expectedHighest) return false;
+    if (!Number.isInteger(data.totalStars) || data.totalStars < 0
+      || !Number.isInteger(data.totalWrongAnswers) || data.totalWrongAnswers < 0
+      || typeof data.soundEnabled !== 'boolean'
+      || data.completedGame !== (runLength === 26)) return false;
+    if (!data.wrongAnswerCountByLetter || typeof data.wrongAnswerCountByLetter !== 'object'
+      || Array.isArray(data.wrongAnswerCountByLetter)) return false;
+    const wrongEntries = Object.entries(data.wrongAnswerCountByLetter);
+    if (wrongEntries.some(([letter, count]) => !alphabetLetters.includes(letter)
+      || !Number.isInteger(count) || count <= 0)) return false;
+    if (wrongEntries.reduce((sum, entry) => sum + entry[1], 0) !== data.totalWrongAnswers) return false;
+    if (data.pendingMilestone === null) return true;
+    if (!data.pendingMilestone || typeof data.pendingMilestone !== 'object' || Array.isArray(data.pendingMilestone)) return false;
+    const isMilestone = [5, 10, 15, 20, 26].includes(runLength);
+    const groupSize = runLength === 26 ? 6 : 5;
+    return isMilestone
+      && data.pendingMilestone.startLetter === alphabetLetters[runLength - groupSize]
+      && data.pendingMilestone.endLetter === alphabetLetters[runLength - 1]
+      && data.pendingMilestone.learnedCount === runLength;
+  }
+
   const CAT_GAME_CATALOG = Object.freeze([
     Object.freeze({
       id: 'cat-grid',
@@ -361,6 +398,40 @@
         './js/tutorial-page.js',
         './assets/game-covers/cat-zhuyin-treasure.webp',
         ...zhuyinQuestionAssets,
+      ]),
+    }),
+    Object.freeze({
+      id: 'abc-sound-adventure',
+      title: 'ABC 發音小冒險',
+      eyebrow: '英文字母 · 單人',
+      description: '看圖片、聽單字，找出正確的英文字母',
+      href: './games/abc-sound/index.html',
+      tutorialHref: './tutorials/abc-sound/index.html',
+      storageKey: 'abc-sound-adventure:v1',
+      validateBackup: validateAbcBackup,
+      cover: './assets/game-covers/abc-sound-adventure.svg',
+      levelCount: 26,
+      offline: true,
+      accent: '#f4776f',
+      offlineAssets: Object.freeze([
+        './games/abc-sound/index.html',
+        './games/abc-sound/css/app.css',
+        './games/abc-sound/js/levels.js',
+        './games/abc-sound/js/core.js',
+        './games/abc-sound/js/storage.js',
+        './games/abc-sound/js/speech.js',
+        './games/abc-sound/js/renderer.js',
+        './games/abc-sound/js/app.js',
+        './games/abc-sound/assets/igloo.svg',
+        './games/abc-sound/assets/x-ray.svg',
+        './games/abc-sound/tutorial.webm',
+        './games/cat-zhuyin-treasure/assets/mascot/cat-idle.webp',
+        './games/cat-zhuyin-treasure/assets/mascot/cat-happy.webp',
+        './games/cat-zhuyin-treasure/assets/mascot/cat-encourage.webp',
+        './tutorials/abc-sound/index.html',
+        './assets/tutorials/tutorial.css',
+        './js/tutorial-page.js',
+        './assets/game-covers/abc-sound-adventure.svg',
       ]),
     }),
   ]);

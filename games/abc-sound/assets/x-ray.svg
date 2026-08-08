@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-labelledby="title desc">
+  <title id="title">手部 X 光圖</title>
+  <desc id="desc">深藍色片子上的簡單白色手掌骨骼</desc>
+  <rect width="320" height="260" rx="34" fill="#174b72"/>
+  <rect x="26" y="22" width="268" height="216" rx="24" fill="#2879a4" stroke="#8ee2f1" stroke-width="6"/>
+  <g fill="none" stroke="#effcff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M154 208v-63M183 208v-68M124 205l8-65M211 196l-3-61M99 188l14-55"/>
+    <path d="M132 140 120 82M160 145V66M188 140l8-64M208 135l16-45M113 133 91 101"/>
+    <path d="M124 205c19 16 69 17 87-9"/>
+  </g>
+  <g fill="#f4bd4f"><circle cx="62" cy="58" r="7"/><circle cx="258" cy="198" r="6"/></g>
+</svg>

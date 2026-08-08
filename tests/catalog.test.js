@@ -6,6 +6,7 @@ const path = require('node:path');
 const test = require('node:test');
 const packs = require('../js/packs.js');
 const tripleConfig = require('../games/cat-triple-match/js/config.js');
+const AbcSoundCore = require('../games/abc-sound/js/core.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const catalogSource = fs.readFileSync(path.join(ROOT, 'js', 'game-catalog.js'), 'utf8');
@@ -17,7 +18,7 @@ const {
 
 test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () => {
   assert.equal(Array.isArray(CAT_GAME_CATALOG), true);
-  assert.equal(CAT_GAME_CATALOG.length, 8);
+  assert.equal(CAT_GAME_CATALOG.length, 9);
 
   const [game, secondGame, thirdGame] = CAT_GAME_CATALOG;
   assert.deepEqual(
@@ -134,6 +135,36 @@ test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () =>
       offline: true,
     },
   );
+  const ninthGame = CAT_GAME_CATALOG[8];
+  assert.deepEqual(
+    {
+      id: ninthGame.id,
+      title: ninthGame.title,
+      href: ninthGame.href,
+      tutorialHref: ninthGame.tutorialHref,
+      storageKey: ninthGame.storageKey,
+      levelCount: ninthGame.levelCount,
+      offline: ninthGame.offline,
+    },
+    {
+      id: 'abc-sound-adventure',
+      title: 'ABC 發音小冒險',
+      href: './games/abc-sound/index.html',
+      tutorialHref: './tutorials/abc-sound/index.html',
+      storageKey: 'abc-sound-adventure:v1',
+      levelCount: 26,
+      offline: true,
+    },
+  );
+  assert.equal(typeof ninthGame.validateBackup, 'function');
+  const validAbcBackup = AbcSoundCore.createDefaultProgress();
+  assert.equal(ninthGame.validateBackup(validAbcBackup), true);
+  assert.equal(ninthGame.validateBackup({ ...validAbcBackup, currentLevel: 27 }), false);
+  assert.equal(ninthGame.validateBackup({
+    ...validAbcBackup,
+    totalWrongAnswers: 1,
+    wrongAnswerCountByLetter: {},
+  }), false);
   const eighthGame = CAT_GAME_CATALOG[7];
   assert.deepEqual(
     {

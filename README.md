@@ -1,6 +1,6 @@
 # 遊戲小屋
 
-一個可安裝、可離線、可持續增加新遊戲的純 HTML／CSS／JavaScript 單機遊戲入口。目前收錄「貓咪方格」、「貓咪彩色連線」、「喵語分類接龍」、「貓咪鮮奶管線」、「貓咪收納大師」、「貓咪三層配對」、「貓咪快遞員」與「貓咪注音尋寶隊」；「貓咪方格」365 關、「貓咪三層配對」120 關，其餘遊戲各 100 關，不載入 CDN、外部字型或第三方套件。
+一個可安裝、可離線、可持續增加新遊戲的純 HTML／CSS／JavaScript 單機遊戲入口。目前收錄九款遊戲，包含適合 6～7 歲初學者的「ABC 發音小冒險」；「貓咪方格」365 關、「貓咪三層配對」120 關、ABC 遊戲 26 關，其餘大型遊戲各 100 關，不載入 CDN、外部字型或第三方套件。
 
 ## 開始遊玩
 
@@ -21,7 +21,7 @@
 
 ## 目前遊戲
 
-入口網站的每款遊戲名稱旁都有「教學影片」連結。八支影片皆使用繁體中文字幕、無旁白，並與遊戲一起加入離線快取。
+入口網站的每款遊戲名稱旁都有「教學影片」連結。九支影片皆使用繁體中文字幕、無旁白，並與遊戲一起加入離線快取。
 
 ### 貓咪方格
 
@@ -143,6 +143,39 @@
 
 內建 L001～L100，共五個學習階段、每階段 20 關；每 10 關另顯示一次進度成果。題庫包含 53 個本機 WebP 插圖詞彙，其餘複習題重用圖片或清楚圖示；所有資產均隨網站離線快取，不呼叫外部圖片或付費 API。
 
+### ABC 發音小冒險
+
+適合台灣國小一年級、約 6～7 歲的英文字母初學者。介面以繁體中文引導，英文內容使用瀏覽器 `SpeechSynthesis` 的英文語音：
+
+- 每關先看字母學習卡，可重複聽字母、單字與「A is for Apple.」完整句子。
+- 按「開始挑戰」後只保留圖片與單字語音，從兩張大型字母卡選答案。
+- 答錯不扣分、不揭露答案，可立即重試；連錯兩次會再播放一次單字。
+- 答對獲得一顆星星並解鎖圖鑑；每五個字母顯示一次鼓勵成果。
+- 支援數字鍵 1／2 作答、空白鍵播放單字、Enter 前往下一步及 Escape 關閉對話框。
+- A～Z 共 26 關；進度、星星、答錯統計、圖鑑與音效設定都保存在本機。
+
+固定字母與單字：
+
+| 字母 | 單字 | 中文 | 字母 | 單字 | 中文 |
+| --- | --- | --- | --- | --- | --- |
+| A a | Apple | 蘋果 | N n | Nest | 鳥巢 |
+| B b | Ball | 球 | O o | Octopus | 章魚 |
+| C c | Cat | 貓 | P p | Pig | 豬 |
+| D d | Dog | 狗 | Q q | Queen | 女王 |
+| E e | Egg | 蛋 | R r | Rabbit | 兔子 |
+| F f | Fish | 魚 | S s | Sun | 太陽 |
+| G g | Goat | 山羊 | T t | Tiger | 老虎 |
+| H h | Hat | 帽子 | U u | Umbrella | 雨傘 |
+| I i | Igloo | 冰屋 | V v | Van | 廂型車 |
+| J j | Juice | 果汁 | W w | Whale | 鯨魚 |
+| K k | Kite | 風箏 | X x | X-ray | X 光 |
+| L l | Lion | 獅子 | Y y | Yo-yo | 溜溜球 |
+| M m | Moon | 月亮 | Z z | Zebra | 斑馬 |
+
+ABC 題庫位於 `games/abc-sound/js/levels.js`。替換單字時須同步更新英文、中文、圖片、三種語音文字與干擾字母，並執行 `node --test games/abc-sound/tests/*.test.js`。題目預設使用大型 emoji，冰屋與 X 光使用 `games/abc-sound/assets/` 的本機 SVG；新增圖片必須使用本機相對路徑、提供繁體中文 `alt`，且不可在圖中直接放答案。
+
+若要加入真人錄音，可在關卡增加選用的 `audio.letter`、`audio.word`、`audio.sentence` 或 `audio.feedback` 本機相對路徑，並將音檔加入 catalog 的 `offlineAssets`。語音控制器會優先播放指定音檔，失敗或未提供時才回退至 `SpeechSynthesis`；不需要 API Key。
+
 ## 新增其他遊戲
 
 `js/game-catalog.js` 是入口卡片、路由與離線資源的單一資料來源。標準流程：
@@ -212,7 +245,7 @@ npm run build
 
 `npm run build` 是 GPT Sites 專用的零依賴靜態複製步驟，輸出至忽略版控的 `dist/`；直接雙擊 source `index.html` 不需要先建置。
 
-教學影片的可重現 Canvas 場景位於 `scripts/tutorial-videos/` 與各遊戲的產生腳本。分別產生八支 WebM 後放回各遊戲目錄，再執行：
+教學影片的可重現 Canvas 場景位於 `scripts/tutorial-videos/` 與各遊戲的產生腳本。分別產生九支 WebM 後放回各遊戲目錄，再執行：
 
 ```powershell
 npm run fix-tutorial-video-duration
@@ -234,6 +267,7 @@ npm run generate-levels
 - 貓咪鮮奶管線進度使用 `localStorage` key `cat-milk-pipes:v1`，包含逐關解鎖、最佳星級／步數／時間、設定、累計時間與未完成 rotation session。
 - 貓咪收納大師進度使用 `localStorage` key `cat-storage-master:v1`，包含逐關解鎖、最佳星級／步數／時間、設定、累計時間與未完成 placements session。
 - 貓咪注音尋寶隊進度使用 `localStorage` key `cat-zhuyin-treasure:v1`，包含目前關卡、小魚、裝飾、答題統計及待顯示里程碑。
+- ABC 發音小冒險進度使用 `localStorage` key `abc-sound-adventure:v1`，包含 `currentLevel`、`highestUnlockedLevel`、永久 `completedLetters`、本輪 `currentRunCompletedLetters`、`totalStars`、`totalWrongAnswers`、逐字母錯答統計、`soundEnabled`、完成狀態及待顯示里程碑；損壞欄位會由公開核心安全修復。
 - 入口會在 HTTPS 環境自動向瀏覽器申請 persistent storage，降低系統因容量壓力自動清除進度的機率。
 - 「備份進度」會將 catalog 宣告的全部遊戲進度匯出成單一 JSON；「還原進度」只接受目前 catalog 中 storage key 相符的遊戲，寫入失敗時會回復原值。
 - persistent storage 不能抵抗使用者清除網站資料；iPhone／iPad 的新主畫面圖示也可能使用獨立儲存空間，因此重新安裝前仍應保留備份檔。
@@ -253,6 +287,7 @@ npm run generate-levels
 - `games/cat-storage-master/`：貓咪收納大師獨立 runtime、100 關固定 Exact Cover 關卡、Solver、generator 與 review 頁。
 - `games/cat-triple-match/`：貓咪三層配對獨立 runtime、120 關固定三層配對關卡、Solver、generator 與 review 頁。
 - `games/cat-zhuyin-treasure/`：貓咪注音尋寶隊獨立 runtime、100 關固定題庫、本機插圖與進度狀態機。
+- `games/abc-sound/`：ABC 發音小冒險獨立 runtime、A～Z 固定題庫、英文語音控制器、本機 SVG、圖鑑與版本化進度。
 - `tutorials/*/index.html`、`games/*/tutorial.webm`：各遊戲的離線教學頁與影片。
 - `assets/tutorials/`、`scripts/tutorial-videos/`：共用教學頁樣式及可重現影片產製工具。
 - `styles.css`、`js/app.js`：貓咪方格 UI 與遊戲流程。

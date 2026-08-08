@@ -34,6 +34,9 @@
 - **單行道路（one-way edge）**：只允許 `from → to` 的相鄰可通行格連線；未標示的相鄰道路預設雙向。
 - **油量上限（fuel limit）**：單關允許的最大移動步數；`fuelUsed` 固定為 `path.length - 1`。
 - **唯一最短配送（unique shortest delivery）**：不讀保存答案的 Solver 找到的最佳步數路線剛好一條；較長合法路線不要求唯一。
+- **字母學習卡（learning card）**：《ABC 發音小冒險》中同時顯示大寫、小寫、固定單字、中文意思與三種英文語音操作的學習步驟。
+- **字母挑戰（letter challenge）**：《ABC 發音小冒險》中隱藏答案文字，只以圖片、單字語音及兩張字母卡進行的二選一作答步驟。
+- **字母圖鑑（alphabet collection）**：《ABC 發音小冒險》中永久保存已完成字母、允許重播語音的複習集合；重新作答不清除圖鑑。
 
 ## Public seams
 
