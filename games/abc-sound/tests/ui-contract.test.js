@@ -10,12 +10,12 @@ const read = (filename) => fs.readFileSync(path.join(root, filename), 'utf8');
 
 test('file runtime 使用本機傳統 script 且不依賴網路', () => {
   const html = read('index.html');
-  const runtime = [html, read('js/app.js'), read('js/core.js'), read('js/storage.js'), read('js/illustrations.js'), read('js/renderer.js'), read('js/speech.js')].join('\n');
+  const runtime = [html, read('js/app.js'), read('js/core.js'), read('js/storage.js'), read('js/renderer.js'), read('js/speech.js')].join('\n');
   assert.doesNotMatch(runtime, /type=["']module|(?:^|\s)(?:import|export)\s|fetch\s*\(|serviceWorker|https?:\/\//m);
   assert.match(html, /href="\.\.\/\.\.\/manifest\.webmanifest"/);
   assert.match(html, /data-service-worker="\.\.\/\.\.\/service-worker\.js"/);
   assert.match(html, /aria-live="polite"/);
-  assert.match(html, /js\/illustrations\.js/);
+  assert.doesNotMatch(html, /js\/illustrations\.js/);
 });
 
 test('首頁、學習、挑戰、圖鑑、里程碑與完成畫面都有公開 UI contract', () => {
@@ -54,15 +54,14 @@ test('語音、鍵盤、答題鎖定與注音遊戲一致風格契約存在', ()
   assert.match(css, /\.back-link[^}]*min-height:\s*48px/s);
 });
 
-test('26 張題目圖為同一套本機 inline SVG，圖鑑提供三種語音複習', () => {
-  const illustrations = require('../js/illustrations.js');
+test('26 張題目圖為本機 GPT WebP，圖鑑提供三種語音複習', () => {
   const renderer = require('../js/renderer.js');
   const levels = require('../js/levels.js');
-  assert.equal(illustrations.keys.length, 26);
+  assert.equal(new Set(levels.map((level) => level.image.value)).size, 26);
   for (const level of levels) {
-    const markup = illustrations.markup(level.image.value, level.image.alt);
-    assert.match(markup, /^<svg/);
-    assert.doesNotMatch(markup, /<text|https?:\/\//);
+    const imagePath = path.join(root, level.image.value.replace(/^\.\//, ''));
+    assert.equal(fs.existsSync(imagePath), true, imagePath);
+    assert.equal(fs.statSync(imagePath).size > 1_000, true, imagePath);
   }
   const collection = renderer.collectionMarkup(levels, {
     completedLetters: ['A'], soundEnabled: true,

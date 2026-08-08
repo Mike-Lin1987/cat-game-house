@@ -23,5 +23,5 @@ test('英文語音使用適合低年級兒童的慢速播放', () => {
   assert.equal(controller.speakWord({ wordSpeech: 'Apple' }), true);
   assert.equal(spoken.length, 1);
   assert.equal(spoken[0].lang, 'en-US');
-  assert.equal(spoken[0].rate, 0.65);
+  assert.equal(spoken[0].rate, 0.5);
 });

@@ -41,6 +41,11 @@
     'pencil', 'rain', 'rice', 'seven', 'sheep', 'shoe', 'star', 'table', 'tree', 'umbrella',
     'vegetables', 'water', 'wind',
   ].map((slug) => `./games/cat-zhuyin-treasure/assets/questions/${slug}.webp`));
+  const abcWordAssets = Object.freeze([
+    'apple', 'ball', 'cat', 'dog', 'egg', 'fish', 'goat', 'hat', 'igloo', 'juice',
+    'kite', 'lion', 'moon', 'nest', 'octopus', 'pig', 'queen', 'rabbit', 'sun', 'tiger',
+    'umbrella', 'van', 'whale', 'x-ray', 'yoyo', 'zebra',
+  ].map((slug) => `./games/abc-sound/assets/words/${slug}.webp`));
   const zhuyinAccessoryIds = Object.freeze([
     'hat', 'scarf', 'backpack', 'glasses', 'bow', 'crown', 'badge', 'cape', 'magnifier', 'compass',
     'binoculars', 'rain-boots', 'lantern', 'map-pouch', 'flower-garland', 'sailor-cap', 'feather',
@@ -418,7 +423,6 @@
         './games/abc-sound/js/core.js',
         './games/abc-sound/js/storage.js',
         './games/abc-sound/js/speech.js',
-        './games/abc-sound/js/illustrations.js',
         './games/abc-sound/js/renderer.js',
         './games/abc-sound/js/app.js',
         './games/abc-sound/tutorial.webm',
@@ -429,6 +433,7 @@
         './assets/tutorials/tutorial.css',
         './js/tutorial-page.js',
         './assets/game-covers/abc-sound-adventure.svg',
+        ...abcWordAssets,
       ]),
     }),
   ]);

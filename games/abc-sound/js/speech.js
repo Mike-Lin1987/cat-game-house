@@ -39,7 +39,7 @@
       synth.cancel();
       const utterance = new Utterance(text);
       utterance.lang = 'en-US';
-      utterance.rate = 0.65;
+      utterance.rate = 0.5;
       utterance.pitch = 1;
       utterance.volume = 1;
       utterance.voice = voices.find((voice) => voice.lang === 'en-US')

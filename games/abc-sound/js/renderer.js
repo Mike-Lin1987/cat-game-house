@@ -1,11 +1,8 @@
 (function (root, factory) {
-  const illustrations = typeof module === 'object' && module.exports
-    ? require('./illustrations.js')
-    : root.AbcSoundIllustrations;
-  const api = factory(illustrations);
+  const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.AbcSoundRenderer = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (illustrations) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
   const MASCOT_ROOT = '../cat-zhuyin-treasure/assets/mascot';
@@ -32,7 +29,7 @@
   }
 
   function pictureMarkup(level, buttonAction) {
-    const content = illustrations.markup(level.image.value, level.image.alt);
+    const content = `<img src="${level.image.value}" alt="${level.image.alt}">`;
     return buttonAction
       ? `<button class="picture-card" type="button" data-action="${buttonAction}" aria-label="播放英文單字">${content}</button>`
       : `<div class="picture-card">${content}</div>`;
@@ -129,7 +126,7 @@
           }
           return `<div class="alphabet-card is-unlocked" aria-label="複習 ${level.letter} ${level.word}">
             <span class="alphabet-letter">${level.letter} ${level.lowercase}</span>
-            <span class="collection-illustration" aria-hidden="true">${illustrations.markup(level.image.value, '')}</span>
+            <span class="collection-illustration" aria-hidden="true"><img src="${level.image.value}" alt=""></span>
             <strong lang="en">${level.word}</strong>
             <span class="review-controls" aria-label="${level.letter} 三種朗讀">
               <button type="button" data-review-letter="${level.letter}" data-review-kind="letter" aria-label="朗讀字母 ${level.letter}">字母</button>

@@ -116,7 +116,7 @@
       if (level.word && expectedLetter !== 'X' && level.word[0].toUpperCase() !== expectedLetter) errors.push(`${label}單字開頭與字母不符`);
       if (expectedLetter === 'X' && level.word !== 'X-ray') errors.push('X 關必須使用 X-ray');
       if (!level.meaningZh || !LETTERS.includes(level.distractorLetter) || level.distractorLetter === level.letter) errors.push(`${label}中文或干擾字母無效`);
-      if (!level.image || level.image.type !== 'svg-inline' || !/^[a-z][a-z-]*$/.test(level.image.value) || !level.image.alt) errors.push(`${label}圖片資料不完整`);
+      if (!level.image || level.image.type !== 'webp' || !/^\.\/assets\/words\/[a-z][a-z-]*\.webp$/.test(level.image.value) || !level.image.alt) errors.push(`${label}圖片資料不完整`);
       if (!level.letterSpeech || !level.wordSpeech || !level.sentenceSpeech) errors.push(`${label}語音文字不完整`);
       ids.add(level.id);
       letters.add(level.letter);

@@ -145,7 +145,7 @@
 
 ### ABC 發音小冒險
 
-適合台灣國小一年級、約 6～7 歲的英文字母初學者。介面以繁體中文引導，英文內容使用瀏覽器 `SpeechSynthesis` 的 `en-US` 英文語音，播放速率固定為適合低年級聆聽的 `0.65`：
+適合台灣國小一年級、約 6～7 歲的英文字母初學者。介面以繁體中文引導，英文內容使用瀏覽器 `SpeechSynthesis` 的 `en-US` 英文語音，播放速率固定為適合低年級聆聽的 `0.5`：
 
 - 每關先看字母學習卡，可重複聽字母、單字與「A is for Apple.」完整句子。
 - 按「開始挑戰」後只保留圖片與單字語音，從兩張大型字母卡選答案。
@@ -172,7 +172,7 @@
 | L l | Lion | 獅子 | Y y | Yo-yo | 溜溜球 |
 | M m | Moon | 月亮 | Z z | Zebra | 斑馬 |
 
-ABC 題庫位於 `games/abc-sound/js/levels.js`，26 張不含答案文字的原創 inline SVG 位於 `games/abc-sound/js/illustrations.js`，共用注音遊戲的明亮配色與圓角插畫語言，不依賴作業系統 emoji 或外部圖片。替換單字時須同步更新英文、中文、圖片 key、三種語音文字與干擾字母，並執行 `node --test games/abc-sound/tests/*.test.js`；新圖需提供繁體中文 `alt`，且不可在圖中直接放答案。
+ABC 題庫位於 `games/abc-sound/js/levels.js`，26 張不含答案文字的原創插圖位於 `games/abc-sound/assets/words/`。這批插圖在開發階段以 ChatGPT／Codex 內建 Image Gen 逐張生成，再轉成 512×512 WebP；正式遊戲只讀取本機檔案，不呼叫圖片生成 API、不需要 API Key，也不依賴外部圖片。替換單字時須同步更新英文、中文、圖片路徑、三種語音文字與干擾字母，並執行 `node --test games/abc-sound/tests/*.test.js`；新圖需提供繁體中文 `alt`，且不可在圖中直接放答案。
 
 若要加入真人錄音，可在關卡增加選用的 `audio.letter`、`audio.word`、`audio.sentence` 或 `audio.feedback` 本機相對路徑，並將音檔加入 catalog 的 `offlineAssets`。語音控制器會優先播放指定音檔，失敗或未提供時才回退至 `SpeechSynthesis`；不需要 API Key。
 
@@ -287,7 +287,7 @@ npm run generate-levels
 - `games/cat-storage-master/`：貓咪收納大師獨立 runtime、100 關固定 Exact Cover 關卡、Solver、generator 與 review 頁。
 - `games/cat-triple-match/`：貓咪三層配對獨立 runtime、120 關固定三層配對關卡、Solver、generator 與 review 頁。
 - `games/cat-zhuyin-treasure/`：貓咪注音尋寶隊獨立 runtime、100 關固定題庫、本機插圖與進度狀態機。
-- `games/abc-sound/`：ABC 發音小冒險獨立 runtime、A～Z 固定題庫、英文語音控制器、本機 SVG、圖鑑與版本化進度。
+- `games/abc-sound/`：ABC 發音小冒險獨立 runtime、A～Z 固定題庫、英文語音控制器、本機 GPT 生成 WebP、圖鑑與版本化進度。
 - `tutorials/*/index.html`、`games/*/tutorial.webm`：各遊戲的離線教學頁與影片。
 - `assets/tutorials/`、`scripts/tutorial-videos/`：共用教學頁樣式及可重現影片產製工具。
 - `styles.css`、`js/app.js`：貓咪方格 UI 與遊戲流程。
