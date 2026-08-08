@@ -4,9 +4,9 @@
 
 **Blocked by:** 03 — 字母圖鑑、里程碑與全破統計
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] catalog 提供穩定 id、標題、HTML 入口、storage key、封面與完整離線資源。
-- [ ] 遊戲進度可被遊戲小屋備份與嚴格驗證後還原。
-- [ ] 所有頁面、SVG、CSS 與 JS 都是本機相對資源，沒有外部 URL、fetch 或 ESM。
-- [ ] Service Worker cache version 更新且離線稽核通過。
+- [x] catalog 提供穩定 id、標題、HTML 入口、storage key、封面與完整離線資源。
+- [x] 遊戲進度可被遊戲小屋備份與嚴格驗證後還原。
+- [x] 所有頁面、SVG、CSS 與 JS 都是本機相對資源，沒有外部 URL、fetch 或 ESM。
+- [x] Service Worker cache version 更新且離線稽核通過。

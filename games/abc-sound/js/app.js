@@ -10,7 +10,16 @@
   const core = globalThis.AbcSoundCore;
   const storage = globalThis.AbcSoundStorage;
   const renderer = globalThis.AbcSoundRenderer;
-  let progress = storage.loadProgress(localStorage);
+
+  if (!Array.isArray(levels) || !core || !storage || !renderer
+    || core.validateAlphabetLevels(levels).length > 0) {
+    root.textContent = '字母題庫載入失敗，請重新整理。';
+    return;
+  }
+
+  let persistentStorage = null;
+  try { persistentStorage = window.localStorage; } catch { /* 使用記憶體內進度 */ }
+  let progress = storage.loadProgress(persistentStorage);
   let view = 'home';
   let currentOptions = [];
   let wrongAttempts = 0;
@@ -25,11 +34,6 @@
     window,
     isEnabled: () => progress.soundEnabled,
   });
-
-  if (!Array.isArray(levels) || core.validateAlphabetLevels(levels).length > 0) {
-    root.textContent = '字母題庫載入失敗，請重新整理。';
-    return;
-  }
 
   function levelNow() {
     return levels[progress.currentLevel - 1];
@@ -56,7 +60,7 @@
 
   function commit(nextProgress) {
     progress = core.sanitizeProgress(nextProgress);
-    if (!storage.saveProgress(localStorage, progress)) {
+    if (!storage.saveProgress(persistentStorage, progress)) {
       showToast('儲存空間暫時不可用，仍可繼續本次遊戲。');
     }
   }
@@ -108,6 +112,7 @@
   }
 
   function renderCorrect(level) {
+    clearTimeout(nextTimer);
     view = 'correct';
     lastLevel = level;
     root.innerHTML = renderer.correctMarkup(level, progress);
@@ -245,15 +250,16 @@
     else if (view === 'collection') renderCollection();
   }
 
-  function reviewLetter(letter) {
+  function reviewLetter(letter, kind) {
     const level = levels.find((item) => item.letter === letter);
     if (!level || !progress.completedLetters.includes(letter)) {
       showToast('先完成前面的字母吧！');
       announce('先完成前面的字母吧！');
       return;
     }
-    requestSpeak('feedback', level);
-    showToast(`${level.letter} ${level.lowercase} — ${level.word}｜${level.meaningZh}`);
+    requestSpeak(kind || 'letter', level);
+    const labels = { letter: '字母', word: '單字', sentence: '例句' };
+    showToast(`${labels[kind] || '字母'}：${level.letter} ${level.lowercase} — ${level.word}`);
   }
 
   function replay() {
@@ -262,7 +268,12 @@
   }
 
   function clearAllProgress() {
-    storage.clearProgress(localStorage);
+    if (!storage.clearProgress(persistentStorage)) {
+      clearDialog.close();
+      showToast('目前無法清除進度，原有紀錄已保留。');
+      announce('目前無法清除進度，原有紀錄已保留。');
+      return;
+    }
     progress = core.createDefaultProgress();
     clearDialog.close();
     renderHome();
@@ -287,7 +298,7 @@
     else if (action === 'accept-milestone') acceptMilestone();
     else if (action === 'replay') replay();
     if (target.dataset.option !== undefined) chooseOption(Number(target.dataset.option));
-    if (target.dataset.reviewLetter) reviewLetter(target.dataset.reviewLetter);
+    if (target.dataset.reviewLetter) reviewLetter(target.dataset.reviewLetter, target.dataset.reviewKind);
   });
 
   clearDialog.addEventListener('click', (event) => {
@@ -299,17 +310,27 @@
       clearDialog.close();
       return;
     }
-    if (event.key === 'Escape' && view === 'collection') {
+    if (event.key === 'Escape' && view !== 'home') {
       renderHome();
       return;
     }
+    if (view === 'quiz' && event.key === '1') {
+      chooseOption(0);
+      return;
+    }
+    if (view === 'quiz' && event.key === '2') {
+      chooseOption(1);
+      return;
+    }
+    const interactiveTarget = event.target instanceof Element
+      && (event.target.closest('button, a, input, select, textarea')
+        || event.target.closest('[contenteditable="true"]'));
+    if (interactiveTarget) return;
     if (event.code === 'Space' && ['learning', 'quiz'].includes(view)) {
       event.preventDefault();
       requestSpeak('word');
       return;
     }
-    if (view === 'quiz' && event.key === '1') chooseOption(0);
-    if (view === 'quiz' && event.key === '2') chooseOption(1);
     if (event.key === 'Enter' && view === 'learning' && event.target === root) beginChallenge();
     if (event.key === 'Enter' && view === 'correct') {
       const nextButton = root.querySelector('[data-action="next"]');
@@ -317,6 +338,5 @@
     }
   });
 
-  document.querySelectorAll('[data-portal-home]').forEach((link) => { link.href = PORTAL_HREF; });
   renderHome();
 })();

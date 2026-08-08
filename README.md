@@ -145,13 +145,13 @@
 
 ### ABC 發音小冒險
 
-適合台灣國小一年級、約 6～7 歲的英文字母初學者。介面以繁體中文引導，英文內容使用瀏覽器 `SpeechSynthesis` 的英文語音：
+適合台灣國小一年級、約 6～7 歲的英文字母初學者。介面以繁體中文引導，英文內容使用瀏覽器 `SpeechSynthesis` 的 `en-US` 英文語音，播放速率固定為適合低年級聆聽的 `0.65`：
 
 - 每關先看字母學習卡，可重複聽字母、單字與「A is for Apple.」完整句子。
 - 按「開始挑戰」後只保留圖片與單字語音，從兩張大型字母卡選答案。
 - 答錯不扣分、不揭露答案，可立即重試；連錯兩次會再播放一次單字。
 - 答對獲得一顆星星並解鎖圖鑑；每五個字母顯示一次鼓勵成果。
-- 支援數字鍵 1／2 作答、空白鍵播放單字、Enter 前往下一步及 Escape 關閉對話框。
+- 支援數字鍵 1／2 作答、空白鍵播放單字、Enter 前往下一步及 Escape 返回遊戲首頁。
 - A～Z 共 26 關；進度、星星、答錯統計、圖鑑與音效設定都保存在本機。
 
 固定字母與單字：
@@ -172,7 +172,7 @@
 | L l | Lion | 獅子 | Y y | Yo-yo | 溜溜球 |
 | M m | Moon | 月亮 | Z z | Zebra | 斑馬 |
 
-ABC 題庫位於 `games/abc-sound/js/levels.js`。替換單字時須同步更新英文、中文、圖片、三種語音文字與干擾字母，並執行 `node --test games/abc-sound/tests/*.test.js`。題目預設使用大型 emoji，冰屋與 X 光使用 `games/abc-sound/assets/` 的本機 SVG；新增圖片必須使用本機相對路徑、提供繁體中文 `alt`，且不可在圖中直接放答案。
+ABC 題庫位於 `games/abc-sound/js/levels.js`，26 張不含答案文字的原創 inline SVG 位於 `games/abc-sound/js/illustrations.js`，共用注音遊戲的明亮配色與圓角插畫語言，不依賴作業系統 emoji 或外部圖片。替換單字時須同步更新英文、中文、圖片 key、三種語音文字與干擾字母，並執行 `node --test games/abc-sound/tests/*.test.js`；新圖需提供繁體中文 `alt`，且不可在圖中直接放答案。
 
 若要加入真人錄音，可在關卡增加選用的 `audio.letter`、`audio.word`、`audio.sentence` 或 `audio.feedback` 本機相對路徑，並將音檔加入 catalog 的 `offlineAssets`。語音控制器會優先播放指定音檔，失敗或未提供時才回退至 `SpeechSynthesis`；不需要 API Key。
 

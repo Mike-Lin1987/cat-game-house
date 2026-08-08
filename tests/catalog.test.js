@@ -165,6 +165,17 @@ test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () =>
     totalWrongAnswers: 1,
     wrongAnswerCountByLetter: {},
   }), false);
+  assert.equal(ninthGame.validateBackup({
+    ...validAbcBackup,
+    completedLetters: ['Z'],
+    highestUnlockedLevel: 26,
+  }), false);
+  assert.equal(ninthGame.validateBackup({
+    ...validAbcBackup,
+    currentLevel: 2,
+    currentRunCompletedLetters: ['A'],
+    completedLetters: [],
+  }), false);
   const eighthGame = CAT_GAME_CATALOG[7];
   assert.deepEqual(
     {

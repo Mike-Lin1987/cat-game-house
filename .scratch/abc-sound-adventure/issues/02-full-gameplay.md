@@ -4,10 +4,10 @@
 
 **Blocked by:** 01 — A～Z 學習核心與安全進度
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] 26 關皆具學習畫面與不洩漏答案的挑戰畫面。
-- [ ] 答錯不前進、兩次錯答重播單字；答對鎖定選項且只前進一關。
-- [ ] SpeechSynthesis、本機錄音擴充 seam、Web Audio 與音效開關符合規格。
-- [ ] 1、2、空白、Enter、Escape、Tab、aria-live 與 focus 行為可用。
-- [ ] 三花探險貓、配色、卡片、陰影與動畫語言和注音遊戲一致。
+- [x] 26 關皆具學習畫面與不洩漏答案的挑戰畫面。
+- [x] 答錯不前進、兩次錯答重播單字；答對鎖定選項且只前進一關。
+- [x] SpeechSynthesis、本機錄音擴充 seam、Web Audio 與音效開關符合規格。
+- [x] 1、2、空白、Enter、Escape、Tab、aria-live 與 focus 行為可用。
+- [x] 三花探險貓、配色、卡片、陰影與動畫語言和注音遊戲一致。

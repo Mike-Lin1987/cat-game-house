@@ -44,8 +44,10 @@
 
   function sanitizeProgress(input) {
     const source = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
-    const completedLetters = uniqueLetters(source.completedLetters);
     const currentRunCompletedLetters = runPrefix(source.currentRunCompletedLetters);
+    const savedCompletedLetters = runPrefix(source.completedLetters);
+    const completedCount = Math.max(savedCompletedLetters.length, currentRunCompletedLetters.length);
+    const completedLetters = LETTERS.slice(0, completedCount);
     const runComplete = currentRunCompletedLetters.length === 26;
     const currentLevel = runComplete ? 26 : currentRunCompletedLetters.length + 1;
     const furthestCompleted = completedLetters.reduce(
@@ -60,6 +62,12 @@
         if (finiteNonNegativeInteger(value) > 0) wrongAnswerCountByLetter[letter] = value;
       }
     }
+    const totalWrongAnswers = Object.values(wrongAnswerCountByLetter)
+      .reduce((total, count) => total + count, 0);
+    const totalStars = Math.max(
+      completedLetters.length,
+      finiteNonNegativeInteger(source.totalStars),
+    );
 
     let pendingMilestone = null;
     const pending = source.pendingMilestone;
@@ -79,8 +87,8 @@
       highestUnlockedLevel,
       completedLetters,
       currentRunCompletedLetters,
-      totalStars: finiteNonNegativeInteger(source.totalStars),
-      totalWrongAnswers: finiteNonNegativeInteger(source.totalWrongAnswers),
+      totalStars,
+      totalWrongAnswers,
       wrongAnswerCountByLetter,
       soundEnabled: source.soundEnabled !== false,
       completedGame: runComplete,
@@ -108,7 +116,7 @@
       if (level.word && expectedLetter !== 'X' && level.word[0].toUpperCase() !== expectedLetter) errors.push(`${label}單字開頭與字母不符`);
       if (expectedLetter === 'X' && level.word !== 'X-ray') errors.push('X 關必須使用 X-ray');
       if (!level.meaningZh || !LETTERS.includes(level.distractorLetter) || level.distractorLetter === level.letter) errors.push(`${label}中文或干擾字母無效`);
-      if (!level.image || !['emoji', 'svg'].includes(level.image.type) || !level.image.value || !level.image.alt) errors.push(`${label}圖片資料不完整`);
+      if (!level.image || level.image.type !== 'svg-inline' || !/^[a-z][a-z-]*$/.test(level.image.value) || !level.image.alt) errors.push(`${label}圖片資料不完整`);
       if (!level.letterSpeech || !level.wordSpeech || !level.sentenceSpeech) errors.push(`${label}語音文字不完整`);
       ids.add(level.id);
       letters.add(level.letter);

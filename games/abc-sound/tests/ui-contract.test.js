@@ -10,11 +10,12 @@ const read = (filename) => fs.readFileSync(path.join(root, filename), 'utf8');
 
 test('file runtime 使用本機傳統 script 且不依賴網路', () => {
   const html = read('index.html');
-  const runtime = [html, read('js/app.js'), read('js/core.js'), read('js/storage.js'), read('js/renderer.js'), read('js/speech.js')].join('\n');
+  const runtime = [html, read('js/app.js'), read('js/core.js'), read('js/storage.js'), read('js/illustrations.js'), read('js/renderer.js'), read('js/speech.js')].join('\n');
   assert.doesNotMatch(runtime, /type=["']module|(?:^|\s)(?:import|export)\s|fetch\s*\(|serviceWorker|https?:\/\//m);
   assert.match(html, /href="\.\.\/\.\.\/manifest\.webmanifest"/);
   assert.match(html, /data-service-worker="\.\.\/\.\.\/service-worker\.js"/);
   assert.match(html, /aria-live="polite"/);
+  assert.match(html, /js\/illustrations\.js/);
 });
 
 test('首頁、學習、挑戰、圖鑑、里程碑與完成畫面都有公開 UI contract', () => {
@@ -39,6 +40,8 @@ test('語音、鍵盤、答題鎖定與注音遊戲一致風格契約存在', ()
   assert.match(app, /event\.code === 'Space'/);
   assert.match(app, /event\.key === 'Enter'/);
   assert.match(app, /event\.key === 'Escape'/);
+  assert.match(app, /closest\('button, a, input, select, textarea'/);
+  assert.match(app, /if \(!storage\.clearProgress\(persistentStorage\)\)/);
   assert.match(app, /window\.scrollTo\(0, 0\)/);
   assert.match(speech, /voiceschanged/);
   assert.match(speech, /en-US/);
@@ -48,4 +51,24 @@ test('語音、鍵盤、答題鎖定與注音遊戲一致風格契約存在', ()
   assert.match(css, /min-height:\s*90px/);
   assert.match(css, /prefers-reduced-motion/);
   assert.match(css, /overflow-x:\s*hidden/);
+  assert.match(css, /\.back-link[^}]*min-height:\s*48px/s);
+});
+
+test('26 張題目圖為同一套本機 inline SVG，圖鑑提供三種語音複習', () => {
+  const illustrations = require('../js/illustrations.js');
+  const renderer = require('../js/renderer.js');
+  const levels = require('../js/levels.js');
+  assert.equal(illustrations.keys.length, 26);
+  for (const level of levels) {
+    const markup = illustrations.markup(level.image.value, level.image.alt);
+    assert.match(markup, /^<svg/);
+    assert.doesNotMatch(markup, /<text|https?:\/\//);
+  }
+  const collection = renderer.collectionMarkup(levels, {
+    completedLetters: ['A'], soundEnabled: true,
+  });
+  assert.equal((collection.match(/data-review-kind=/g) || []).length, 3);
+  assert.match(collection, /data-review-kind="letter"/);
+  assert.match(collection, /data-review-kind="word"/);
+  assert.match(collection, /data-review-kind="sentence"/);
 });

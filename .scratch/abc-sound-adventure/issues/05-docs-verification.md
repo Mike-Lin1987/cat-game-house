@@ -4,9 +4,9 @@
 
 **Blocked by:** 04 — 遊戲小屋入口、備份與離線整合
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] README 包含玩法、26 字母表、技術架構、啟動、測試、build、部署與維護方式。
-- [ ] 自動化測試、離線稽核與 Sites build 全部通過。
-- [ ] 真實瀏覽器完成指定 A→B、重新整理、音效、圖鑑與 console QA。
-- [ ] 五種 viewport 無水平溢出，HTTPS 首次快取後可停止伺服器重載並繼續作答。
+- [x] README 包含玩法、26 字母表、技術架構、啟動、測試、build、部署與維護方式。
+- [x] 自動化測試、離線稽核與 Sites build 全部通過。
+- [x] 真實瀏覽器完成指定 A→B、重新整理、音效、圖鑑與 console QA。
+- [x] 五種 viewport 無水平溢出，HTTPS 首次快取後可進入強制離線模式重載並繼續作答。

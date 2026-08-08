@@ -1,8 +1,11 @@
 (function (root, factory) {
-  const api = factory();
+  const illustrations = typeof module === 'object' && module.exports
+    ? require('./illustrations.js')
+    : root.AbcSoundIllustrations;
+  const api = factory(illustrations);
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.AbcSoundRenderer = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (illustrations) {
   'use strict';
 
   const MASCOT_ROOT = '../cat-zhuyin-treasure/assets/mascot';
@@ -29,9 +32,7 @@
   }
 
   function pictureMarkup(level, buttonAction) {
-    const content = level.image.type === 'svg'
-      ? `<img src="${level.image.value}" alt="${level.image.alt}">`
-      : `<span class="word-emoji" role="img" aria-label="${level.image.alt}">${level.image.value}</span>`;
+    const content = illustrations.markup(level.image.value, level.image.alt);
     return buttonAction
       ? `<button class="picture-card" type="button" data-action="${buttonAction}" aria-label="播放英文單字">${content}</button>`
       : `<div class="picture-card">${content}</div>`;
@@ -123,9 +124,19 @@
       <div class="alphabet-grid">
         ${levels.map((level) => {
           const unlocked = progress.completedLetters.includes(level.letter);
-          return `<button class="alphabet-card${unlocked ? ' is-unlocked' : ''}" type="button" data-review-letter="${level.letter}" aria-label="${unlocked ? `複習 ${level.letter} ${level.word}` : `${level.letter} 尚未解鎖`}">
-            ${unlocked ? `<span class="alphabet-letter">${level.letter} ${level.lowercase}</span>${level.image.type === 'emoji' ? `<span class="collection-emoji" aria-hidden="true">${level.image.value}</span>` : `<img src="${level.image.value}" alt="">`}<strong lang="en">${level.word}</strong>` : '<span class="lock" aria-hidden="true">🔒</span><span>尚未解鎖</span>'}
-          </button>`;
+          if (!unlocked) {
+            return `<button class="alphabet-card" type="button" data-review-letter="${level.letter}" aria-label="${level.letter} 尚未解鎖"><span class="lock" aria-hidden="true">🔒</span><span>尚未解鎖</span></button>`;
+          }
+          return `<div class="alphabet-card is-unlocked" aria-label="複習 ${level.letter} ${level.word}">
+            <span class="alphabet-letter">${level.letter} ${level.lowercase}</span>
+            <span class="collection-illustration" aria-hidden="true">${illustrations.markup(level.image.value, '')}</span>
+            <strong lang="en">${level.word}</strong>
+            <span class="review-controls" aria-label="${level.letter} 三種朗讀">
+              <button type="button" data-review-letter="${level.letter}" data-review-kind="letter" aria-label="朗讀字母 ${level.letter}">字母</button>
+              <button type="button" data-review-letter="${level.letter}" data-review-kind="word" aria-label="朗讀單字 ${level.word}">單字</button>
+              <button type="button" data-review-letter="${level.letter}" data-review-kind="sentence" aria-label="朗讀例句">句子</button>
+            </span>
+          </div>`;
         }).join('')}
       </div>
       <p class="collection-tip">尚未解鎖時：先完成前面的字母吧！</p>

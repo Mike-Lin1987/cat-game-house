@@ -92,19 +92,17 @@
   function validateAbcBackup(data) {
     if (!data || typeof data !== 'object' || Array.isArray(data) || data.version !== 1) return false;
     if (!Array.isArray(data.completedLetters) || !Array.isArray(data.currentRunCompletedLetters)) return false;
-    const completedLetters = alphabetLetters.filter((letter) => data.completedLetters.includes(letter));
-    if (completedLetters.length !== data.completedLetters.length
-      || completedLetters.some((letter, index) => letter !== data.completedLetters[index])) return false;
+    const completedLetters = data.completedLetters;
+    if (completedLetters.length > 26
+      || completedLetters.some((letter, index) => letter !== alphabetLetters[index])) return false;
     const runLength = data.currentRunCompletedLetters.length;
     if (runLength > 26 || data.currentRunCompletedLetters.some((letter, index) => letter !== alphabetLetters[index])) return false;
+    if (runLength > completedLetters.length) return false;
     const expectedCurrentLevel = runLength === 26 ? 26 : runLength + 1;
-    const furthestCompleted = completedLetters.reduce(
-      (highest, letter) => Math.max(highest, alphabetLetters.indexOf(letter) + 1),
-      0,
-    );
+    const furthestCompleted = completedLetters.length;
     const expectedHighest = Math.min(26, Math.max(1, furthestCompleted + (furthestCompleted < 26 ? 1 : 0)));
     if (data.currentLevel !== expectedCurrentLevel || data.highestUnlockedLevel !== expectedHighest) return false;
-    if (!Number.isInteger(data.totalStars) || data.totalStars < 0
+    if (!Number.isInteger(data.totalStars) || data.totalStars < completedLetters.length
       || !Number.isInteger(data.totalWrongAnswers) || data.totalWrongAnswers < 0
       || typeof data.soundEnabled !== 'boolean'
       || data.completedGame !== (runLength === 26)) return false;
@@ -420,10 +418,9 @@
         './games/abc-sound/js/core.js',
         './games/abc-sound/js/storage.js',
         './games/abc-sound/js/speech.js',
+        './games/abc-sound/js/illustrations.js',
         './games/abc-sound/js/renderer.js',
         './games/abc-sound/js/app.js',
-        './games/abc-sound/assets/igloo.svg',
-        './games/abc-sound/assets/x-ray.svg',
         './games/abc-sound/tutorial.webm',
         './games/cat-zhuyin-treasure/assets/mascot/cat-idle.webp',
         './games/cat-zhuyin-treasure/assets/mascot/cat-happy.webp',

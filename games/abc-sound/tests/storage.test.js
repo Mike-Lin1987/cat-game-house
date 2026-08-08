@@ -23,21 +23,36 @@ test('沒有資料、損壞 JSON 與越界欄位都安全回到有效進度', ()
       highestUnlockedLevel: -2,
       completedLetters: ['A', 'A', '!', 'Z'],
       currentRunCompletedLetters: ['A', 'C'],
-      totalStars: Infinity,
-      totalWrongAnswers: -10,
+      totalStars: 0,
+      totalWrongAnswers: 99,
       wrongAnswerCountByLetter: { A: 2, Z: 'bad', XX: 8 },
       soundEnabled: 'yes',
     }),
   });
   const repaired = Storage.loadProgress(damaged);
   assert.equal(repaired.currentLevel, 2);
-  assert.equal(repaired.highestUnlockedLevel, 26);
-  assert.deepEqual(repaired.completedLetters, ['A', 'Z']);
+  assert.equal(repaired.highestUnlockedLevel, 2);
+  assert.deepEqual(repaired.completedLetters, ['A']);
   assert.deepEqual(repaired.currentRunCompletedLetters, ['A']);
-  assert.equal(repaired.totalStars, 0);
-  assert.equal(repaired.totalWrongAnswers, 0);
+  assert.equal(repaired.totalStars, 1);
+  assert.equal(repaired.totalWrongAnswers, 2);
   assert.deepEqual(repaired.wrongAnswerCountByLetter, { A: 2 });
   assert.equal(repaired.soundEnabled, true);
+});
+
+test('永久圖鑑保持連續並包含目前輪次，不可能由損壞資料跳關', () => {
+  const store = memoryStorage({
+    'abc-sound-adventure:v1': JSON.stringify({
+      completedLetters: ['Z'],
+      currentRunCompletedLetters: ['A', 'B'],
+      totalStars: 0,
+      wrongAnswerCountByLetter: {},
+    }),
+  });
+  const repaired = Storage.loadProgress(store);
+  assert.deepEqual(repaired.completedLetters, ['A', 'B']);
+  assert.equal(repaired.highestUnlockedLevel, 3);
+  assert.equal(repaired.totalStars, 2);
 });
 
 test('進度可 round-trip，清除時移除版本化 key', () => {

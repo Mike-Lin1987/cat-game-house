@@ -16,6 +16,8 @@ test('固定題庫完整涵蓋 A 到 Z 且符合字母學習 contract', () => {
     assert.equal(level.lowercase, level.letter.toLowerCase());
     assert.equal(Boolean(level.image?.value && level.image?.alt), true);
     assert.equal(Boolean(level.letterSpeech && level.wordSpeech && level.sentenceSpeech), true);
+    assert.equal(level.image.type, 'svg-inline');
+    assert.match(level.image.value, /^[a-z][a-z-]*$/);
   }
 });
 
