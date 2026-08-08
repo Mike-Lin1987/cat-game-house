@@ -19,6 +19,10 @@ test('固定題庫完整涵蓋 A 到 Z 且符合字母學習 contract', () => {
     assert.equal(level.image.type, 'webp');
     assert.match(level.image.value, /^\.\/assets\/words\/[a-z][a-z-]*\.webp$/);
   }
+  assert.equal(
+    Levels.find((level) => level.letter === 'Q').image.alt,
+    '一位戴著金色皇冠、穿著彩色禮服的女王',
+  );
 });
 
 test('二選一包含唯一正解且可由亂數決定左右位置', () => {
