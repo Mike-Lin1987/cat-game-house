@@ -267,6 +267,29 @@ test('catalog 的頁面、封面與離線資源全部位於專案內', () => {
   }
 });
 
+test('首頁八款非注音遊戲使用本機 Image Gen WebP 封面', () => {
+  const homepage = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const generatedCoverGames = CAT_GAME_CATALOG.filter(
+    (game) => game.id !== 'cat-zhuyin-treasure',
+  );
+
+  assert.equal(generatedCoverGames.length, 8);
+  for (const game of generatedCoverGames) {
+    assert.equal(
+      game.cover,
+      `./assets/game-covers/${game.id}.webp`,
+    );
+    assert.equal(game.offlineAssets.includes(game.cover), true);
+
+    const cover = fs.readFileSync(path.join(ROOT, normalizeLocalAssetPath(game.cover)));
+    assert.equal(cover.subarray(0, 4).toString('ascii'), 'RIFF');
+    assert.equal(cover.subarray(8, 12).toString('ascii'), 'WEBP');
+  }
+
+  assert.match(homepage, /assets\/game-covers\/cat-grid\.webp/);
+  assert.doesNotMatch(homepage, /assets\/game-covers\/cat-grid\.svg/);
+});
+
 test('catalog 驗證器會拒絕重複 id 與不安全的遠端路徑', () => {
   const valid = {
     ...CAT_GAME_CATALOG[0],

@@ -181,7 +181,7 @@ ABC 題庫位於 `games/abc-sound/js/levels.js`，26 張不含答案文字的原
 `js/game-catalog.js` 是入口卡片、路由與離線資源的單一資料來源。標準流程：
 
 1. 在 `games/<game-id>/` 放入可直接執行的遊戲頁與資源。
-2. 在 `assets/game-covers/` 加入入口卡片封面。
+2. 在 `assets/game-covers/` 加入 960×540 WebP 入口卡片封面。現有八款非注音遊戲封面由 ChatGPT／Codex 內建 Image Gen 產生並存為本機檔案；執行遊戲時不會呼叫圖像 API，也不需要 API Key。
 3. 在 `CAT_GAME_CATALOG` 新增一筆資料，包含穩定 `id`、標題、卡片眉題 `eyebrow`、說明、明確 HTML 入口 `href`、教學頁 `tutorialHref`、進度用 `storageKey`、封面與 `offlineAssets`。
 4. 執行 `npm run verify`。
 
