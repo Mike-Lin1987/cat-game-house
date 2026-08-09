@@ -12,11 +12,12 @@
   let screen = 'home';
   let session = null;
   let advanceTimer = null;
+  const PORTAL_HREF = window.location.protocol === 'file:' ? '../../index.html' : '../../';
 
   const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
   const questionById = (id) => QUESTIONS.find((question) => question.id === id);
   const mascot = (state = 'idle', text = '一起動動腦吧！') => `<aside class="bunny"><img src="./assets/mascot/bunny-${state}.webp" alt="戴圓框眼鏡的小兔子老師"><p>${escape(text)}</p></aside>`;
-  const header = (title = '一年級數學冒險') => `<header class="topbar"><a class="home-link" href="../../index.html" aria-label="回到遊戲小屋">⌂ 遊戲小屋</a><h1>${escape(title)}</h1><button class="sound-button" data-action="toggle-sound" aria-pressed="${progress.soundEnabled}">${progress.soundEnabled ? '🔊 聲音開' : '🔇 聲音關'}</button></header>`;
+  const header = (title = '一年級數學冒險') => `<header class="topbar"><a class="home-link" href="${PORTAL_HREF}" data-portal-home aria-label="回到遊戲小屋">⌂ 遊戲小屋</a><h1>${escape(title)}</h1><button class="sound-button" data-action="toggle-sound" aria-pressed="${progress.soundEnabled}">${progress.soundEnabled ? '🔊 聲音開' : '🔇 聲音關'}</button></header>`;
   const percent = (value) => `${Math.max(0, Math.min(100, value))}%`;
 
   function renderHome() {
