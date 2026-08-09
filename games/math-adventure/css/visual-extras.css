@@ -1,0 +1,98 @@
+.measurement-bars {
+  display: grid;
+  align-content: center;
+  justify-content: start;
+  gap: 14px;
+  min-height: 150px;
+  width: min(100%, 560px);
+}
+
+.measurement-bars > div {
+  display: grid;
+  grid-template-columns: 34px auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.measurement-bars span {
+  display: block;
+  min-width: 28px;
+  min-height: 20px;
+  border-radius: 8px;
+  box-shadow: inset 0 -5px 0 #0002;
+}
+
+.measurement-bars--same-start {
+  position: relative;
+}
+
+.measurement-bars--same-start::before {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 43px;
+  width: 3px;
+  border-radius: 3px;
+  background: #6e5547;
+  content: "";
+}
+
+.measurement-bars--height {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 22px;
+  min-height: 190px;
+}
+
+.measurement-bars--height > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.measurement-bars--height span {
+  width: 48px;
+}
+
+.measurement-bars--thickness {
+  display: grid;
+  min-height: 0;
+}
+
+.clock-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: min(100%, 650px);
+}
+
+.clock-options > div {
+  display: grid;
+  justify-items: center;
+  font-size: 1.25rem;
+}
+
+.clock--option {
+  width: min(170px, 26vw);
+}
+
+.clock-anatomy--hour .hour-hand,
+.clock-anatomy--minute .minute-hand {
+  stroke: #f03f62;
+  filter: drop-shadow(0 0 4px #ffcf35);
+}
+
+@media (max-width: 620px) {
+  .measurement-bars {
+    gap: 10px;
+    transform: scale(.86);
+  }
+
+  .clock-options {
+    gap: 5px;
+  }
+
+  .clock--option {
+    width: min(115px, 28vw);
+  }
+}

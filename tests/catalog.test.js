@@ -44,7 +44,7 @@ test('注音備份拒絕重排或重複的里程碑佇列', () => {
 
 test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () => {
   assert.equal(Array.isArray(CAT_GAME_CATALOG), true);
-  assert.equal(CAT_GAME_CATALOG.length, 9);
+  assert.equal(CAT_GAME_CATALOG.length, 10);
 
   const [game, secondGame, thirdGame] = CAT_GAME_CATALOG;
   assert.deepEqual(
@@ -268,6 +268,18 @@ test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () =>
   assert.equal(new Set(CAT_GAME_CATALOG.map((item) => item.id)).size, CAT_GAME_CATALOG.length);
 });
 
+test('一年級數學冒險提供 200 題、備份驗證與完整本機資產', () => {
+  const game = CAT_GAME_CATALOG.find((item) => item.id === 'math-adventure');
+  assert.ok(game);
+  assert.equal(game.levelCount, 200);
+  assert.equal(game.href, './games/math-adventure/index.html');
+  assert.equal(game.storageKey, 'math-adventure:v1');
+  assert.equal(typeof game.validateBackup, 'function');
+  assert.equal(game.offlineAssets.includes('./games/math-adventure/js/questions.js'), true);
+  assert.equal(game.offlineAssets.includes('./games/math-adventure/assets/mascot/bunny-idle.webp'), true);
+  assert.equal(game.offlineAssets.includes('./assets/game-covers/math-adventure.webp'), true);
+});
+
 test('catalog 的頁面、封面與離線資源全部位於專案內', () => {
   for (const game of CAT_GAME_CATALOG) {
     const paths = [game.href, game.tutorialHref, game.cover, ...game.offlineAssets];
@@ -324,13 +336,13 @@ test('注音遊戲 catalog 可驗證 v2 並將舊 100 關全破進度遷移到�
   assert.equal(zhuyin.validateBackup(migrated), true);
 });
 
-test('首頁八款非注音遊戲使用本機 Image Gen WebP 封面', () => {
+test('首頁九款非注音遊戲使用本機 Image Gen WebP 封面', () => {
   const homepage = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const generatedCoverGames = CAT_GAME_CATALOG.filter(
     (game) => game.id !== 'cat-zhuyin-treasure',
   );
 
-  assert.equal(generatedCoverGames.length, 8);
+  assert.equal(generatedCoverGames.length, 9);
   for (const game of generatedCoverGames) {
     assert.equal(
       game.cover,

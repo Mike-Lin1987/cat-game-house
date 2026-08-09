@@ -12,7 +12,7 @@ function read(relativePath) {
   return fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
 }
 
-test('入口依 catalog 在遊戲名稱旁建立教學影片連結', () => {
+test('入口依 catalog 在遊戲名稱旁建立操作教學連結', () => {
   const portalScript = read('js/portal.js');
   const portalStyles = read('portal.css');
   const tutorialScript = read('js/tutorial-page.js');
@@ -24,7 +24,7 @@ test('入口依 catalog 在遊戲名稱旁建立教學影片連結', () => {
   assert.match(tutorialScript, /window\.location\.protocol\s*===\s*['"]file:['"]/);
 });
 
-test('九款遊戲各有可離線播放的教學頁與 WebM', () => {
+test('十款遊戲各有可離線使用的教學頁，既有遊戲保留 WebM', () => {
   assert.deepEqual(
     CAT_GAME_CATALOG.map((game) => game.tutorialHref),
     [
@@ -37,6 +37,7 @@ test('九款遊戲各有可離線播放的教學頁與 WebM', () => {
       './tutorials/cat-courier/index.html',
       './tutorials/cat-zhuyin-treasure/index.html',
       './tutorials/abc-sound/index.html',
+      './tutorials/math-adventure/index.html',
     ],
     '教學頁應使用不與遊戲 index 路由衝突的獨立 hosted 路徑',
   );
@@ -47,11 +48,19 @@ test('九款遊戲各有可離線播放的教學頁與 WebM', () => {
     assert.equal(fs.existsSync(tutorialPath), true, `${game.id} 缺少教學頁`);
 
     const page = fs.readFileSync(tutorialPath, 'utf8');
-    assert.match(page, /<video\b[^>]*\bcontrols\b/);
-    assert.match(page, /<source\b[^>]*type="video\/webm"/);
     assert.match(page, /返回遊戲小屋/);
     assert.match(page, /開始遊戲/);
     assert.doesNotMatch(page, /https?:\/\//i);
+
+    if (game.id === 'math-adventure') {
+      assert.match(page, /<ol class="tutorial-steps">/);
+      assert.match(page, /assets\/game-covers\/math-adventure\.webp/);
+      assert.equal(game.offlineAssets.includes(game.tutorialHref), true);
+      continue;
+    }
+
+    assert.match(page, /<video\b[^>]*\bcontrols\b/);
+    assert.match(page, /<source\b[^>]*type="video\/webm"/);
 
     const posterMatch = page.match(/<video\b[^>]*poster="([^"]+)"/);
     assert.notEqual(posterMatch, null, `${game.id} 教學頁缺少 poster`);

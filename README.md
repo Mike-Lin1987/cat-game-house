@@ -1,6 +1,6 @@
 # 遊戲小屋
 
-一個可安裝、可離線、可持續增加新遊戲的純 HTML／CSS／JavaScript 單機遊戲入口。目前收錄九款遊戲，包含適合 6～7 歲初學者的「ABC 發音小冒險」；「貓咪方格」365 關、「貓咪三層配對」120 關、ABC 遊戲 26 關，其餘大型遊戲各 100 關，不載入 CDN、外部字型或第三方套件。
+一個可安裝、可離線、可持續增加新遊戲的純 HTML／CSS／JavaScript 單機遊戲入口。目前收錄十款遊戲，包含適合 6～7 歲初學者的「ABC 發音小冒險」與 200 題「一年級數學冒險」；不載入 CDN、外部字型或第三方套件。
 
 ## 開始遊玩
 
@@ -21,7 +21,7 @@
 
 ## 目前遊戲
 
-入口網站的每款遊戲名稱旁都有「教學影片」連結。九支影片皆使用繁體中文字幕、無旁白，並與遊戲一起加入離線快取。
+入口網站的每款遊戲名稱旁都有「操作教學」連結。既有九款遊戲提供繁體中文字幕、無旁白的離線影片；「一年級數學冒險」提供圖文操作指南，並與遊戲一起加入離線快取。
 
 ### 貓咪方格
 
@@ -176,6 +176,10 @@ ABC 題庫位於 `games/abc-sound/js/levels.js`，26 張不含答案文字的原
 
 若要加入真人錄音，可在關卡增加選用的 `audio.letter`、`audio.word`、`audio.sentence` 或 `audio.feedback` 本機相對路徑，並將音檔加入 catalog 的 `offlineAssets`。語音控制器會優先播放指定音檔，失敗或未提供時才回退至 `SpeechSynthesis`；不需要 API Key。
 
+### 一年級數學冒險
+
+依台灣國小一年級上學期範圍提供 001～200 題，分為 10 以內的數、比長短、順序與多少、分與合、生活形狀、30 以內的數、加法、減法與整點九個單元。支援冒險、單元、錯題與快速挑戰；進度使用 `math-adventure:v1` 保存在本機。精確數量由程式排列單一 GPT Image 物件，長短與整點由 CSS／SVG 繪製。
+
 ## 新增其他遊戲
 
 `js/game-catalog.js` 是入口卡片、路由與離線資源的單一資料來源。標準流程：
@@ -227,7 +231,7 @@ npm run report-cat-word-levels
 
 ## 開發與驗證
 
-需求：Node.js 18 以上。專案沒有 npm runtime dependencies。
+需求：Node.js 18 以上。專案沒有 npm runtime dependencies；完整 `npm run verify` 的瀏覽器 QA 另需 Codex Desktop 內建 Playwright，或設定 `PLAYWRIGHT_NODE_MODULES` 指向可用的 Playwright 安裝。
 
 ```powershell
 npm test

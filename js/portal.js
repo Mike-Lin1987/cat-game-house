@@ -68,13 +68,13 @@
     const tutorialLink = document.createElement('a');
     tutorialLink.className = 'tutorial-link';
     tutorialLink.href = resolveRuntimeHref(game.tutorialHref);
-    tutorialLink.setAttribute('aria-label', `${game.title}教學影片`);
+    tutorialLink.setAttribute('aria-label', `${game.title}操作教學`);
 
     const tutorialIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     tutorialIcon.setAttribute('viewBox', playSymbol.getAttribute('viewBox'));
     tutorialIcon.setAttribute('aria-hidden', 'true');
     tutorialIcon.innerHTML = playSymbol.innerHTML;
-    tutorialLink.append(tutorialIcon, createTextElement('span', '', '教學影片'));
+    tutorialLink.append(tutorialIcon, createTextElement('span', '', '操作教學'));
 
     titleRow.append(tutorialLink);
     body.append(
