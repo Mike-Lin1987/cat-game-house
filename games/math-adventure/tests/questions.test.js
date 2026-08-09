@@ -69,3 +69,16 @@ test('九個單元涵蓋規格指定的主要題型且所有視覺題只有一�
   }
   assert.equal(Questions.QUESTIONS.every((question) => question.options.filter((option) => option === question.correctAnswer).length === 1), true);
 });
+
+test('生活情境文字與 GPT Image 物件一致，長度比較使用共同起點', () => {
+  const assetByNoun = { 蘋果: 'apple', 小球: 'ball', 鉛筆: 'pencil', 禮物: 'gift', 積木: 'blocks', 小狗: 'dog' };
+  const contexts = Questions.QUESTIONS.filter((question) => question.tags.includes('生活情境'));
+  for (const question of contexts) {
+    const noun = Object.keys(assetByNoun).find((label) => question.prompt.includes(label));
+    assert.notEqual(noun, undefined, `${question.id} 缺少具體物件名稱`);
+    assert.equal(question.visual.asset, assetByNoun[noun], `${question.id} 圖文不一致`);
+  }
+  const lengthQuestions = Questions.QUESTIONS.filter((question) => question.unitId === 2 && question.visual.measure === 'length');
+  assert.ok(lengthQuestions.length > 0);
+  assert.equal(lengthQuestions.every((question) => question.visual.sameStart === true), true);
+});

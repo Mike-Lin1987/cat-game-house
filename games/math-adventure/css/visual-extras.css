@@ -1,14 +1,15 @@
 .measurement-bars {
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  gap: 22px;
-  min-height: 190px;
+  display: grid;
+  align-content: center;
+  justify-content: start;
+  gap: 14px;
+  min-height: 150px;
   width: min(100%, 560px);
 }
 
 .measurement-bars > div {
-  display: flex;
+  display: grid;
+  grid-template-columns: 34px auto;
   align-items: center;
   gap: 10px;
 }
@@ -21,7 +22,31 @@
   box-shadow: inset 0 -5px 0 #0002;
 }
 
+.measurement-bars--same-start {
+  position: relative;
+}
+
+.measurement-bars--same-start::before {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 43px;
+  width: 3px;
+  border-radius: 3px;
+  background: #6e5547;
+  content: "";
+}
+
+.measurement-bars--height {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 22px;
+  min-height: 190px;
+}
+
 .measurement-bars--height > div {
+  display: flex;
   flex-direction: column-reverse;
 }
 
@@ -30,8 +55,7 @@
 }
 
 .measurement-bars--thickness {
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
   min-height: 0;
 }
 

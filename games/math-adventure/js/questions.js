@@ -824,6 +824,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "length",
+      "sameStart": true,
       "items": [
         {
           "id": "A",
@@ -861,6 +862,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "length",
+      "sameStart": true,
       "items": [
         {
           "id": "A",
@@ -893,11 +895,12 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "紅、藍、黃三條線，哪一條伸得最遠？",
+    "prompt": "A、B、C 三條線，哪一條伸得最遠？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "measurement-bars",
       "measure": "length",
+      "sameStart": true,
       "items": [
         {
           "id": "A",
@@ -935,6 +938,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "length",
+      "sameStart": true,
       "items": [
         {
           "id": "A",
@@ -972,6 +976,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "height",
+      "sameStart": false,
       "items": [
         {
           "id": "A",
@@ -1009,6 +1014,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "height",
+      "sameStart": false,
       "items": [
         {
           "id": "A",
@@ -1046,6 +1052,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "height",
+      "sameStart": false,
       "items": [
         {
           "id": "A",
@@ -1083,6 +1090,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "thickness",
+      "sameStart": false,
       "items": [
         {
           "id": "A",
@@ -1120,6 +1128,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "thickness",
+      "sameStart": false,
       "items": [
         {
           "id": "A",
@@ -1157,6 +1166,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "thickness",
+      "sameStart": false,
       "items": [
         {
           "id": "A",
@@ -1194,6 +1204,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "length",
+      "sameStart": true,
       "items": [
         {
           "id": "A",
@@ -1231,6 +1242,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "length",
+      "sameStart": true,
       "items": [
         {
           "id": "A",
@@ -1268,6 +1280,7 @@
     "visual": {
       "kind": "measurement-bars",
       "measure": "length",
+      "sameStart": true,
       "items": [
         {
           "id": "A",
@@ -4120,7 +4133,7 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
-      "asset": "pencil",
+      "asset": "ball",
       "groups": [
         {
           "count": 4
@@ -4152,7 +4165,7 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
-      "asset": "ball",
+      "asset": "pencil",
       "groups": [
         {
           "count": 3
@@ -4184,7 +4197,7 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
-      "asset": "cat",
+      "asset": "gift",
       "groups": [
         {
           "count": 5
@@ -4216,7 +4229,7 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
-      "asset": "dog",
+      "asset": "blocks",
       "groups": [
         {
           "count": 6
@@ -4880,11 +4893,11 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "原有 5 個，吃掉 2 個，還剩幾個？",
+    "prompt": "原有 5 個蘋果，吃掉 2 個，還剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "ball",
+      "asset": "apple",
       "total": 5,
       "removed": 2
     },
@@ -4905,11 +4918,11 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "原有 7 個，離開 3 個，還剩幾個？",
+    "prompt": "原有 7 個小狗，離開 3 個，還剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "cat",
+      "asset": "dog",
       "total": 7,
       "removed": 3
     },
@@ -4930,11 +4943,11 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "原有 8 個，拿走 5 個，還剩幾個？",
+    "prompt": "原有 8 個鉛筆，拿走 5 個，還剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "dog",
+      "asset": "pencil",
       "total": 8,
       "removed": 5
     },
@@ -4955,11 +4968,11 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "原有 9 個，送出 4 個，還剩幾個？",
+    "prompt": "原有 9 個禮物，送出 4 個，還剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "blocks",
+      "asset": "gift",
       "total": 9,
       "removed": 4
     },
@@ -4980,11 +4993,11 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "原有 10 個，用掉 6 個，還剩幾個？",
+    "prompt": "原有 10 個積木，用掉 6 個，還剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "gift",
+      "asset": "blocks",
       "total": 10,
       "removed": 6
     },

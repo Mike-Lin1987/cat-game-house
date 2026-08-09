@@ -27,4 +27,7 @@ test('視覺 renderer 以結構化資料繪製數量、長度、分合、形狀�
   const clock = Visual.render({ kind: 'clock', hour: 5, minute: 0 });
   assert.match(clock, /<svg/);
   assert.match(clock, /rotate\(150 100 100\)/);
+  const lengths = Visual.render({ kind: 'measurement-bars', measure: 'length', sameStart: true, items: [{ id: 'A', value: 80 }, { id: 'B', value: 120 }, { id: 'C', value: 100 }] });
+  assert.match(lengths, /measurement-bars--same-start/);
+  assert.match(lengths, /共同起點/);
 });

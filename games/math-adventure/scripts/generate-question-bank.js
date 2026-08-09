@@ -100,7 +100,7 @@ function buildQuestions() {
   const measurementSpecs = [
     ['length', '哪一支最長？', [80, 150, 110], 'B', ['長短']],
     ['length', '哪一支最短？', [95, 130, 70], 'C', ['長短']],
-    ['length', '紅、藍、黃三條線，哪一條伸得最遠？', [140, 90, 115], 'A', ['長短']],
+    ['length', 'A、B、C 三條線，哪一條伸得最遠？', [140, 90, 115], 'A', ['長短']],
     ['length', '三條彩帶中，哪一條最短？', [105, 75, 155], 'B', ['長短']],
     ['height', '哪一棵最高？', [85, 145, 110], 'B', ['高矮']],
     ['height', '哪一棵最矮？', [130, 95, 155], 'B', ['高矮']],
@@ -111,7 +111,7 @@ function buildQuestions() {
   ];
   for (const [measure, prompt, values, answer, tags] of measurementSpecs) {
     questions.push(question(id, 2, 'compare', prompt, answer, placeAnswer(['A', 'B', 'C'], answer, id),
-      { kind: 'measurement-bars', measure, items: ['A', 'B', 'C'].map((label, index) => ({ id: label, value: values[index] })) },
+      { kind: 'measurement-bars', measure, sameStart: measure === 'length', items: ['A', 'B', 'C'].map((label, index) => ({ id: label, value: values[index] })) },
       `${answer} 的${measure === 'height' ? '高度' : measure === 'thickness' ? '厚度' : '長度'}最符合題目。`, tags));
     id += 1;
   }
@@ -122,7 +122,7 @@ function buildQuestions() {
     const distractors = ['A、B、C', 'C、B、A', 'B、A、C'].filter((value) => value !== answer).slice(0, 2);
     while (distractors.length < 2) distractors.push(['A、C、B', 'B、C、A'][distractors.length]);
     questions.push(question(id, 2, 'compare', '從最短排到最長，哪個順序正確？', answer,
-      placeAnswer([answer, ...distractors], answer, id), { kind: 'measurement-bars', measure: 'length', items: labels.map((label, index) => ({ id: label, value: values[index] })) },
+      placeAnswer([answer, ...distractors], answer, id), { kind: 'measurement-bars', measure: 'length', sameStart: true, items: labels.map((label, index) => ({ id: label, value: values[index] })) },
       `比較共同起點後，順序是 ${answer}。`, ['排序']));
     id += 1;
   }
@@ -275,15 +275,15 @@ function buildQuestions() {
   }
 
   // 單元 7：圖片、橫式、生活情境、缺數與算式判斷。
-  function addAddition(left, right, prompt, tag) {
+  function addAddition(left, right, prompt, tag, asset) {
     const answer = left + right;
     questions.push(question(id, 7, 'addition', prompt, answer, numericChoices(answer, 0, 10, id),
-      { kind: 'object-groups', asset: ASSETS[id % ASSETS.length], groups: [{ count: left }, { count: right }], operator: '+' },
+      { kind: 'object-groups', asset: asset || ASSETS[id % ASSETS.length], groups: [{ count: left }, { count: right }], operator: '+' },
       `${left} 加 ${right} 等於 ${answer}。`, [tag])); id += 1;
   }
   for (const [left, right] of [[1, 2], [2, 2], [3, 1], [2, 4], [4, 3], [5, 2], [1, 8], [6, 4]]) addAddition(left, right, `看圖算一算：${left} 加 ${right}，合起來有幾個？`, '圖片加法');
   for (const [left, right] of [[0, 5], [1, 4], [2, 5], [3, 5], [4, 5], [5, 5]]) addAddition(left, right, `${left} + ${right} = ？`, '橫式加法');
-  for (const [left, right, noun] of [[2, 3, '蘋果'], [4, 2, '小球'], [3, 4, '鉛筆'], [5, 1, '禮物'], [6, 3, '積木']]) addAddition(left, right, `原有 ${left} 個${noun}，又增加 ${right} 個，一共有幾個？`, '生活情境');
+  for (const [left, right, noun, asset] of [[2, 3, '蘋果', 'apple'], [4, 2, '小球', 'ball'], [3, 4, '鉛筆', 'pencil'], [5, 1, '禮物', 'gift'], [6, 3, '積木', 'blocks']]) addAddition(left, right, `原有 ${left} 個${noun}，又增加 ${right} 個，一共有幾個？`, '生活情境', asset);
   for (const [left, total] of [[1, 5], [2, 7], [3, 9], [4, 10], [5, 8]]) {
     const answer = total - left;
     questions.push(question(id, 7, 'number-bond', `${left} + ？ = ${total}，缺少的數是多少？`, answer,
@@ -299,14 +299,14 @@ function buildQuestions() {
   }
 
   // 單元 8：圖片、橫式、生活情境、缺數與算式判斷。
-  function addSubtraction(total, removed, prompt, tag) {
+  function addSubtraction(total, removed, prompt, tag, asset) {
     const answer = total - removed;
     questions.push(question(id, 8, 'subtraction', prompt, answer, numericChoices(answer, 0, 10, id),
-      { kind: 'subtraction-group', asset: ASSETS[id % ASSETS.length], total, removed }, `${total} 減 ${removed} 等於 ${answer}。`, [tag])); id += 1;
+      { kind: 'subtraction-group', asset: asset || ASSETS[id % ASSETS.length], total, removed }, `${total} 減 ${removed} 等於 ${answer}。`, [tag])); id += 1;
   }
   for (const [total, removed] of [[3, 1], [4, 2], [5, 1], [6, 3], [7, 2], [8, 4], [9, 3], [10, 5]]) addSubtraction(total, removed, `看圖算一算：${total} 個拿走 ${removed} 個，剩幾個？`, '圖片減法');
   for (const [total, removed] of [[5, 0], [6, 1], [7, 3], [8, 2], [9, 5], [10, 4]]) addSubtraction(total, removed, `${total} - ${removed} = ？`, '橫式減法');
-  for (const [total, removed, action] of [[5, 2, '吃掉'], [7, 3, '離開'], [8, 5, '拿走'], [9, 4, '送出'], [10, 6, '用掉']]) addSubtraction(total, removed, `原有 ${total} 個，${action} ${removed} 個，還剩幾個？`, '生活情境');
+  for (const [total, removed, noun, action, asset] of [[5, 2, '蘋果', '吃掉', 'apple'], [7, 3, '小狗', '離開', 'dog'], [8, 5, '鉛筆', '拿走', 'pencil'], [9, 4, '禮物', '送出', 'gift'], [10, 6, '積木', '用掉', 'blocks']]) addSubtraction(total, removed, `原有 ${total} 個${noun}，${action} ${removed} 個，還剩幾個？`, '生活情境', asset);
   for (const [total, answer] of [[5, 2], [6, 4], [7, 3], [9, 5], [10, 7]]) {
     const removed = total - answer;
     questions.push(question(id, 8, 'number-choice', `${total} - ？ = ${answer}，缺少的數是多少？`, removed,
