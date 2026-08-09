@@ -188,6 +188,38 @@
       && data.pendingMilestone.learnedCount === runLength;
   }
 
+  function validateMathBackup(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data) || data.version !== 1) return false;
+    const validId = (id) => typeof id === 'string' && /^(?:00[1-9]|0[1-9]\d|1\d\d|200)$/.test(id);
+    const orderedUniqueIds = (value) => Array.isArray(value)
+      && value.every(validId)
+      && new Set(value).size === value.length
+      && value.every((id, index) => index === 0 || Number(value[index - 1]) < Number(id));
+    if (!validId(data.currentQuestionId)
+      || !orderedUniqueIds(data.completedQuestionIds)
+      || !orderedUniqueIds(data.correctQuestionIds)
+      || !orderedUniqueIds(data.wrongQuestionIds)
+      || !orderedUniqueIds(data.reviewedWrongIds)
+      || data.correctQuestionIds.some((id) => !data.completedQuestionIds.includes(id))
+      || data.wrongQuestionIds.some((id) => !data.completedQuestionIds.includes(id))
+      || data.reviewedWrongIds.some((id) => !data.wrongQuestionIds.includes(id))) return false;
+    if (!data.attemptsById || typeof data.attemptsById !== 'object' || Array.isArray(data.attemptsById)
+      || Object.keys(data.attemptsById).some((id) => !data.completedQuestionIds.includes(id))) return false;
+    if (data.completedQuestionIds.some((id) => {
+      const attempt = data.attemptsById[id];
+      return !attempt || !Number.isInteger(attempt.attempts) || attempt.attempts < 1
+        || !Number.isInteger(attempt.correctAttempts) || attempt.correctAttempts < 0
+        || attempt.correctAttempts > attempt.attempts || typeof attempt.firstTryCorrect !== 'boolean';
+    })) return false;
+    return Number.isInteger(data.totalStars) && data.totalStars >= 0
+      && Number.isInteger(data.streak) && data.streak >= 0
+      && Array.isArray(data.badges) && data.badges.every((id) => Number.isInteger(id) && id >= 1 && id <= 9)
+      && new Set(data.badges).size === data.badges.length
+      && typeof data.hasTrophy === 'boolean'
+      && typeof data.soundEnabled === 'boolean'
+      && (data.lastPlayedAt === null || typeof data.lastPlayedAt === 'string');
+  }
+
   const CAT_GAME_CATALOG = Object.freeze([
     Object.freeze({
       id: 'cat-grid',
@@ -506,6 +538,51 @@
         './js/tutorial-page.js',
         './assets/game-covers/abc-sound-adventure.webp',
         ...abcWordAssets,
+      ]),
+    }),
+    Object.freeze({
+      id: 'math-adventure',
+      title: '一年級數學冒險',
+      eyebrow: '一年級數學 · 單人',
+      description: '跟小兔子老師完成 200 題數數、比較、加減法與整點挑戰',
+      href: './games/math-adventure/index.html',
+      tutorialHref: './tutorials/math-adventure/index.html',
+      storageKey: 'math-adventure:v1',
+      validateBackup: validateMathBackup,
+      cover: './assets/game-covers/math-adventure.webp',
+      levelCount: 200,
+      offline: true,
+      accent: '#199fdf',
+      offlineAssets: Object.freeze([
+        './games/math-adventure/index.html',
+        './games/math-adventure/css/app.css',
+        './games/math-adventure/js/questions.js',
+        './games/math-adventure/js/core.js',
+        './games/math-adventure/js/storage.js',
+        './games/math-adventure/js/visual.js',
+        './games/math-adventure/js/speech.js',
+        './games/math-adventure/js/app.js',
+        './games/math-adventure/assets/backgrounds/classroom.webp',
+        './games/math-adventure/assets/mascot/bunny-idle.webp',
+        './games/math-adventure/assets/mascot/bunny-happy.webp',
+        './games/math-adventure/assets/mascot/bunny-encourage.webp',
+        './games/math-adventure/assets/icons/star.webp',
+        './games/math-adventure/assets/objects/apple.webp',
+        './games/math-adventure/assets/objects/pencil.webp',
+        './games/math-adventure/assets/objects/ball.webp',
+        './games/math-adventure/assets/objects/cat.webp',
+        './games/math-adventure/assets/objects/dog.webp',
+        './games/math-adventure/assets/objects/blocks.webp',
+        './games/math-adventure/assets/objects/gift.webp',
+        './games/math-adventure/assets/objects/can.webp',
+        './games/math-adventure/assets/objects/sphere.webp',
+        './games/math-adventure/assets/rewards/star-badge.webp',
+        './games/math-adventure/assets/rewards/unit-badge.webp',
+        './games/math-adventure/assets/rewards/trophy.webp',
+        './tutorials/math-adventure/index.html',
+        './assets/tutorials/tutorial.css',
+        './js/tutorial-page.js',
+        './assets/game-covers/math-adventure.webp',
       ]),
     }),
   ]);

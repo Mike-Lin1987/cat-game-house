@@ -1,0 +1,61 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const { chromium } = require('playwright');
+
+(async () => {
+  const root = path.resolve(__dirname, '../../..');
+  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+  const server = http.createServer((request, response) => {
+    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+    const filename = path.resolve(root, relative);
+    if (!filename.startsWith(`${root}${path.sep}`) || !fs.existsSync(filename) || !fs.statSync(filename).isFile()) { response.writeHead(404).end('not found'); return; }
+    response.writeHead(200, { 'Content-Type': types[path.extname(filename)] || 'application/octet-stream' });
+    fs.createReadStream(filename).pipe(response);
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch({ headless: true });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const consoleErrors = [];
+  page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+  await page.goto(`${baseUrl}/games/math-adventure/index.html`, { waitUntil: 'networkidle' });
+  assert.match(await page.locator('h1').innerText(), /一年級數學冒險/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+  await page.screenshot({ path: path.resolve(__dirname, '../../../.scratch/math-adventure/mobile-home.png'), fullPage: true });
+  await page.getByRole('button', { name: /開始冒險/ }).click();
+  assert.equal(await page.locator('.answer-button').count(), 3);
+  assert.deepEqual(await page.evaluate(() => [...document.images].filter((image) => !image.complete || image.naturalWidth === 0).map((image) => image.src)), []);
+  await page.locator('.answer-button').nth(1).click();
+  await page.getByRole('button', { name: /下一題/ }).click();
+  assert.match(await page.locator('.game-hud strong').innerText(), /第 2 \/ 200 題/);
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: /開始冒險/ }).click();
+  assert.match(await page.locator('.game-hud strong').innerText(), /第 2 \/ 200 題/);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+  await page.screenshot({ path: path.resolve(__dirname, '../../../.scratch/math-adventure/mobile-game.png'), fullPage: true });
+  await page.getByRole('button', { name: /回首頁/ }).click();
+  await page.getByRole('button', { name: /選擇單元/ }).first().click();
+  assert.equal(await page.locator('[data-action="start-unit"]').count(), 9);
+  await page.getByRole('button', { name: /練習單元 9/ }).click();
+  assert.equal(await page.locator('svg.clock').count(), 1);
+  await page.keyboard.press('1');
+  assert.equal(await page.locator('.feedback').count(), 1);
+  await page.keyboard.press('Enter');
+  assert.match(await page.locator('.game-hud strong').innerText(), /第 2 \/ 15 題/);
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.getByRole('button', { name: /回首頁/ }).click();
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+  await page.screenshot({ path: path.resolve(__dirname, '../../../.scratch/math-adventure/desktop-home.png'), fullPage: true });
+  await page.goto(`${baseUrl}/index.html`, { waitUntil: 'networkidle' });
+  assert.equal(await page.getByText('一年級數學冒險', { exact: true }).count() > 0, true);
+  assert.equal(await page.locator('img[src="./assets/game-covers/math-adventure.webp"]').evaluate((image) => image.naturalWidth > 0), true);
+  assert.deepEqual(consoleErrors, []);
+  await browser.close();
+  await new Promise((resolve) => server.close(resolve));
+  process.stdout.write('browser smoke passed: portal, mobile/desktop, answer, keyboard, clock unit, reload resume, no overflow\n');
+})().catch((error) => { console.error(error); process.exitCode = 1; });

@@ -5,7 +5,7 @@
   "description": "可安裝、可離線且可持續新增遊戲的單機網頁遊戲入口",
   "scripts": {
     "build": "node scripts/build-site.js",
-    "test": "node --test tests/*.test.js tests/cat-color-connect/*.test.js tests/cat-word-solitaire/*.test.js games/abc-sound/tests/*.test.js games/cat-milk-pipes/tests/*.test.js games/cat-storage-master/tests/*.test.js games/cat-triple-match/tests/*.test.js games/cat-courier/tests/*.test.js",
+    "test": "node --test tests/*.test.js tests/cat-color-connect/*.test.js tests/cat-word-solitaire/*.test.js games/abc-sound/tests/*.test.js games/math-adventure/tests/*.test.js games/cat-milk-pipes/tests/*.test.js games/cat-storage-master/tests/*.test.js games/cat-triple-match/tests/*.test.js games/cat-courier/tests/*.test.js",
     "generate-levels": "node scripts/generate-levels.js",
     "generate-cat-connect-levels": "node scripts/cat-color-connect/generate-levels.js",
     "generate-cat-word-layouts": "node scripts/cat-word-solitaire/generate-layouts.js",
@@ -28,6 +28,8 @@
     "validate-levels": "node --test tests/levels.test.js tests/packs.test.js",
     "validate-offline": "node scripts/validate-offline.js",
     "verify-zhuyin-generation": "python games/cat-zhuyin-treasure/scripts/build-expansion-data.py --check",
-    "verify": "npm run validate-cat-connect-levels && npm run validate-cat-word-levels && npm run validate-cat-milk-pipe-levels && npm run validate-cat-storage-levels && npm run validate-cat-triple-levels && npm run validate-cat-courier-levels && npm run verify-zhuyin-generation && npm run validate-offline && npm test && npm run build"
+    "generate-math-questions": "node games/math-adventure/scripts/generate-question-bank.js",
+    "validate-math-questions": "node games/math-adventure/scripts/validate-question-bank.js",
+    "verify": "npm run validate-cat-connect-levels && npm run validate-cat-word-levels && npm run validate-cat-milk-pipe-levels && npm run validate-cat-storage-levels && npm run validate-cat-triple-levels && npm run validate-cat-courier-levels && npm run verify-zhuyin-generation && npm run validate-math-questions && npm run validate-offline && npm test && npm run build"
   }
 }
