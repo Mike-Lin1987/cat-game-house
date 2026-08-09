@@ -53,6 +53,17 @@ test('九款遊戲各有可離線播放的教學頁與 WebM', () => {
     assert.match(page, /開始遊戲/);
     assert.doesNotMatch(page, /https?:\/\//i);
 
+    const posterMatch = page.match(/<video\b[^>]*poster="([^"]+)"/);
+    assert.notEqual(posterMatch, null, `${game.id} 教學頁缺少 poster`);
+    const posterPath = path.resolve(path.dirname(tutorialPath), posterMatch[1]);
+    const posterRelative = `./${path.relative(ROOT, posterPath).replaceAll('\\', '/')}`;
+    assert.equal(posterRelative, game.cover, `${game.id} 教學頁未使用首頁封面`);
+    assert.equal(
+      game.offlineAssets.includes(posterRelative),
+      true,
+      `${game.id} 教學 poster 未加入離線資源`,
+    );
+
     const match = page.match(/<source\b[^>]*src="([^"]+\.webm)"/);
     assert.notEqual(match, null, `${game.id} 教學頁缺少 WebM source`);
     const videoPath = path.resolve(path.dirname(tutorialPath), match[1]);
