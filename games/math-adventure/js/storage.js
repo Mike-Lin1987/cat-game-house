@@ -31,4 +31,3 @@
 
   return { STORAGE_KEY, loadProgress, saveProgress, clearProgress };
 });
-

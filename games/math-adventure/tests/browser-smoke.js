@@ -8,8 +8,15 @@ const path = require('node:path');
 
 function loadPlaywright() {
   try { return require('playwright'); } catch (_error) {
-    const bundledModules = path.join(process.env.USERPROFILE || '', '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
-    return createRequire(path.join(bundledModules, 'package.json'))('playwright');
+    const candidates = [
+      process.env.PLAYWRIGHT_NODE_MODULES,
+      path.join(process.env.USERPROFILE || '', '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),
+    ].filter(Boolean);
+    for (const modulesPath of candidates) {
+      const packageFile = path.join(modulesPath, 'package.json');
+      if (fs.existsSync(packageFile)) return createRequire(packageFile)('playwright');
+    }
+    throw new Error('找不到 Playwright。請在 Codex Desktop 執行，或將 PLAYWRIGHT_NODE_MODULES 指向含 playwright 的 node_modules。');
   }
 }
 

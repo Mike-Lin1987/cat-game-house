@@ -231,7 +231,7 @@ npm run report-cat-word-levels
 
 ## 開發與驗證
 
-需求：Node.js 18 以上。專案沒有 npm runtime dependencies。
+需求：Node.js 18 以上。專案沒有 npm runtime dependencies；完整 `npm run verify` 的瀏覽器 QA 另需 Codex Desktop 內建 Playwright，或設定 `PLAYWRIGHT_NODE_MODULES` 指向可用的 Playwright 安裝。
 
 ```powershell
 npm test

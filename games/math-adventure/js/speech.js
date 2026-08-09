@@ -19,4 +19,3 @@
   function stop() { if (root.speechSynthesis) root.speechSynthesis.cancel(); }
   return { speak, stop };
 });
-

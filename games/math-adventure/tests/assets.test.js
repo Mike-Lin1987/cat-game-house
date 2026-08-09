@@ -25,11 +25,9 @@ test('GPT Image 原創角色、背景、物件與獎勵都為不同的本機 Web
   });
   assert.equal(new Set(hashes).size, ASSETS.length);
 });
-
 test('提示詞文件記錄 17 張最終資產與精確數量圖像原則', () => {
   const prompts = fs.readFileSync(path.resolve(ROOT, '../../docs/gpt-image-prompts.md'), 'utf8');
   assert.match(prompts, /17\. `math-adventure\.webp`/);
   assert.match(prompts, /精確數量題只重複上述單一物件圖/);
   assert.match(prompts, /內建 GPT Image/);
 });
-

@@ -21,3 +21,4 @@ npm run build
 
 題庫產生器採固定規則，輸出 `js/questions.js`；修改產生器後必須重新生成並通過 validator。進度 key 為 `math-adventure:v1`。
 
+完整瀏覽器 QA 使用 Playwright 驗證正式 Sites build、響應式、鍵盤、續玩、單元里程碑與 Service Worker 停服後離線作答。Codex Desktop 會自動使用內建 Playwright；其他環境請將 `PLAYWRIGHT_NODE_MODULES` 指向含 `playwright` 的 `node_modules`，再執行 `npm run verify-math-browser`。
