@@ -25,3 +25,7 @@ test('損壞資料安全修復，清除功能只移除版本化 key', () => {
   assert.equal(storage.getItem(Storage.STORAGE_KEY), null);
 });
 
+test('儲存空間拒絕寫入時明確回報失敗', () => {
+  const storage = { setItem() { throw new Error('quota'); } };
+  assert.equal(Storage.saveProgress(storage, Core.createDefaultProgress()), false);
+});

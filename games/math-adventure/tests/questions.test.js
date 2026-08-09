@@ -51,3 +51,21 @@ test('加減法、分與合及整點視覺資料可獨立驗算', () => {
   }
 });
 
+test('九個單元涵蓋規格指定的主要題型且所有視覺題只有一個答案', () => {
+  const requiredTags = {
+    1: ['數數', '認識0', '指定數量', '順序', '多少', '一樣多'],
+    2: ['長短', '高矮', '厚薄', '排序', '相同起點'],
+    3: ['左邊', '右邊', '前後', '中間', '多少', '一樣多', '排序'],
+    4: ['分解', '合成'],
+    5: ['辨認', '滾動', '堆疊', '分類', '不同類型'],
+    6: ['認讀', '缺數', '前後', '排序', '比較', '兩個一數', '五個一數'],
+    7: ['圖片加法', '橫式加法', '生活情境', '缺少加數', '判斷算式'],
+    8: ['圖片減法', '橫式減法', '生活情境', '缺少數字', '判斷算式'],
+    9: ['時針', '分針', '看時鐘', '選時鐘', '日常作息'],
+  };
+  for (const [unitId, tags] of Object.entries(requiredTags)) {
+    const actual = new Set(Questions.QUESTIONS.filter((question) => question.unitId === Number(unitId)).flatMap((question) => question.tags));
+    for (const tag of tags) assert.equal(actual.has(tag), true, `單元 ${unitId} 缺少 ${tag}`);
+  }
+  assert.equal(Questions.QUESTIONS.every((question) => question.options.filter((option) => option === question.correctAnswer).length === 1), true);
+});

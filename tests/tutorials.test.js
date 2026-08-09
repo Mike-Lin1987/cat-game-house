@@ -12,7 +12,7 @@ function read(relativePath) {
   return fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
 }
 
-test('入口依 catalog 在遊戲名稱旁建立教學影片連結', () => {
+test('入口依 catalog 在遊戲名稱旁建立操作教學連結', () => {
   const portalScript = read('js/portal.js');
   const portalStyles = read('portal.css');
   const tutorialScript = read('js/tutorial-page.js');

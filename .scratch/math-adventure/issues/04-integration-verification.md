@@ -1,6 +1,6 @@
 # Ticket 04：遊戲小屋與離線驗證
 
-Status: reviewing
+Status: completed
 Blocked by: 03-ui-assets
 
 - catalog、備份、Service Worker 與 Sites build。

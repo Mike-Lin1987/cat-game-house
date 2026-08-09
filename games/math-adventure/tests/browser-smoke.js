@@ -3,11 +3,20 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
+const { createRequire } = require('node:module');
 const path = require('node:path');
-const { chromium } = require('playwright');
+
+function loadPlaywright() {
+  try { return require('playwright'); } catch (_error) {
+    const bundledModules = path.join(process.env.USERPROFILE || '', '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules');
+    return createRequire(path.join(bundledModules, 'package.json'))('playwright');
+  }
+}
+
+const { chromium } = loadPlaywright();
 
 (async () => {
-  const root = path.resolve(__dirname, '../../..');
+  const root = process.env.MATH_SMOKE_ROOT || path.resolve(__dirname, '../../../dist/client');
   const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
   const server = http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
@@ -21,9 +30,11 @@ const { chromium } = require('playwright');
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(20_000);
   const consoleErrors = [];
   page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
-  await page.goto(`${baseUrl}/games/math-adventure/index.html`, { waitUntil: 'networkidle' });
+  process.stdout.write('browser smoke: mobile gameplay\n');
+  await page.goto(`${baseUrl}/games/math-adventure/index.html`, { waitUntil: 'domcontentloaded' });
   assert.match(await page.locator('h1').innerText(), /一年級數學冒險/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
   await page.screenshot({ path: path.resolve(__dirname, '../../../.scratch/math-adventure/mobile-home.png'), fullPage: true });
@@ -33,7 +44,7 @@ const { chromium } = require('playwright');
   await page.locator('.answer-button').nth(1).click();
   await page.getByRole('button', { name: /下一題/ }).click();
   assert.match(await page.locator('.game-hud strong').innerText(), /第 2 \/ 200 題/);
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /開始冒險/ }).click();
   assert.match(await page.locator('.game-hud strong').innerText(), /第 2 \/ 200 題/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
@@ -45,17 +56,47 @@ const { chromium } = require('playwright');
   assert.equal(await page.locator('svg.clock').count(), 1);
   await page.keyboard.press('1');
   assert.equal(await page.locator('.feedback').count(), 1);
+  await page.waitForTimeout(950);
   await page.keyboard.press('Enter');
   assert.match(await page.locator('.game-hud strong').innerText(), /第 2 \/ 15 題/);
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.getByRole('button', { name: /回首頁/ }).click();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
   await page.screenshot({ path: path.resolve(__dirname, '../../../.scratch/math-adventure/desktop-home.png'), fullPage: true });
-  await page.goto(`${baseUrl}/index.html`, { waitUntil: 'networkidle' });
+  process.stdout.write('browser smoke: unit milestone\n');
+  await page.evaluate(() => localStorage.setItem('math-adventure:v1', JSON.stringify({ ...window.MathAdventureCore.createDefaultProgress(), currentQuestionId: '025' })));
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: /開始冒險/ }).click();
+  await page.locator('.answer-button').first().click();
+  await page.getByRole('button', { name: /下一題/ }).click();
+  assert.equal(await page.locator('[data-screen="unit-milestone"]').count(), 1);
+  await page.getByRole('button', { name: /先回首頁/ }).click();
+  process.stdout.write('browser smoke: portal and service worker install\n');
+  await page.goto(`${baseUrl}/index.html`, { waitUntil: 'domcontentloaded' });
   assert.equal(await page.getByText('一年級數學冒險', { exact: true }).count() > 0, true);
   assert.equal(await page.locator('img[src="./assets/game-covers/math-adventure.webp"]').evaluate((image) => image.naturalWidth > 0), true);
+  await page.evaluate(async () => Promise.race([
+    navigator.serviceWorker.ready.then(async () => {
+      if (navigator.serviceWorker.controller) return;
+      await new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
+    }),
+    new Promise((_, reject) => setTimeout(() => reject(new Error('Service Worker 在 120 秒內未接管頁面')), 120_000)),
+  ]));
+  process.stdout.write('browser smoke: service worker controlled, preparing question 101\n');
+  await page.goto(`${baseUrl}/games/math-adventure/index.html`, { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => localStorage.setItem('math-adventure:v1', JSON.stringify({ ...window.MathAdventureCore.createDefaultProgress(), currentQuestionId: '101' })));
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: /開始冒險/ }).click();
+  assert.match(await page.locator('.game-hud strong').innerText(), /第 101 \/ 200 題/);
+  await new Promise((resolve) => server.close(resolve));
+  process.stdout.write('browser smoke: server stopped, offline reload\n');
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: /開始冒險/ }).click();
+  assert.match(await page.locator('.game-hud strong').innerText(), /第 101 \/ 200 題/);
+  assert.deepEqual(await page.evaluate(() => [...document.images].filter((image) => !image.complete || image.naturalWidth === 0).map((image) => image.src)), []);
+  await page.locator('.answer-button').first().click();
+  assert.equal(await page.locator('.feedback').count(), 1);
   assert.deepEqual(consoleErrors, []);
   await browser.close();
-  await new Promise((resolve) => server.close(resolve));
-  process.stdout.write('browser smoke passed: portal, mobile/desktop, answer, keyboard, clock unit, reload resume, no overflow\n');
+  process.stdout.write('browser smoke passed: Sites build, portal, mobile/desktop, answer, keyboard, clock unit, reload resume, SW-controlled offline question 101, no overflow\n');
 })().catch((error) => { console.error(error); process.exitCode = 1; });

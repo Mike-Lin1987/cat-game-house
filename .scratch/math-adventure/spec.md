@@ -1,6 +1,6 @@
 # 一年級數學冒險規格
 
-Status: reviewing
+Status: completed
 
 ## Goal
 

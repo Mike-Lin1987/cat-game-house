@@ -15,6 +15,9 @@ test('完整介面提供首頁、四模式、紀錄、語音與鍵盤操作契�
   assert.match(app, /keydown/);
   assert.match(app, /confirm-clear/);
   assert.match(html, /speech\.js/);
+  assert.match(app, /unit-milestone/);
+  assert.match(app, /advanceReady/);
+  assert.match(app, /saveProgress[\s\S]*unable-to-save/);
 });
 
 test('視覺 renderer 以結構化資料繪製數量、長度、分合、形狀與整點時鐘', () => {
@@ -25,4 +28,3 @@ test('視覺 renderer 以結構化資料繪製數量、長度、分合、形狀�
   assert.match(clock, /<svg/);
   assert.match(clock, /rotate\(150 100 100\)/);
 });
-

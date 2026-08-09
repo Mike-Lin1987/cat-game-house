@@ -42,3 +42,11 @@ test('四種模式提供正確題目範圍且快速挑戰固定 20 題', () => {
   assert.equal(Core.createQuestionSequence('quick', progress, { seed: 42 }).length, 20);
 });
 
+test('單元與快速練習不會改變冒險模式目前題號', () => {
+  let progress = Core.recordAnswer(Core.createDefaultProgress(), '001', true, 'adventure');
+  progress = Core.recordAnswer(progress, '002', true, 'unit');
+  progress = Core.sanitizeProgress(progress);
+  assert.equal(progress.currentQuestionId, '002');
+  progress = Core.recordAnswer(progress, '003', false, 'quick');
+  assert.equal(Core.sanitizeProgress(progress).currentQuestionId, '002');
+});

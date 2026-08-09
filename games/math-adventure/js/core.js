@@ -46,8 +46,7 @@
       const correctAttempts = Number.isInteger(raw?.correctAttempts) ? Math.max(0, Math.min(attempts, raw.correctAttempts)) : (correctQuestionIds.includes(id) ? 1 : 0);
       attemptsById[id] = { attempts, correctAttempts, firstTryCorrect: raw?.firstTryCorrect === true };
     }
-    const firstIncomplete = QUESTION_IDS.find((id) => !completedQuestionIds.includes(id));
-    const currentQuestionId = firstIncomplete || '200';
+    const currentQuestionId = QUESTION_IDS.includes(value.currentQuestionId) ? value.currentQuestionId : '001';
     const badges = UNIT_IDS.filter((unitId) => Questions.QUESTIONS.filter((question) => question.unitId === unitId).every((question) => completedQuestionIds.includes(question.id)));
     return {
       version: 1,
@@ -138,7 +137,7 @@
       const completed = ids.filter((id) => progress.completedQuestionIds.includes(id));
       const unitAttempts = completed.reduce((sum, id) => sum + progress.attemptsById[id].attempts, 0);
       const unitCorrect = completed.reduce((sum, id) => sum + progress.attemptsById[id].correctAttempts, 0);
-      return { ...unit, completed: completed.length, accuracy: unitAttempts ? Math.round(unitCorrect / unitAttempts * 100) : 0 };
+      return { ...unit, completed: completed.length, attempts: unitAttempts, accuracy: unitAttempts ? Math.round(unitCorrect / unitAttempts * 100) : 0 };
     });
     return {
       completedCount: progress.completedQuestionIds.length,
@@ -153,4 +152,3 @@
 
   return { createDefaultProgress, sanitizeProgress, recordAnswer, createQuestionSequence, getStats, seededShuffle };
 });
-

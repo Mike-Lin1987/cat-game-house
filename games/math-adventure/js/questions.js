@@ -94,8 +94,7 @@
         {
           "count": 0
         }
-      ],
-      "variant": 1
+      ]
     },
     "options": [
       "0",
@@ -103,9 +102,10 @@
       "2"
     ],
     "correctAnswer": "0",
-    "explanation": "一個一個數，共有 0 個。",
+    "explanation": "沒有任何物品時，用 0 表示。",
     "tags": [
-      "數數"
+      "數數",
+      "認識0"
     ]
   },
   {
@@ -123,8 +123,7 @@
         {
           "count": 1
         }
-      ],
-      "variant": 2
+      ]
     },
     "options": [
       "0",
@@ -152,8 +151,7 @@
         {
           "count": 2
         }
-      ],
-      "variant": 3
+      ]
     },
     "options": [
       "1",
@@ -181,8 +179,7 @@
         {
           "count": 3
         }
-      ],
-      "variant": 4
+      ]
     },
     "options": [
       "3",
@@ -210,8 +207,7 @@
         {
           "count": 4
         }
-      ],
-      "variant": 5
+      ]
     },
     "options": [
       "3",
@@ -239,8 +235,7 @@
         {
           "count": 5
         }
-      ],
-      "variant": 6
+      ]
     },
     "options": [
       "4",
@@ -268,8 +263,7 @@
         {
           "count": 6
         }
-      ],
-      "variant": 7
+      ]
     },
     "options": [
       "6",
@@ -297,8 +291,7 @@
         {
           "count": 7
         }
-      ],
-      "variant": 8
+      ]
     },
     "options": [
       "6",
@@ -326,8 +319,7 @@
         {
           "count": 8
         }
-      ],
-      "variant": 9
+      ]
     },
     "options": [
       "7",
@@ -355,8 +347,7 @@
         {
           "count": 9
         }
-      ],
-      "variant": 10
+      ]
     },
     "options": [
       "9",
@@ -374,92 +365,6 @@
     "unitId": 1,
     "unitName": "10以內的數",
     "difficulty": "easy",
-    "type": "count",
-    "prompt": "圖中有幾個物品？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "object-groups",
-      "asset": "cat",
-      "groups": [
-        {
-          "count": 10
-        }
-      ],
-      "variant": 11
-    },
-    "options": [
-      "9",
-      "10",
-      "8"
-    ],
-    "correctAnswer": "10",
-    "explanation": "一個一個數，共有 10 個。",
-    "tags": [
-      "數數"
-    ]
-  },
-  {
-    "id": "012",
-    "unitId": 1,
-    "unitName": "10以內的數",
-    "difficulty": "easy",
-    "type": "count",
-    "prompt": "圖中有幾個物品？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "object-groups",
-      "asset": "dog",
-      "groups": [
-        {
-          "count": 0
-        }
-      ],
-      "variant": 12
-    },
-    "options": [
-      "1",
-      "2",
-      "0"
-    ],
-    "correctAnswer": "0",
-    "explanation": "一個一個數，共有 0 個。",
-    "tags": [
-      "數數"
-    ]
-  },
-  {
-    "id": "013",
-    "unitId": 1,
-    "unitName": "10以內的數",
-    "difficulty": "easy",
-    "type": "sequence",
-    "prompt": "0 的下一個數是多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-line",
-      "values": [
-        0,
-        "?",
-        2
-      ],
-      "variant": 13
-    },
-    "options": [
-      "1",
-      "0",
-      "2"
-    ],
-    "correctAnswer": "1",
-    "explanation": "數字依序增加 1，所以答案是 1。",
-    "tags": [
-      "順序"
-    ]
-  },
-  {
-    "id": "014",
-    "unitId": 1,
-    "unitName": "10以內的數",
-    "difficulty": "easy",
     "type": "sequence",
     "prompt": "1 的下一個數是多少？",
     "instruction": "選出正確答案",
@@ -469,8 +374,7 @@
         1,
         "?",
         3
-      ],
-      "variant": 14
+      ]
     },
     "options": [
       "1",
@@ -484,7 +388,7 @@
     ]
   },
   {
-    "id": "015",
+    "id": "012",
     "unitId": 1,
     "unitName": "10以內的數",
     "difficulty": "easy",
@@ -497,8 +401,7 @@
         2,
         "?",
         4
-      ],
-      "variant": 15
+      ]
     },
     "options": [
       "2",
@@ -512,7 +415,7 @@
     ]
   },
   {
-    "id": "016",
+    "id": "013",
     "unitId": 1,
     "unitName": "10以內的數",
     "difficulty": "easy",
@@ -525,8 +428,7 @@
         3,
         "?",
         5
-      ],
-      "variant": 16
+      ]
     },
     "options": [
       "4",
@@ -540,7 +442,7 @@
     ]
   },
   {
-    "id": "017",
+    "id": "014",
     "unitId": 1,
     "unitName": "10以內的數",
     "difficulty": "easy",
@@ -553,8 +455,7 @@
         4,
         "?",
         6
-      ],
-      "variant": 17
+      ]
     },
     "options": [
       "4",
@@ -568,31 +469,135 @@
     ]
   },
   {
+    "id": "015",
+    "unitId": 1,
+    "unitName": "10以內的數",
+    "difficulty": "easy",
+    "type": "count",
+    "prompt": "哪一組有 5 個物品？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "labeled-groups",
+      "asset": "apple",
+      "counts": [
+        2,
+        5,
+        1
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "options": [
+      "A",
+      "C",
+      "B"
+    ],
+    "correctAnswer": "B",
+    "explanation": "B 組一個一個數，剛好有 5 個。",
+    "tags": [
+      "指定數量"
+    ]
+  },
+  {
+    "id": "016",
+    "unitId": 1,
+    "unitName": "10以內的數",
+    "difficulty": "easy",
+    "type": "count",
+    "prompt": "哪一組有 6 個物品？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "labeled-groups",
+      "asset": "pencil",
+      "counts": [
+        3,
+        6,
+        2
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "options": [
+      "B",
+      "A",
+      "C"
+    ],
+    "correctAnswer": "B",
+    "explanation": "B 組一個一個數，剛好有 6 個。",
+    "tags": [
+      "指定數量"
+    ]
+  },
+  {
+    "id": "017",
+    "unitId": 1,
+    "unitName": "10以內的數",
+    "difficulty": "easy",
+    "type": "count",
+    "prompt": "哪一組有 7 個物品？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "labeled-groups",
+      "asset": "ball",
+      "counts": [
+        4,
+        7,
+        3
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "correctAnswer": "B",
+    "explanation": "B 組一個一個數，剛好有 7 個。",
+    "tags": [
+      "指定數量"
+    ]
+  },
+  {
     "id": "018",
     "unitId": 1,
     "unitName": "10以內的數",
     "difficulty": "easy",
-    "type": "sequence",
-    "prompt": "5 的下一個數是多少？",
+    "type": "compare",
+    "prompt": "哪一組比較多？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-line",
-      "values": [
-        5,
-        "?",
-        7
+      "kind": "labeled-groups",
+      "asset": "cat",
+      "counts": [
+        2,
+        6,
+        4
       ],
-      "variant": 18
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "5",
-      "7",
-      "6"
+      "A",
+      "C",
+      "B"
     ],
-    "correctAnswer": "6",
-    "explanation": "數字依序增加 1，所以答案是 6。",
+    "correctAnswer": "B",
+    "explanation": "B 組的數量最多。",
     "tags": [
-      "順序"
+      "多少"
     ]
   },
   {
@@ -604,19 +609,26 @@
     "prompt": "哪一組比較少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "compare-groups",
+      "kind": "labeled-groups",
       "asset": "dog",
-      "left": 1,
-      "right": 0,
-      "variant": 19
+      "counts": [
+        3,
+        7,
+        5
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "0",
-      "1",
-      "2"
+      "A",
+      "B",
+      "C"
     ],
-    "correctAnswer": "0",
-    "explanation": "1 和 0 比一比，0 比較少。",
+    "correctAnswer": "A",
+    "explanation": "A 組的數量最少。",
     "tags": [
       "多少"
     ]
@@ -630,19 +642,26 @@
     "prompt": "哪一組比較多？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "compare-groups",
+      "kind": "labeled-groups",
       "asset": "blocks",
-      "left": 4,
-      "right": 5,
-      "variant": 20
+      "counts": [
+        4,
+        8,
+        6
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "4",
-      "5",
-      "6"
+      "A",
+      "B",
+      "C"
     ],
-    "correctAnswer": "5",
-    "explanation": "4 和 5 比一比，5 比較多。",
+    "correctAnswer": "B",
+    "explanation": "B 組的數量最多。",
     "tags": [
       "多少"
     ]
@@ -653,24 +672,31 @@
     "unitName": "10以內的數",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一組比較多？",
+    "prompt": "哪兩組一樣多？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "compare-groups",
-      "asset": "gift",
-      "left": 7,
-      "right": 5,
-      "variant": 21
+      "kind": "labeled-groups",
+      "asset": "pencil",
+      "counts": [
+        3,
+        3,
+        6
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "6",
-      "8",
-      "7"
+      "A和C",
+      "B和C",
+      "A和B"
     ],
-    "correctAnswer": "7",
-    "explanation": "7 和 5 比一比，7 比較多。",
+    "correctAnswer": "A和B",
+    "explanation": "A 組和 B 組都有 3 個，所以一樣多。",
     "tags": [
-      "多少"
+      "一樣多"
     ]
   },
   {
@@ -679,24 +705,31 @@
     "unitName": "10以內的數",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一組比較少？",
+    "prompt": "哪兩組一樣多？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "compare-groups",
-      "asset": "apple",
-      "left": 1,
-      "right": 2,
-      "variant": 22
+      "kind": "labeled-groups",
+      "asset": "ball",
+      "counts": [
+        4,
+        4,
+        7
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "1",
-      "0",
-      "2"
+      "A和B",
+      "A和C",
+      "B和C"
     ],
-    "correctAnswer": "1",
-    "explanation": "1 和 2 比一比，1 比較少。",
+    "correctAnswer": "A和B",
+    "explanation": "A 組和 B 組都有 4 個，所以一樣多。",
     "tags": [
-      "多少"
+      "一樣多"
     ]
   },
   {
@@ -704,25 +737,26 @@
     "unitId": 1,
     "unitName": "10以內的數",
     "difficulty": "easy",
-    "type": "compare",
-    "prompt": "哪一組比較多？",
+    "type": "sequence",
+    "prompt": "5、？、7，中間少了哪個數？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "compare-groups",
-      "asset": "pencil",
-      "left": 4,
-      "right": 2,
-      "variant": 23
+      "kind": "number-line",
+      "values": [
+        5,
+        "?",
+        7
+      ]
     },
     "options": [
-      "3",
-      "4",
-      "5"
+      "5",
+      "6",
+      "7"
     ],
-    "correctAnswer": "4",
-    "explanation": "4 和 2 比一比，4 比較多。",
+    "correctAnswer": "6",
+    "explanation": "5 的下一個數是 6。",
     "tags": [
-      "多少"
+      "順序"
     ]
   },
   {
@@ -730,25 +764,26 @@
     "unitId": 1,
     "unitName": "10以內的數",
     "difficulty": "easy",
-    "type": "compare",
-    "prompt": "哪一組比較多？",
+    "type": "sequence",
+    "prompt": "6、？、8，中間少了哪個數？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "compare-groups",
-      "asset": "ball",
-      "left": 7,
-      "right": 8,
-      "variant": 24
+      "kind": "number-line",
+      "values": [
+        6,
+        "?",
+        8
+      ]
     },
     "options": [
-      "7",
-      "9",
-      "8"
+      "6",
+      "8",
+      "7"
     ],
-    "correctAnswer": "8",
-    "explanation": "7 和 8 比一比，8 比較多。",
+    "correctAnswer": "7",
+    "explanation": "6 的下一個數是 7。",
     "tags": [
-      "多少"
+      "順序"
     ]
   },
   {
@@ -756,25 +791,26 @@
     "unitId": 1,
     "unitName": "10以內的數",
     "difficulty": "easy",
-    "type": "compare",
-    "prompt": "哪一組比較少？",
+    "type": "sequence",
+    "prompt": "7、？、9，中間少了哪個數？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "compare-groups",
-      "asset": "cat",
-      "left": 1,
-      "right": 0,
-      "variant": 25
+      "kind": "number-line",
+      "values": [
+        7,
+        "?",
+        9
+      ]
     },
     "options": [
-      "0",
-      "1",
-      "2"
+      "8",
+      "7",
+      "9"
     ],
-    "correctAnswer": "0",
-    "explanation": "1 和 0 比一比，0 比較少。",
+    "correctAnswer": "8",
+    "explanation": "7 的下一個數是 8。",
     "tags": [
-      "多少"
+      "順序"
     ]
   },
   {
@@ -786,22 +822,22 @@
     "prompt": "哪一支最長？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "length",
       "items": [
         {
           "id": "A",
-          "length": 70
+          "value": 80
         },
         {
           "id": "B",
-          "length": 120
+          "value": 150
         },
         {
           "id": "C",
-          "length": 90
+          "value": 110
         }
-      ],
-      "variant": 26
+      ]
     },
     "options": [
       "A",
@@ -809,7 +845,7 @@
       "C"
     ],
     "correctAnswer": "B",
-    "explanation": "三支都從同一邊開始，B 伸得最遠。",
+    "explanation": "B 的長度最符合題目。",
     "tags": [
       "長短"
     ]
@@ -823,30 +859,30 @@
     "prompt": "哪一支最短？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "length",
       "items": [
         {
           "id": "A",
-          "length": 80
+          "value": 95
         },
         {
           "id": "B",
-          "length": 130
+          "value": 130
         },
         {
           "id": "C",
-          "length": 98
+          "value": 70
         }
-      ],
-      "variant": 27
+      ]
     },
     "options": [
+      "A",
       "B",
-      "C",
-      "A"
+      "C"
     ],
-    "correctAnswer": "A",
-    "explanation": "三支都從同一邊開始，A 最早結束。",
+    "correctAnswer": "C",
+    "explanation": "C 的長度最符合題目。",
     "tags": [
       "長短"
     ]
@@ -857,33 +893,33 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最長？",
+    "prompt": "紅、藍、黃三條線，哪一條伸得最遠？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "length",
       "items": [
         {
           "id": "A",
-          "length": 90
+          "value": 140
         },
         {
           "id": "B",
-          "length": 140
+          "value": 90
         },
         {
           "id": "C",
-          "length": 106
+          "value": 115
         }
-      ],
-      "variant": 28
+      ]
     },
     "options": [
-      "B",
       "A",
+      "B",
       "C"
     ],
-    "correctAnswer": "B",
-    "explanation": "三支都從同一邊開始，B 伸得最遠。",
+    "correctAnswer": "A",
+    "explanation": "A 的長度最符合題目。",
     "tags": [
       "長短"
     ]
@@ -894,33 +930,33 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最短？",
+    "prompt": "三條彩帶中，哪一條最短？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "length",
       "items": [
         {
           "id": "A",
-          "length": 100
+          "value": 105
         },
         {
           "id": "B",
-          "length": 120
+          "value": 75
         },
         {
           "id": "C",
-          "length": 114
+          "value": 155
         }
-      ],
-      "variant": 29
+      ]
     },
     "options": [
-      "B",
       "A",
+      "B",
       "C"
     ],
-    "correctAnswer": "A",
-    "explanation": "三支都從同一邊開始，A 最早結束。",
+    "correctAnswer": "B",
+    "explanation": "B 的長度最符合題目。",
     "tags": [
       "長短"
     ]
@@ -931,25 +967,25 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最長？",
+    "prompt": "哪一棵最高？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "height",
       "items": [
         {
           "id": "A",
-          "length": 70
+          "value": 85
         },
         {
           "id": "B",
-          "length": 130
+          "value": 145
         },
         {
           "id": "C",
-          "length": 122
+          "value": 110
         }
-      ],
-      "variant": 30
+      ]
     },
     "options": [
       "A",
@@ -957,9 +993,9 @@
       "B"
     ],
     "correctAnswer": "B",
-    "explanation": "三支都從同一邊開始，B 伸得最遠。",
+    "explanation": "B 的高度最符合題目。",
     "tags": [
-      "長短"
+      "高矮"
     ]
   },
   {
@@ -968,35 +1004,35 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最短？",
+    "prompt": "哪一棵最矮？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "height",
       "items": [
         {
           "id": "A",
-          "length": 80
+          "value": 130
         },
         {
           "id": "B",
-          "length": 140
+          "value": 95
         },
         {
           "id": "C",
-          "length": 90
+          "value": 155
         }
-      ],
-      "variant": 31
+      ]
     },
     "options": [
-      "A",
       "B",
+      "A",
       "C"
     ],
-    "correctAnswer": "A",
-    "explanation": "三支都從同一邊開始，A 最早結束。",
+    "correctAnswer": "B",
+    "explanation": "B 的高度最符合題目。",
     "tags": [
-      "長短"
+      "高矮"
     ]
   },
   {
@@ -1005,35 +1041,35 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最長？",
+    "prompt": "三座積木塔中，哪一座最高？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "height",
       "items": [
         {
           "id": "A",
-          "length": 90
+          "value": 160
         },
         {
           "id": "B",
-          "length": 120
+          "value": 120
         },
         {
           "id": "C",
-          "length": 98
+          "value": 90
         }
-      ],
-      "variant": 32
+      ]
     },
     "options": [
-      "A",
       "B",
+      "A",
       "C"
     ],
-    "correctAnswer": "B",
-    "explanation": "三支都從同一邊開始，B 伸得最遠。",
+    "correctAnswer": "A",
+    "explanation": "A 的高度最符合題目。",
     "tags": [
-      "長短"
+      "高矮"
     ]
   },
   {
@@ -1042,35 +1078,35 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最短？",
+    "prompt": "哪一本書最厚？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "thickness",
       "items": [
         {
           "id": "A",
-          "length": 100
+          "value": 34
         },
         {
           "id": "B",
-          "length": 130
+          "value": 58
         },
         {
           "id": "C",
-          "length": 106
+          "value": 44
         }
-      ],
-      "variant": 33
+      ]
     },
     "options": [
-      "B",
+      "A",
       "C",
-      "A"
+      "B"
     ],
-    "correctAnswer": "A",
-    "explanation": "三支都從同一邊開始，A 最早結束。",
+    "correctAnswer": "B",
+    "explanation": "B 的厚度最符合題目。",
     "tags": [
-      "長短"
+      "厚薄"
     ]
   },
   {
@@ -1079,25 +1115,25 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最長？",
+    "prompt": "哪一本書最薄？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "thickness",
       "items": [
         {
           "id": "A",
-          "length": 70
+          "value": 48
         },
         {
           "id": "B",
-          "length": 140
+          "value": 30
         },
         {
           "id": "C",
-          "length": 114
+          "value": 66
         }
-      ],
-      "variant": 34
+      ]
     },
     "options": [
       "B",
@@ -1105,9 +1141,9 @@
       "C"
     ],
     "correctAnswer": "B",
-    "explanation": "三支都從同一邊開始，B 伸得最遠。",
+    "explanation": "B 的厚度最符合題目。",
     "tags": [
-      "長短"
+      "厚薄"
     ]
   },
   {
@@ -1116,25 +1152,25 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最短？",
+    "prompt": "三塊木板中，哪一塊最厚？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "thickness",
       "items": [
         {
           "id": "A",
-          "length": 80
+          "value": 72
         },
         {
           "id": "B",
-          "length": 120
+          "value": 45
         },
         {
           "id": "C",
-          "length": 122
+          "value": 60
         }
-      ],
-      "variant": 35
+      ]
     },
     "options": [
       "B",
@@ -1142,9 +1178,9 @@
       "C"
     ],
     "correctAnswer": "A",
-    "explanation": "三支都從同一邊開始，A 最早結束。",
+    "explanation": "A 的厚度最符合題目。",
     "tags": [
-      "長短"
+      "厚薄"
     ]
   },
   {
@@ -1153,35 +1189,35 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最長？",
+    "prompt": "從最短排到最長，哪個順序正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "length",
       "items": [
         {
           "id": "A",
-          "length": 90
+          "value": 90
         },
         {
           "id": "B",
-          "length": 130
+          "value": 140
         },
         {
           "id": "C",
-          "length": 90
+          "value": 115
         }
-      ],
-      "variant": 36
+      ]
     },
     "options": [
-      "A",
-      "C",
-      "B"
+      "A、B、C",
+      "C、B、A",
+      "A、C、B"
     ],
-    "correctAnswer": "B",
-    "explanation": "三支都從同一邊開始，B 伸得最遠。",
+    "correctAnswer": "A、C、B",
+    "explanation": "比較共同起點後，順序是 A、C、B。",
     "tags": [
-      "長短"
+      "排序"
     ]
   },
   {
@@ -1190,35 +1226,35 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最短？",
+    "prompt": "從最短排到最長，哪個順序正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "length",
       "items": [
         {
           "id": "A",
-          "length": 100
+          "value": 150
         },
         {
           "id": "B",
-          "length": 140
+          "value": 80
         },
         {
           "id": "C",
-          "length": 98
+          "value": 120
         }
-      ],
-      "variant": 37
+      ]
     },
     "options": [
-      "C",
-      "A",
-      "B"
+      "B、C、A",
+      "A、B、C",
+      "C、B、A"
     ],
-    "correctAnswer": "C",
-    "explanation": "三支都從同一邊開始，C 最早結束。",
+    "correctAnswer": "B、C、A",
+    "explanation": "比較共同起點後，順序是 B、C、A。",
     "tags": [
-      "長短"
+      "排序"
     ]
   },
   {
@@ -1227,35 +1263,35 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最長？",
+    "prompt": "從最短排到最長，哪個順序正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "length",
       "items": [
         {
           "id": "A",
-          "length": 70
+          "value": 105
         },
         {
           "id": "B",
-          "length": 120
+          "value": 135
         },
         {
           "id": "C",
-          "length": 106
+          "value": 75
         }
-      ],
-      "variant": 38
+      ]
     },
     "options": [
-      "A",
-      "B",
-      "C"
+      "A、B、C",
+      "C、A、B",
+      "C、B、A"
     ],
-    "correctAnswer": "B",
-    "explanation": "三支都從同一邊開始，B 伸得最遠。",
+    "correctAnswer": "C、A、B",
+    "explanation": "比較共同起點後，順序是 C、A、B。",
     "tags": [
-      "長短"
+      "排序"
     ]
   },
   {
@@ -1264,35 +1300,36 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最短？",
+    "prompt": "三支鉛筆從同一起點排好，哪一支最長？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "length",
+      "sameStart": true,
       "items": [
         {
           "id": "A",
-          "length": 80
+          "value": 120
         },
         {
           "id": "B",
-          "length": 130
+          "value": 165
         },
         {
           "id": "C",
-          "length": 114
+          "value": 95
         }
-      ],
-      "variant": 39
+      ]
     },
     "options": [
-      "B",
+      "A",
       "C",
-      "A"
+      "B"
     ],
-    "correctAnswer": "A",
-    "explanation": "三支都從同一邊開始，A 最早結束。",
+    "correctAnswer": "B",
+    "explanation": "從同一條起點線比較，B 伸得最遠。",
     "tags": [
-      "長短"
+      "相同起點"
     ]
   },
   {
@@ -1301,25 +1338,26 @@
     "unitName": "比長短",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一支最長？",
+    "prompt": "三支鉛筆從同一起點排好，哪一支最短？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "length-bars",
+      "kind": "measurement-bars",
+      "measure": "length",
+      "sameStart": true,
       "items": [
         {
           "id": "A",
-          "length": 90
+          "value": 150
         },
         {
           "id": "B",
-          "length": 140
+          "value": 80
         },
         {
           "id": "C",
-          "length": 122
+          "value": 115
         }
-      ],
-      "variant": 40
+      ]
     },
     "options": [
       "B",
@@ -1327,9 +1365,9 @@
       "C"
     ],
     "correctAnswer": "B",
-    "explanation": "三支都從同一邊開始，B 伸得最遠。",
+    "explanation": "從同一條起點線比較，B 最早結束。",
     "tags": [
-      "長短"
+      "相同起點"
     ]
   },
   {
@@ -1338,25 +1376,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從左邊數是第幾個？",
+    "prompt": "黃色圈圈的物品從左邊數是第幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
       "asset": "apple",
       "count": 5,
-      "markedIndex": 0,
-      "direction": "left",
-      "variant": 41
+      "markedIndex": 1,
+      "direction": "left"
     },
     "options": [
-      "2",
       "1",
+      "2",
       "3"
     ],
-    "correctAnswer": "1",
-    "explanation": "從左邊開始數，標記的是第 1 個。",
+    "correctAnswer": "2",
+    "explanation": "從左邊開始數，是第 2 個。",
     "tags": [
-      "位置"
+      "左邊"
     ]
   },
   {
@@ -1365,25 +1402,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從右邊數是第幾個？",
+    "prompt": "黃色圈圈的物品從右邊數是第幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
       "asset": "pencil",
       "count": 6,
-      "markedIndex": 2,
-      "direction": "right",
-      "variant": 42
+      "markedIndex": 3,
+      "direction": "right"
     },
     "options": [
-      "3",
-      "5",
-      "4"
+      "2",
+      "4",
+      "3"
     ],
-    "correctAnswer": "4",
-    "explanation": "從右邊開始數，標記的是第 4 個。",
+    "correctAnswer": "3",
+    "explanation": "從右邊開始數，是第 3 個。",
     "tags": [
-      "位置"
+      "右邊"
     ]
   },
   {
@@ -1392,25 +1428,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從左邊數是第幾個？",
+    "prompt": "黃色圈圈的物品從左邊數是第幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
       "asset": "ball",
       "count": 7,
-      "markedIndex": 4,
-      "direction": "left",
-      "variant": 43
+      "markedIndex": 5,
+      "direction": "left"
     },
     "options": [
+      "6",
       "5",
-      "4",
-      "6"
+      "7"
     ],
-    "correctAnswer": "5",
-    "explanation": "從左邊開始數，標記的是第 5 個。",
+    "correctAnswer": "6",
+    "explanation": "從左邊開始數，是第 6 個。",
     "tags": [
-      "位置"
+      "左邊"
     ]
   },
   {
@@ -1419,25 +1454,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從右邊數是第幾個？",
+    "prompt": "黃色圈圈的物品從右邊數是第幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
       "asset": "cat",
       "count": 8,
-      "markedIndex": 6,
-      "direction": "right",
-      "variant": 44
+      "markedIndex": 7,
+      "direction": "right"
     },
     "options": [
-      "1",
       "2",
+      "1",
       "3"
     ],
-    "correctAnswer": "2",
-    "explanation": "從右邊開始數，標記的是第 2 個。",
+    "correctAnswer": "1",
+    "explanation": "從右邊開始數，是第 1 個。",
     "tags": [
-      "位置"
+      "右邊"
     ]
   },
   {
@@ -1446,25 +1480,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從左邊數是第幾個？",
+    "prompt": "黃色圈圈的物品從左邊數是第幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
       "asset": "dog",
       "count": 5,
-      "markedIndex": 3,
-      "direction": "left",
-      "variant": 45
+      "markedIndex": 4,
+      "direction": "left"
     },
     "options": [
+      "4",
       "3",
-      "5",
-      "4"
+      "5"
     ],
-    "correctAnswer": "4",
-    "explanation": "從左邊開始數，標記的是第 4 個。",
+    "correctAnswer": "5",
+    "explanation": "從左邊開始數，是第 5 個。",
     "tags": [
-      "位置"
+      "左邊"
     ]
   },
   {
@@ -1473,25 +1506,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從右邊數是第幾個？",
+    "prompt": "黃色圈圈的物品從右邊數是第幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
       "asset": "blocks",
       "count": 6,
-      "markedIndex": 4,
-      "direction": "right",
-      "variant": 46
+      "markedIndex": 5,
+      "direction": "right"
     },
     "options": [
-      "2",
       "1",
+      "2",
       "3"
     ],
-    "correctAnswer": "2",
-    "explanation": "從右邊開始數，標記的是第 2 個。",
+    "correctAnswer": "1",
+    "explanation": "從右邊開始數，是第 1 個。",
     "tags": [
-      "位置"
+      "右邊"
     ]
   },
   {
@@ -1500,25 +1532,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從左邊數是第幾個？",
+    "prompt": "黃色圈圈的物品從左邊數是第幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
       "asset": "gift",
       "count": 7,
-      "markedIndex": 5,
-      "direction": "left",
-      "variant": 47
+      "markedIndex": 6,
+      "direction": "left"
     },
     "options": [
-      "5",
       "6",
-      "7"
+      "7",
+      "5"
     ],
-    "correctAnswer": "6",
-    "explanation": "從左邊開始數，標記的是第 6 個。",
+    "correctAnswer": "7",
+    "explanation": "從左邊開始數，是第 7 個。",
     "tags": [
-      "位置"
+      "左邊"
     ]
   },
   {
@@ -1527,25 +1558,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從右邊數是第幾個？",
+    "prompt": "黃色圈圈的物品從右邊數是第幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
       "asset": "apple",
       "count": 8,
-      "markedIndex": 6,
-      "direction": "right",
-      "variant": 48
+      "markedIndex": 7,
+      "direction": "right"
     },
     "options": [
-      "1",
+      "2",
       "3",
-      "2"
+      "1"
     ],
-    "correctAnswer": "2",
-    "explanation": "從右邊開始數，標記的是第 2 個。",
+    "correctAnswer": "1",
+    "explanation": "從右邊開始數，是第 1 個。",
     "tags": [
-      "位置"
+      "右邊"
     ]
   },
   {
@@ -1554,15 +1584,14 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從左邊數是第幾個？",
+    "prompt": "黃色圈圈的物品前面有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
-      "asset": "pencil",
-      "count": 5,
-      "markedIndex": 1,
-      "direction": "left",
-      "variant": 49
+      "asset": "ball",
+      "count": 6,
+      "markedIndex": 2,
+      "direction": "left"
     },
     "options": [
       "2",
@@ -1570,9 +1599,9 @@
       "3"
     ],
     "correctAnswer": "2",
-    "explanation": "從左邊開始數，標記的是第 2 個。",
+    "explanation": "前面共有 2 個。",
     "tags": [
-      "位置"
+      "前後"
     ]
   },
   {
@@ -1581,25 +1610,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從右邊數是第幾個？",
+    "prompt": "黃色圈圈的物品後面有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
-      "asset": "ball",
-      "count": 6,
-      "markedIndex": 0,
-      "direction": "right",
-      "variant": 50
+      "asset": "cat",
+      "count": 7,
+      "markedIndex": 3,
+      "direction": "left"
     },
     "options": [
-      "5",
-      "6",
+      "2",
+      "3",
       "4"
     ],
-    "correctAnswer": "6",
-    "explanation": "從右邊開始數，標記的是第 6 個。",
+    "correctAnswer": "3",
+    "explanation": "後面共有 3 個。",
     "tags": [
-      "位置"
+      "前後"
     ]
   },
   {
@@ -1608,25 +1636,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從左邊數是第幾個？",
+    "prompt": "黃色圈圈的物品前面有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
-      "asset": "cat",
-      "count": 7,
-      "markedIndex": 6,
-      "direction": "left",
-      "variant": 51
+      "asset": "dog",
+      "count": 8,
+      "markedIndex": 4,
+      "direction": "left"
     },
     "options": [
-      "6",
+      "3",
       "5",
-      "7"
+      "4"
     ],
-    "correctAnswer": "7",
-    "explanation": "從左邊開始數，標記的是第 7 個。",
+    "correctAnswer": "4",
+    "explanation": "前面共有 4 個。",
     "tags": [
-      "位置"
+      "前後"
     ]
   },
   {
@@ -1635,25 +1662,24 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "position",
-    "prompt": "標記的物品從右邊數是第幾個？",
+    "prompt": "5 個位置中，中間是第幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "position-row",
-      "asset": "dog",
-      "count": 8,
-      "markedIndex": 6,
-      "direction": "right",
-      "variant": 52
+      "asset": "cat",
+      "count": 5,
+      "markedIndex": -1,
+      "direction": "left"
     },
     "options": [
+      "3",
       "2",
-      "1",
-      "3"
+      "4"
     ],
-    "correctAnswer": "2",
-    "explanation": "從右邊開始數，標記的是第 2 個。",
+    "correctAnswer": "3",
+    "explanation": "5 個位置的正中間是第 3 個。",
     "tags": [
-      "位置"
+      "中間"
     ]
   },
   {
@@ -1661,33 +1687,25 @@
     "unitId": 3,
     "unitName": "排順序、比多少",
     "difficulty": "easy",
-    "type": "compare",
-    "prompt": "哪一組最多？",
+    "type": "position",
+    "prompt": "7 個位置中，中間是第幾個？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "labeled-groups",
-      "asset": "blocks",
-      "counts": [
-        2,
-        4,
-        3
-      ],
-      "labels": [
-        "A",
-        "B",
-        "C"
-      ],
-      "variant": 53
+      "kind": "position-row",
+      "asset": "dog",
+      "count": 7,
+      "markedIndex": -1,
+      "direction": "left"
     },
     "options": [
-      "A",
-      "B",
-      "C"
+      "3",
+      "4",
+      "5"
     ],
-    "correctAnswer": "B",
-    "explanation": "數一數三組物品，B 組最多。",
+    "correctAnswer": "4",
+    "explanation": "7 個位置的正中間是第 4 個。",
     "tags": [
-      "多少"
+      "中間"
     ]
   },
   {
@@ -1696,30 +1714,29 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一組最少？",
+    "prompt": "哪一組最多？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "labeled-groups",
-      "asset": "gift",
+      "asset": "apple",
       "counts": [
-        3,
-        5,
+        2,
+        6,
         4
       ],
       "labels": [
         "A",
         "B",
         "C"
-      ],
-      "variant": 54
+      ]
     },
     "options": [
-      "B",
+      "A",
       "C",
-      "A"
+      "B"
     ],
-    "correctAnswer": "A",
-    "explanation": "數一數三組物品，A 組最少。",
+    "correctAnswer": "B",
+    "explanation": "B 組最多。",
     "tags": [
       "多少"
     ]
@@ -1730,30 +1747,29 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一組最多？",
+    "prompt": "哪一組最少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "labeled-groups",
-      "asset": "apple",
+      "asset": "pencil",
       "counts": [
-        4,
-        6,
+        3,
+        7,
         5
       ],
       "labels": [
         "A",
         "B",
         "C"
-      ],
-      "variant": 55
+      ]
     },
     "options": [
-      "B",
       "A",
+      "B",
       "C"
     ],
-    "correctAnswer": "B",
-    "explanation": "數一數三組物品，B 組最多。",
+    "correctAnswer": "A",
+    "explanation": "A 組最少。",
     "tags": [
       "多少"
     ]
@@ -1764,30 +1780,29 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一組最少？",
+    "prompt": "哪一組最多？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "labeled-groups",
-      "asset": "pencil",
+      "asset": "ball",
       "counts": [
-        5,
         4,
-        1
+        8,
+        6
       ],
       "labels": [
         "A",
         "B",
         "C"
-      ],
-      "variant": 56
+      ]
     },
     "options": [
       "A",
-      "C",
-      "B"
+      "B",
+      "C"
     ],
-    "correctAnswer": "C",
-    "explanation": "數一數三組物品，C 組最少。",
+    "correctAnswer": "B",
+    "explanation": "B 組最多。",
     "tags": [
       "多少"
     ]
@@ -1798,32 +1813,31 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一組最多？",
+    "prompt": "哪兩組一樣多？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "labeled-groups",
-      "asset": "ball",
+      "asset": "dog",
       "counts": [
         2,
         5,
-        2
+        5
       ],
       "labels": [
         "A",
         "B",
         "C"
-      ],
-      "variant": 57
+      ]
     },
     "options": [
-      "A",
-      "C",
-      "B"
+      "A和B",
+      "A和C",
+      "B和C"
     ],
-    "correctAnswer": "B",
-    "explanation": "數一數三組物品，B 組最多。",
+    "correctAnswer": "B和C",
+    "explanation": "B 組和 C 組都有 5 個。",
     "tags": [
-      "多少"
+      "一樣多"
     ]
   },
   {
@@ -1832,32 +1846,31 @@
     "unitName": "排順序、比多少",
     "difficulty": "easy",
     "type": "compare",
-    "prompt": "哪一組最少？",
+    "prompt": "哪兩組一樣多？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "labeled-groups",
-      "asset": "cat",
+      "asset": "blocks",
       "counts": [
         3,
         6,
-        3
+        6
       ],
       "labels": [
         "A",
         "B",
         "C"
-      ],
-      "variant": 58
+      ]
     },
     "options": [
-      "A",
-      "B",
-      "C"
+      "B和C",
+      "A和B",
+      "A和C"
     ],
-    "correctAnswer": "A",
-    "explanation": "數一數三組物品，A 組最少。",
+    "correctAnswer": "B和C",
+    "explanation": "B 組和 C 組都有 6 個。",
     "tags": [
-      "多少"
+      "一樣多"
     ]
   },
   {
@@ -1865,33 +1878,26 @@
     "unitId": 3,
     "unitName": "排順序、比多少",
     "difficulty": "easy",
-    "type": "compare",
-    "prompt": "哪一組最多？",
+    "type": "sequence",
+    "prompt": "從小到大排列，哪個順序正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "labeled-groups",
-      "asset": "dog",
-      "counts": [
-        4,
-        4,
-        4
-      ],
-      "labels": [
-        "A",
-        "B",
-        "C"
-      ],
-      "variant": 59
+      "kind": "number-cards",
+      "values": [
+        3,
+        1,
+        2
+      ]
     },
     "options": [
-      "B",
-      "A",
-      "C"
+      "3、2、1",
+      "1、2、3",
+      "3、1、2"
     ],
-    "correctAnswer": "A",
-    "explanation": "數一數三組物品，A 組最多。",
+    "correctAnswer": "1、2、3",
+    "explanation": "從最小的數開始，順序是 1、2、3。",
     "tags": [
-      "多少"
+      "排序"
     ]
   },
   {
@@ -1899,33 +1905,26 @@
     "unitId": 3,
     "unitName": "排順序、比多少",
     "difficulty": "easy",
-    "type": "compare",
-    "prompt": "哪一組最少？",
+    "type": "sequence",
+    "prompt": "從小到大排列，哪個順序正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "labeled-groups",
-      "asset": "blocks",
-      "counts": [
-        5,
-        5,
-        5
-      ],
-      "labels": [
-        "A",
-        "B",
-        "C"
-      ],
-      "variant": 60
+      "kind": "number-cards",
+      "values": [
+        7,
+        9,
+        8
+      ]
     },
     "options": [
-      "B",
-      "C",
-      "A"
+      "9、8、7",
+      "7、9、8",
+      "7、8、9"
     ],
-    "correctAnswer": "A",
-    "explanation": "數一數三組物品，A 組最少。",
+    "correctAnswer": "7、8、9",
+    "explanation": "從最小的數開始，順序是 7、8、9。",
     "tags": [
-      "多少"
+      "排序"
     ]
   },
   {
@@ -1934,24 +1933,24 @@
     "unitName": "分與合",
     "difficulty": "easy",
     "type": "number-bond",
-    "prompt": "2 可以分成 0 和多少？",
+    "prompt": "2 可以分成 1 和多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-bond",
       "total": 2,
-      "left": 0,
+      "left": 1,
       "right": null,
-      "variant": 61
+      "missing": "right"
     },
     "options": [
-      "2",
       "1",
-      "3"
+      "0",
+      "2"
     ],
-    "correctAnswer": "2",
-    "explanation": "0 和 2 合起來是 2。",
+    "correctAnswer": "1",
+    "explanation": "1 和 1 合起來是 2。",
     "tags": [
-      "分與合"
+      "分解"
     ]
   },
   {
@@ -1967,7 +1966,7 @@
       "total": 3,
       "left": 1,
       "right": null,
-      "variant": 62
+      "missing": "right"
     },
     "options": [
       "1",
@@ -1977,11 +1976,63 @@
     "correctAnswer": "2",
     "explanation": "1 和 2 合起來是 3。",
     "tags": [
-      "分與合"
+      "分解"
     ]
   },
   {
     "id": "063",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-bond",
+    "prompt": "3 可以分成 2 和多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": 3,
+      "left": 2,
+      "right": null,
+      "missing": "right"
+    },
+    "options": [
+      "0",
+      "2",
+      "1"
+    ],
+    "correctAnswer": "1",
+    "explanation": "2 和 1 合起來是 3。",
+    "tags": [
+      "分解"
+    ]
+  },
+  {
+    "id": "064",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-bond",
+    "prompt": "4 可以分成 1 和多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": 4,
+      "left": 1,
+      "right": null,
+      "missing": "right"
+    },
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "correctAnswer": "3",
+    "explanation": "1 和 3 合起來是 4。",
+    "tags": [
+      "分解"
+    ]
+  },
+  {
+    "id": "065",
     "unitId": 4,
     "unitName": "分與合",
     "difficulty": "easy",
@@ -1993,69 +2044,17 @@
       "total": 4,
       "left": 2,
       "right": null,
-      "variant": 63
+      "missing": "right"
     },
     "options": [
       "1",
-      "3",
-      "2"
+      "2",
+      "3"
     ],
     "correctAnswer": "2",
     "explanation": "2 和 2 合起來是 4。",
     "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "064",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "5 可以分成 3 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 5,
-      "left": 3,
-      "right": null,
-      "variant": 64
-    },
-    "options": [
-      "2",
-      "1",
-      "3"
-    ],
-    "correctAnswer": "2",
-    "explanation": "3 和 2 合起來是 5。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "065",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "6 可以分成 4 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 6,
-      "left": 4,
-      "right": null,
-      "variant": 65
-    },
-    "options": [
-      "1",
-      "2",
-      "3"
-    ],
-    "correctAnswer": "2",
-    "explanation": "4 和 2 合起來是 6。",
-    "tags": [
-      "分與合"
+      "分解"
     ]
   },
   {
@@ -2064,184 +2063,28 @@
     "unitName": "分與合",
     "difficulty": "easy",
     "type": "number-bond",
-    "prompt": "7 可以分成 5 和多少？",
+    "prompt": "5 可以分成 1 和多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-bond",
-      "total": 7,
-      "left": 5,
+      "total": 5,
+      "left": 1,
       "right": null,
-      "variant": 66
+      "missing": "right"
     },
     "options": [
-      "1",
       "3",
-      "2"
+      "5",
+      "4"
     ],
-    "correctAnswer": "2",
-    "explanation": "5 和 2 合起來是 7。",
+    "correctAnswer": "4",
+    "explanation": "1 和 4 合起來是 5。",
     "tags": [
-      "分與合"
+      "分解"
     ]
   },
   {
     "id": "067",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "8 可以分成 6 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 8,
-      "left": 6,
-      "right": null,
-      "variant": 67
-    },
-    "options": [
-      "2",
-      "1",
-      "3"
-    ],
-    "correctAnswer": "2",
-    "explanation": "6 和 2 合起來是 8。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "068",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "9 可以分成 7 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 9,
-      "left": 7,
-      "right": null,
-      "variant": 68
-    },
-    "options": [
-      "1",
-      "2",
-      "3"
-    ],
-    "correctAnswer": "2",
-    "explanation": "7 和 2 合起來是 9。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "069",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "10 可以分成 8 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 10,
-      "left": 8,
-      "right": null,
-      "variant": 69
-    },
-    "options": [
-      "1",
-      "3",
-      "2"
-    ],
-    "correctAnswer": "2",
-    "explanation": "8 和 2 合起來是 10。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "070",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "2 可以分成 1 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 2,
-      "left": 1,
-      "right": null,
-      "variant": 70
-    },
-    "options": [
-      "1",
-      "0",
-      "2"
-    ],
-    "correctAnswer": "1",
-    "explanation": "1 和 1 合起來是 2。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "071",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "3 可以分成 1 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 3,
-      "left": 1,
-      "right": null,
-      "variant": 71
-    },
-    "options": [
-      "1",
-      "2",
-      "3"
-    ],
-    "correctAnswer": "2",
-    "explanation": "1 和 2 合起來是 3。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "072",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "4 可以分成 3 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 4,
-      "left": 3,
-      "right": null,
-      "variant": 72
-    },
-    "options": [
-      "0",
-      "2",
-      "1"
-    ],
-    "correctAnswer": "1",
-    "explanation": "3 和 1 合起來是 4。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "073",
     "unitId": 4,
     "unitName": "分與合",
     "difficulty": "easy",
@@ -2253,7 +2096,7 @@
       "total": 5,
       "left": 2,
       "right": null,
-      "variant": 73
+      "missing": "right"
     },
     "options": [
       "3",
@@ -2263,248 +2106,40 @@
     "correctAnswer": "3",
     "explanation": "2 和 3 合起來是 5。",
     "tags": [
-      "分與合"
+      "分解"
     ]
   },
   {
-    "id": "074",
+    "id": "068",
     "unitId": 4,
     "unitName": "分與合",
     "difficulty": "easy",
     "type": "number-bond",
-    "prompt": "6 可以分成 1 和多少？",
+    "prompt": "6 可以分成 2 和多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-bond",
       "total": 6,
-      "left": 1,
+      "left": 2,
       "right": null,
-      "variant": 74
-    },
-    "options": [
-      "4",
-      "5",
-      "6"
-    ],
-    "correctAnswer": "5",
-    "explanation": "1 和 5 合起來是 6。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "075",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "7 可以分成 0 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 7,
-      "left": 0,
-      "right": null,
-      "variant": 75
-    },
-    "options": [
-      "6",
-      "8",
-      "7"
-    ],
-    "correctAnswer": "7",
-    "explanation": "0 和 7 合起來是 7。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "076",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "8 可以分成 7 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 8,
-      "left": 7,
-      "right": null,
-      "variant": 76
-    },
-    "options": [
-      "1",
-      "0",
-      "2"
-    ],
-    "correctAnswer": "1",
-    "explanation": "7 和 1 合起來是 8。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "077",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "9 可以分成 7 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 9,
-      "left": 7,
-      "right": null,
-      "variant": 77
-    },
-    "options": [
-      "1",
-      "2",
-      "3"
-    ],
-    "correctAnswer": "2",
-    "explanation": "7 和 2 合起來是 9。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "078",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "10 可以分成 7 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 10,
-      "left": 7,
-      "right": null,
-      "variant": 78
-    },
-    "options": [
-      "2",
-      "4",
-      "3"
-    ],
-    "correctAnswer": "3",
-    "explanation": "7 和 3 合起來是 10。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "079",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "2 可以分成 0 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 2,
-      "left": 0,
-      "right": null,
-      "variant": 79
-    },
-    "options": [
-      "2",
-      "1",
-      "3"
-    ],
-    "correctAnswer": "2",
-    "explanation": "0 和 2 合起來是 2。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "080",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "easy",
-    "type": "number-bond",
-    "prompt": "3 可以分成 1 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 3,
-      "left": 1,
-      "right": null,
-      "variant": 80
-    },
-    "options": [
-      "1",
-      "2",
-      "3"
-    ],
-    "correctAnswer": "2",
-    "explanation": "1 和 2 合起來是 3。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "081",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "medium",
-    "type": "number-bond",
-    "prompt": "4 可以分成 0 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 4,
-      "left": 0,
-      "right": null,
-      "variant": 81
+      "missing": "right"
     },
     "options": [
       "3",
-      "5",
-      "4"
-    ],
-    "correctAnswer": "4",
-    "explanation": "0 和 4 合起來是 4。",
-    "tags": [
-      "分與合"
-    ]
-  },
-  {
-    "id": "082",
-    "unitId": 4,
-    "unitName": "分與合",
-    "difficulty": "medium",
-    "type": "number-bond",
-    "prompt": "5 可以分成 1 和多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-bond",
-      "total": 5,
-      "left": 1,
-      "right": null,
-      "variant": 82
-    },
-    "options": [
       "4",
-      "3",
       "5"
     ],
     "correctAnswer": "4",
-    "explanation": "1 和 4 合起來是 5。",
+    "explanation": "2 和 4 合起來是 6。",
     "tags": [
-      "分與合"
+      "分解"
     ]
   },
   {
-    "id": "083",
+    "id": "069",
     "unitId": 4,
     "unitName": "分與合",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "type": "number-bond",
     "prompt": "6 可以分成 4 和多少？",
     "instruction": "選出正確答案",
@@ -2513,33 +2148,85 @@
       "total": 6,
       "left": 4,
       "right": null,
-      "variant": 83
+      "missing": "right"
     },
     "options": [
       "1",
-      "2",
-      "3"
+      "3",
+      "2"
     ],
     "correctAnswer": "2",
     "explanation": "4 和 2 合起來是 6。",
     "tags": [
-      "分與合"
+      "分解"
     ]
   },
   {
-    "id": "084",
+    "id": "070",
     "unitId": 4,
     "unitName": "分與合",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "type": "number-bond",
-    "prompt": "7 可以分成 2 和多少？",
+    "prompt": "7 可以分成 3 和多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-bond",
       "total": 7,
-      "left": 2,
+      "left": 3,
       "right": null,
-      "variant": 84
+      "missing": "right"
+    },
+    "options": [
+      "4",
+      "3",
+      "5"
+    ],
+    "correctAnswer": "4",
+    "explanation": "3 和 4 合起來是 7。",
+    "tags": [
+      "分解"
+    ]
+  },
+  {
+    "id": "071",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-bond",
+    "prompt": "8 可以分成 5 和多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": 8,
+      "left": 5,
+      "right": null,
+      "missing": "right"
+    },
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "3",
+    "explanation": "5 和 3 合起來是 8。",
+    "tags": [
+      "分解"
+    ]
+  },
+  {
+    "id": "072",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-bond",
+    "prompt": "9 可以分成 4 和多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": 9,
+      "left": 4,
+      "right": null,
+      "missing": "right"
     },
     "options": [
       "4",
@@ -2547,9 +2234,332 @@
       "5"
     ],
     "correctAnswer": "5",
-    "explanation": "2 和 5 合起來是 7。",
+    "explanation": "4 和 5 合起來是 9。",
     "tags": [
-      "分與合"
+      "分解"
+    ]
+  },
+  {
+    "id": "073",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-bond",
+    "prompt": "10 可以分成 6 和多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": 10,
+      "left": 6,
+      "right": null,
+      "missing": "right"
+    },
+    "options": [
+      "4",
+      "3",
+      "5"
+    ],
+    "correctAnswer": "4",
+    "explanation": "6 和 4 合起來是 10。",
+    "tags": [
+      "分解"
+    ]
+  },
+  {
+    "id": "074",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-choice",
+    "prompt": "1 和 2 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 1,
+      "right": 2,
+      "answerTotal": 3,
+      "missing": "total"
+    },
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "correctAnswer": "3",
+    "explanation": "1 加 2，合起來是 3。",
+    "tags": [
+      "合成"
+    ]
+  },
+  {
+    "id": "075",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-choice",
+    "prompt": "1 和 3 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 1,
+      "right": 3,
+      "answerTotal": 4,
+      "missing": "total"
+    },
+    "options": [
+      "3",
+      "5",
+      "4"
+    ],
+    "correctAnswer": "4",
+    "explanation": "1 加 3，合起來是 4。",
+    "tags": [
+      "合成"
+    ]
+  },
+  {
+    "id": "076",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-choice",
+    "prompt": "2 和 3 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 2,
+      "right": 3,
+      "answerTotal": 5,
+      "missing": "total"
+    },
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "correctAnswer": "5",
+    "explanation": "2 加 3，合起來是 5。",
+    "tags": [
+      "合成"
+    ]
+  },
+  {
+    "id": "077",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-choice",
+    "prompt": "1 和 5 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 1,
+      "right": 5,
+      "answerTotal": 6,
+      "missing": "total"
+    },
+    "options": [
+      "5",
+      "6",
+      "7"
+    ],
+    "correctAnswer": "6",
+    "explanation": "1 加 5，合起來是 6。",
+    "tags": [
+      "合成"
+    ]
+  },
+  {
+    "id": "078",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-choice",
+    "prompt": "2 和 4 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 2,
+      "right": 4,
+      "answerTotal": 6,
+      "missing": "total"
+    },
+    "options": [
+      "5",
+      "7",
+      "6"
+    ],
+    "correctAnswer": "6",
+    "explanation": "2 加 4，合起來是 6。",
+    "tags": [
+      "合成"
+    ]
+  },
+  {
+    "id": "079",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-choice",
+    "prompt": "3 和 4 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 3,
+      "right": 4,
+      "answerTotal": 7,
+      "missing": "total"
+    },
+    "options": [
+      "7",
+      "6",
+      "8"
+    ],
+    "correctAnswer": "7",
+    "explanation": "3 加 4，合起來是 7。",
+    "tags": [
+      "合成"
+    ]
+  },
+  {
+    "id": "080",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "easy",
+    "type": "number-choice",
+    "prompt": "2 和 6 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 2,
+      "right": 6,
+      "answerTotal": 8,
+      "missing": "total"
+    },
+    "options": [
+      "7",
+      "8",
+      "9"
+    ],
+    "correctAnswer": "8",
+    "explanation": "2 加 6，合起來是 8。",
+    "tags": [
+      "合成"
+    ]
+  },
+  {
+    "id": "081",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "medium",
+    "type": "number-choice",
+    "prompt": "4 和 4 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 4,
+      "right": 4,
+      "answerTotal": 8,
+      "missing": "total"
+    },
+    "options": [
+      "7",
+      "9",
+      "8"
+    ],
+    "correctAnswer": "8",
+    "explanation": "4 加 4，合起來是 8。",
+    "tags": [
+      "合成"
+    ]
+  },
+  {
+    "id": "082",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "medium",
+    "type": "number-choice",
+    "prompt": "3 和 6 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 3,
+      "right": 6,
+      "answerTotal": 9,
+      "missing": "total"
+    },
+    "options": [
+      "9",
+      "8",
+      "10"
+    ],
+    "correctAnswer": "9",
+    "explanation": "3 加 6，合起來是 9。",
+    "tags": [
+      "合成"
+    ]
+  },
+  {
+    "id": "083",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "medium",
+    "type": "number-choice",
+    "prompt": "4 和 6 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 4,
+      "right": 6,
+      "answerTotal": 10,
+      "missing": "total"
+    },
+    "options": [
+      "9",
+      "10",
+      "8"
+    ],
+    "correctAnswer": "10",
+    "explanation": "4 加 6，合起來是 10。",
+    "tags": [
+      "合成"
+    ]
+  },
+  {
+    "id": "084",
+    "unitId": 4,
+    "unitName": "分與合",
+    "difficulty": "medium",
+    "type": "number-choice",
+    "prompt": "5 和 5 合起來是多少？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-bond",
+      "total": null,
+      "left": 5,
+      "right": 5,
+      "answerTotal": 10,
+      "missing": "total"
+    },
+    "options": [
+      "9",
+      "8",
+      "10"
+    ],
+    "correctAnswer": "10",
+    "explanation": "5 加 5，合起來是 10。",
+    "tags": [
+      "合成"
     ]
   },
   {
@@ -2557,25 +2567,26 @@
     "unitId": 4,
     "unitName": "分與合",
     "difficulty": "medium",
-    "type": "number-bond",
-    "prompt": "8 可以分成 0 和多少？",
+    "type": "number-choice",
+    "prompt": "1 和 9 合起來是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-bond",
-      "total": 8,
-      "left": 0,
-      "right": null,
-      "variant": 85
+      "total": null,
+      "left": 1,
+      "right": 9,
+      "answerTotal": 10,
+      "missing": "total"
     },
     "options": [
-      "8",
-      "7",
-      "9"
+      "10",
+      "9",
+      "8"
     ],
-    "correctAnswer": "8",
-    "explanation": "0 和 8 合起來是 8。",
+    "correctAnswer": "10",
+    "explanation": "1 加 9，合起來是 10。",
     "tags": [
-      "分與合"
+      "合成"
     ]
   },
   {
@@ -2584,12 +2595,11 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "圖中物品最像哪一種形狀？",
+    "prompt": "圖中的物品最像哪一種形狀？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "box",
-      "variant": 86
+      "shape": "box"
     },
     "options": [
       "圓罐",
@@ -2597,9 +2607,9 @@
       "球"
     ],
     "correctAnswer": "方盒",
-    "explanation": "方盒有平平的面，可以穩穩堆疊。",
+    "explanation": "方盒的外形和圖中物品相同。",
     "tags": [
-      "形狀"
+      "辨認"
     ]
   },
   {
@@ -2608,12 +2618,11 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "圖中物品最像哪一種形狀？",
+    "prompt": "圖中的物品最像哪一種形狀？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "can",
-      "variant": 87
+      "shape": "can"
     },
     "options": [
       "方盒",
@@ -2621,9 +2630,9 @@
       "圓罐"
     ],
     "correctAnswer": "圓罐",
-    "explanation": "圓罐上下平平、旁邊是圓弧形。",
+    "explanation": "圓罐的外形和圖中物品相同。",
     "tags": [
-      "形狀"
+      "辨認"
     ]
   },
   {
@@ -2632,12 +2641,11 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "圖中物品最像哪一種形狀？",
+    "prompt": "圖中的物品最像哪一種形狀？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "sphere",
-      "variant": 88
+      "shape": "sphere"
     },
     "options": [
       "球",
@@ -2645,9 +2653,9 @@
       "圓罐"
     ],
     "correctAnswer": "球",
-    "explanation": "球的表面圓圓的，容易往各方向滾動。",
+    "explanation": "球的外形和圖中物品相同。",
     "tags": [
-      "形狀"
+      "辨認"
     ]
   },
   {
@@ -2656,12 +2664,11 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "哪一種最容易滾動？",
+    "prompt": "哪一種最容易往各方向滾動？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "all",
-      "variant": 89
+      "shape": "all"
     },
     "options": [
       "方盒",
@@ -2669,9 +2676,9 @@
       "圓罐"
     ],
     "correctAnswer": "球",
-    "explanation": "球的表面圓圓的，容易往各方向滾動。",
+    "explanation": "球的表面特徵最符合題目。",
     "tags": [
-      "形狀"
+      "滾動"
     ]
   },
   {
@@ -2680,12 +2687,11 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "哪一種最適合穩穩堆高？",
+    "prompt": "哪一種有平平的面，最適合穩穩堆高？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "all",
-      "variant": 90
+      "shape": "all"
     },
     "options": [
       "圓罐",
@@ -2693,9 +2699,9 @@
       "方盒"
     ],
     "correctAnswer": "方盒",
-    "explanation": "方盒有平平的面，可以穩穩堆疊。",
+    "explanation": "方盒的表面特徵最符合題目。",
     "tags": [
-      "形狀"
+      "堆疊"
     ]
   },
   {
@@ -2704,22 +2710,21 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "圖中物品最像哪一種形狀？",
+    "prompt": "哪一種可以躺下往一個方向滾？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "sphere",
-      "variant": 91
+      "shape": "all"
     },
     "options": [
-      "球",
+      "圓罐",
       "方盒",
-      "圓罐"
+      "球"
     ],
-    "correctAnswer": "球",
-    "explanation": "球的表面圓圓的，容易往各方向滾動。",
+    "correctAnswer": "圓罐",
+    "explanation": "圓罐的表面特徵最符合題目。",
     "tags": [
-      "形狀"
+      "滾動"
     ]
   },
   {
@@ -2728,12 +2733,11 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "圖中物品最像哪一種形狀？",
+    "prompt": "把這個生活物品分一類，它屬於哪一類？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "box",
-      "variant": 92
+      "shape": "box"
     },
     "options": [
       "圓罐",
@@ -2741,9 +2745,9 @@
       "球"
     ],
     "correctAnswer": "方盒",
-    "explanation": "方盒有平平的面，可以穩穩堆疊。",
+    "explanation": "這個物品可以分在方盒類。",
     "tags": [
-      "形狀"
+      "分類"
     ]
   },
   {
@@ -2752,12 +2756,11 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "圖中物品最像哪一種形狀？",
+    "prompt": "把這個生活物品分一類，它屬於哪一類？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "can",
-      "variant": 93
+      "shape": "can"
     },
     "options": [
       "方盒",
@@ -2765,9 +2768,9 @@
       "圓罐"
     ],
     "correctAnswer": "圓罐",
-    "explanation": "圓罐上下平平、旁邊是圓弧形。",
+    "explanation": "這個物品可以分在圓罐類。",
     "tags": [
-      "形狀"
+      "分類"
     ]
   },
   {
@@ -2776,12 +2779,11 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "哪一種最容易滾動？",
+    "prompt": "把這個生活物品分一類，它屬於哪一類？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "all",
-      "variant": 94
+      "shape": "sphere"
     },
     "options": [
       "球",
@@ -2789,9 +2791,9 @@
       "圓罐"
     ],
     "correctAnswer": "球",
-    "explanation": "球的表面圓圓的，容易往各方向滾動。",
+    "explanation": "這個物品可以分在球類。",
     "tags": [
-      "形狀"
+      "分類"
     ]
   },
   {
@@ -2800,22 +2802,30 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "哪一種最適合穩穩堆高？",
+    "prompt": "哪一個和另外兩個不同類型？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "shape",
-      "shape": "all",
-      "variant": 95
+      "kind": "shape-set",
+      "shapes": [
+        "box",
+        "box",
+        "sphere"
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "圓罐",
-      "方盒",
-      "球"
+      "A",
+      "C",
+      "B"
     ],
-    "correctAnswer": "方盒",
-    "explanation": "方盒有平平的面，可以穩穩堆疊。",
+    "correctAnswer": "C",
+    "explanation": "C 的形狀和另外兩個不同。",
     "tags": [
-      "形狀"
+      "不同類型"
     ]
   },
   {
@@ -2824,22 +2834,30 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "圖中物品最像哪一種形狀？",
+    "prompt": "哪一個和另外兩個不同類型？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "shape",
-      "shape": "can",
-      "variant": 96
+      "kind": "shape-set",
+      "shapes": [
+        "can",
+        "sphere",
+        "can"
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "方盒",
-      "球",
-      "圓罐"
+      "A",
+      "C",
+      "B"
     ],
-    "correctAnswer": "圓罐",
-    "explanation": "圓罐上下平平、旁邊是圓弧形。",
+    "correctAnswer": "B",
+    "explanation": "B 的形狀和另外兩個不同。",
     "tags": [
-      "形狀"
+      "不同類型"
     ]
   },
   {
@@ -2848,22 +2866,30 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "圖中物品最像哪一種形狀？",
+    "prompt": "哪一個和另外兩個不同類型？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "shape",
-      "shape": "sphere",
-      "variant": 97
+      "kind": "shape-set",
+      "shapes": [
+        "sphere",
+        "box",
+        "sphere"
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "球",
-      "方盒",
-      "圓罐"
+      "B",
+      "A",
+      "C"
     ],
-    "correctAnswer": "球",
-    "explanation": "球的表面圓圓的，容易往各方向滾動。",
+    "correctAnswer": "B",
+    "explanation": "B 的形狀和另外兩個不同。",
     "tags": [
-      "形狀"
+      "不同類型"
     ]
   },
   {
@@ -2872,12 +2898,11 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "圖中物品最像哪一種形狀？",
+    "prompt": "哪一種有六個平平的面？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "box",
-      "variant": 98
+      "shape": "all"
     },
     "options": [
       "圓罐",
@@ -2885,9 +2910,9 @@
       "球"
     ],
     "correctAnswer": "方盒",
-    "explanation": "方盒有平平的面，可以穩穩堆疊。",
+    "explanation": "方盒的表面特徵最符合題目。",
     "tags": [
-      "形狀"
+      "辨認"
     ]
   },
   {
@@ -2896,22 +2921,21 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "哪一種最容易滾動？",
+    "prompt": "哪一種上下平平、旁邊彎彎的？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "all",
-      "variant": 99
+      "shape": "all"
     },
     "options": [
       "方盒",
-      "圓罐",
-      "球"
+      "球",
+      "圓罐"
     ],
-    "correctAnswer": "球",
-    "explanation": "球的表面圓圓的，容易往各方向滾動。",
+    "correctAnswer": "圓罐",
+    "explanation": "圓罐的表面特徵最符合題目。",
     "tags": [
-      "形狀"
+      "辨認"
     ]
   },
   {
@@ -2920,22 +2944,21 @@
     "unitName": "方盒、圓罐、球",
     "difficulty": "medium",
     "type": "shape",
-    "prompt": "哪一種最適合穩穩堆高？",
+    "prompt": "哪一種沒有平平的面？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "shape",
-      "shape": "all",
-      "variant": 100
+      "shape": "all"
     },
     "options": [
+      "球",
       "方盒",
-      "圓罐",
-      "球"
+      "圓罐"
     ],
-    "correctAnswer": "方盒",
-    "explanation": "方盒有平平的面，可以穩穩堆疊。",
+    "correctAnswer": "球",
+    "explanation": "球的表面特徵最符合題目。",
     "tags": [
-      "形狀"
+      "辨認"
     ]
   },
   {
@@ -2943,26 +2966,24 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "sequence",
-    "prompt": "11 的後一個數是多少？",
+    "type": "number-choice",
+    "prompt": "數字卡上是哪一個數？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-line",
+      "kind": "number-cards",
       "values": [
-        11,
-        "?"
-      ],
-      "variant": 101
+        11
+      ]
     },
     "options": [
+      "10",
       "11",
-      "12",
-      "13"
+      "12"
     ],
-    "correctAnswer": "12",
-    "explanation": "相鄰的數相差 1，答案是 12。",
+    "correctAnswer": "11",
+    "explanation": "數字卡寫的是 11。",
     "tags": [
-      "30以內"
+      "認讀"
     ]
   },
   {
@@ -2970,26 +2991,24 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "sequence",
-    "prompt": "12 的前一個數是多少？",
+    "type": "number-choice",
+    "prompt": "數字卡上是哪一個數？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-line",
+      "kind": "number-cards",
       "values": [
-        "?",
-        12
-      ],
-      "variant": 102
+        16
+      ]
     },
     "options": [
-      "10",
-      "12",
-      "11"
+      "15",
+      "17",
+      "16"
     ],
-    "correctAnswer": "11",
-    "explanation": "相鄰的數相差 1，答案是 11。",
+    "correctAnswer": "16",
+    "explanation": "數字卡寫的是 16。",
     "tags": [
-      "30以內"
+      "認讀"
     ]
   },
   {
@@ -2998,26 +3017,23 @@
     "unitName": "30以內的數",
     "difficulty": "medium",
     "type": "number-choice",
-    "prompt": "13、14、？",
+    "prompt": "數字卡上是哪一個數？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-line",
+      "kind": "number-cards",
       "values": [
-        13,
-        14,
-        "?"
-      ],
-      "variant": 103
+        24
+      ]
     },
     "options": [
-      "15",
-      "14",
-      "16"
+      "24",
+      "23",
+      "25"
     ],
-    "correctAnswer": "15",
-    "explanation": "每次增加 1，所以接著是 15。",
+    "correctAnswer": "24",
+    "explanation": "數字卡寫的是 24。",
     "tags": [
-      "順序"
+      "認讀"
     ]
   },
   {
@@ -3025,27 +3041,24 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "compare",
-    "prompt": "哪一個數最大？",
+    "type": "number-choice",
+    "prompt": "數字卡上是哪一個數？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-cards",
       "values": [
-        14,
-        17,
-        12
-      ],
-      "variant": 104
+        30
+      ]
     },
     "options": [
-      "14",
-      "17",
-      "12"
+      "29",
+      "30",
+      "28"
     ],
-    "correctAnswer": "17",
-    "explanation": "14、17、12 中，17 最大。",
+    "correctAnswer": "30",
+    "explanation": "數字卡寫的是 30。",
     "tags": [
-      "比較"
+      "認讀"
     ]
   },
   {
@@ -3053,27 +3066,26 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "compare",
-    "prompt": "哪一個數最小？",
+    "type": "sequence",
+    "prompt": "12、？、14，少了哪個數？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-cards",
+      "kind": "number-line",
       "values": [
-        15,
-        18,
-        13
-      ],
-      "variant": 105
+        12,
+        "?",
+        14
+      ]
     },
     "options": [
-      "15",
-      "18",
+      "12",
+      "14",
       "13"
     ],
     "correctAnswer": "13",
-    "explanation": "15、18、13 中，13 最小。",
+    "explanation": "中間少了 13。",
     "tags": [
-      "比較"
+      "缺數"
     ]
   },
   {
@@ -3082,25 +3094,25 @@
     "unitName": "30以內的數",
     "difficulty": "medium",
     "type": "sequence",
-    "prompt": "16 的後一個數是多少？",
+    "prompt": "17、？、19，少了哪個數？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-line",
       "values": [
-        16,
-        "?"
-      ],
-      "variant": 106
+        17,
+        "?",
+        19
+      ]
     },
     "options": [
+      "18",
       "17",
-      "16",
-      "18"
+      "19"
     ],
-    "correctAnswer": "17",
-    "explanation": "相鄰的數相差 1，答案是 17。",
+    "correctAnswer": "18",
+    "explanation": "中間少了 18。",
     "tags": [
-      "30以內"
+      "缺數"
     ]
   },
   {
@@ -3109,25 +3121,25 @@
     "unitName": "30以內的數",
     "difficulty": "medium",
     "type": "sequence",
-    "prompt": "17 的前一個數是多少？",
+    "prompt": "22、？、24，少了哪個數？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-line",
       "values": [
+        22,
         "?",
-        17
-      ],
-      "variant": 107
+        24
+      ]
     },
     "options": [
-      "15",
-      "16",
-      "17"
+      "22",
+      "23",
+      "24"
     ],
-    "correctAnswer": "16",
-    "explanation": "相鄰的數相差 1，答案是 16。",
+    "correctAnswer": "23",
+    "explanation": "中間少了 23。",
     "tags": [
-      "30以內"
+      "缺數"
     ]
   },
   {
@@ -3135,27 +3147,26 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "number-choice",
-    "prompt": "18、19、？",
+    "type": "sequence",
+    "prompt": "27、？、29，少了哪個數？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-line",
       "values": [
-        18,
-        19,
-        "?"
-      ],
-      "variant": 108
+        27,
+        "?",
+        29
+      ]
     },
     "options": [
-      "19",
-      "21",
-      "20"
+      "27",
+      "29",
+      "28"
     ],
-    "correctAnswer": "20",
-    "explanation": "每次增加 1，所以接著是 20。",
+    "correctAnswer": "28",
+    "explanation": "中間少了 28。",
     "tags": [
-      "順序"
+      "缺數"
     ]
   },
   {
@@ -3163,27 +3174,25 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "compare",
-    "prompt": "哪一個數最大？",
+    "type": "sequence",
+    "prompt": "15 的前一個數是多少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-cards",
+      "kind": "number-line",
       "values": [
-        19,
-        22,
-        17
-      ],
-      "variant": 109
+        "?",
+        15
+      ]
     },
     "options": [
-      "22",
-      "19",
-      "17"
+      "14",
+      "13",
+      "15"
     ],
-    "correctAnswer": "22",
-    "explanation": "19、22、17 中，22 最大。",
+    "correctAnswer": "14",
+    "explanation": "相鄰的數相差 1，答案是 14。",
     "tags": [
-      "比較"
+      "前後"
     ]
   },
   {
@@ -3191,27 +3200,25 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "compare",
-    "prompt": "哪一個數最小？",
+    "type": "sequence",
+    "prompt": "19 的後一個數是多少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-cards",
+      "kind": "number-line",
       "values": [
-        20,
-        23,
-        18
-      ],
-      "variant": 110
+        19,
+        "?"
+      ]
     },
     "options": [
+      "19",
       "20",
-      "18",
-      "23"
+      "21"
     ],
-    "correctAnswer": "18",
-    "explanation": "20、23、18 中，18 最小。",
+    "correctAnswer": "20",
+    "explanation": "相鄰的數相差 1，答案是 20。",
     "tags": [
-      "比較"
+      "前後"
     ]
   },
   {
@@ -3220,25 +3227,24 @@
     "unitName": "30以內的數",
     "difficulty": "medium",
     "type": "sequence",
-    "prompt": "21 的後一個數是多少？",
+    "prompt": "25 的前一個數是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-line",
       "values": [
-        21,
-        "?"
-      ],
-      "variant": 111
+        "?",
+        25
+      ]
     },
     "options": [
-      "21",
       "23",
-      "22"
+      "25",
+      "24"
     ],
-    "correctAnswer": "22",
-    "explanation": "相鄰的數相差 1，答案是 22。",
+    "correctAnswer": "24",
+    "explanation": "相鄰的數相差 1，答案是 24。",
     "tags": [
-      "30以內"
+      "前後"
     ]
   },
   {
@@ -3247,25 +3253,24 @@
     "unitName": "30以內的數",
     "difficulty": "medium",
     "type": "sequence",
-    "prompt": "22 的前一個數是多少？",
+    "prompt": "29 的後一個數是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-line",
       "values": [
-        "?",
-        22
-      ],
-      "variant": 112
+        29,
+        "?"
+      ]
     },
     "options": [
-      "21",
-      "20",
-      "22"
+      "30",
+      "29",
+      "28"
     ],
-    "correctAnswer": "21",
-    "explanation": "相鄰的數相差 1，答案是 21。",
+    "correctAnswer": "30",
+    "explanation": "相鄰的數相差 1，答案是 30。",
     "tags": [
-      "30以內"
+      "前後"
     ]
   },
   {
@@ -3273,31 +3278,111 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "number-choice",
-    "prompt": "23、24、？",
+    "type": "sequence",
+    "prompt": "從小到大排列，哪個順序正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-line",
+      "kind": "number-cards",
       "values": [
-        23,
-        24,
-        "?"
-      ],
-      "variant": 113
+        18,
+        12,
+        15
+      ]
     },
     "options": [
-      "24",
-      "25",
-      "26"
+      "18、15、12",
+      "12、15、18",
+      "18、12、15"
     ],
-    "correctAnswer": "25",
-    "explanation": "每次增加 1，所以接著是 25。",
+    "correctAnswer": "12、15、18",
+    "explanation": "正確順序是 12、15、18。",
     "tags": [
-      "順序"
+      "排序"
     ]
   },
   {
     "id": "114",
+    "unitId": 6,
+    "unitName": "30以內的數",
+    "difficulty": "medium",
+    "type": "sequence",
+    "prompt": "從小到大排列，哪個順序正確？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-cards",
+      "values": [
+        27,
+        21,
+        24
+      ]
+    },
+    "options": [
+      "27、24、21",
+      "27、21、24",
+      "21、24、27"
+    ],
+    "correctAnswer": "21、24、27",
+    "explanation": "正確順序是 21、24、27。",
+    "tags": [
+      "排序"
+    ]
+  },
+  {
+    "id": "115",
+    "unitId": 6,
+    "unitName": "30以內的數",
+    "difficulty": "medium",
+    "type": "sequence",
+    "prompt": "從小到大排列，哪個順序正確？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-cards",
+      "values": [
+        30,
+        26,
+        28
+      ]
+    },
+    "options": [
+      "26、28、30",
+      "30、28、26",
+      "30、26、28"
+    ],
+    "correctAnswer": "26、28、30",
+    "explanation": "正確順序是 26、28、30。",
+    "tags": [
+      "排序"
+    ]
+  },
+  {
+    "id": "116",
+    "unitId": 6,
+    "unitName": "30以內的數",
+    "difficulty": "medium",
+    "type": "sequence",
+    "prompt": "從小到大排列，哪個順序正確？",
+    "instruction": "選出正確答案",
+    "visual": {
+      "kind": "number-cards",
+      "values": [
+        14,
+        11,
+        13
+      ]
+    },
+    "options": [
+      "14、13、11",
+      "11、13、14",
+      "14、11、13"
+    ],
+    "correctAnswer": "11、13、14",
+    "explanation": "正確順序是 11、13、14。",
+    "tags": [
+      "排序"
+    ]
+  },
+  {
+    "id": "117",
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
@@ -3307,25 +3392,24 @@
     "visual": {
       "kind": "number-cards",
       "values": [
-        24,
-        27,
-        22
-      ],
-      "variant": 114
+        12,
+        19,
+        16
+      ]
     },
     "options": [
-      "24",
-      "22",
-      "27"
+      "12",
+      "16",
+      "19"
     ],
-    "correctAnswer": "27",
-    "explanation": "24、27、22 中，27 最大。",
+    "correctAnswer": "19",
+    "explanation": "19 最大。",
     "tags": [
       "比較"
     ]
   },
   {
-    "id": "115",
+    "id": "118",
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
@@ -3335,103 +3419,20 @@
     "visual": {
       "kind": "number-cards",
       "values": [
-        25,
+        23,
         28,
-        23
-      ],
-      "variant": 115
+        25
+      ]
     },
     "options": [
       "23",
-      "25",
-      "28"
+      "28",
+      "25"
     ],
     "correctAnswer": "23",
-    "explanation": "25、28、23 中，23 最小。",
+    "explanation": "23 最小。",
     "tags": [
       "比較"
-    ]
-  },
-  {
-    "id": "116",
-    "unitId": 6,
-    "unitName": "30以內的數",
-    "difficulty": "medium",
-    "type": "sequence",
-    "prompt": "26 的後一個數是多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-line",
-      "values": [
-        26,
-        "?"
-      ],
-      "variant": 116
-    },
-    "options": [
-      "26",
-      "27",
-      "28"
-    ],
-    "correctAnswer": "27",
-    "explanation": "相鄰的數相差 1，答案是 27。",
-    "tags": [
-      "30以內"
-    ]
-  },
-  {
-    "id": "117",
-    "unitId": 6,
-    "unitName": "30以內的數",
-    "difficulty": "medium",
-    "type": "sequence",
-    "prompt": "27 的前一個數是多少？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-line",
-      "values": [
-        "?",
-        27
-      ],
-      "variant": 117
-    },
-    "options": [
-      "25",
-      "27",
-      "26"
-    ],
-    "correctAnswer": "26",
-    "explanation": "相鄰的數相差 1，答案是 26。",
-    "tags": [
-      "30以內"
-    ]
-  },
-  {
-    "id": "118",
-    "unitId": 6,
-    "unitName": "30以內的數",
-    "difficulty": "medium",
-    "type": "number-choice",
-    "prompt": "28、29、？",
-    "instruction": "選出正確答案",
-    "visual": {
-      "kind": "number-line",
-      "values": [
-        28,
-        29,
-        "?"
-      ],
-      "variant": 118
-    },
-    "options": [
-      "30",
-      "29",
-      "28"
-    ],
-    "correctAnswer": "30",
-    "explanation": "每次增加 1，所以接著是 30。",
-    "tags": [
-      "順序"
     ]
   },
   {
@@ -3445,19 +3446,18 @@
     "visual": {
       "kind": "number-cards",
       "values": [
-        29,
         30,
-        27
-      ],
-      "variant": 119
+        17,
+        21
+      ]
     },
     "options": [
-      "29",
+      "17",
       "30",
-      "27"
+      "21"
     ],
     "correctAnswer": "30",
-    "explanation": "29、30、27 中，30 最大。",
+    "explanation": "30 最大。",
     "tags": [
       "比較"
     ]
@@ -3467,27 +3467,27 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "compare",
-    "prompt": "哪一個數最小？",
+    "type": "sequence",
+    "prompt": "12、14、16，兩個一數，下一個是多少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-cards",
+      "kind": "number-line",
       "values": [
-        30,
-        28,
-        11
-      ],
-      "variant": 120
+        12,
+        14,
+        16,
+        "?"
+      ]
     },
     "options": [
-      "30",
-      "28",
-      "11"
+      "17",
+      "19",
+      "18"
     ],
-    "correctAnswer": "11",
-    "explanation": "30、28、11 中，11 最小。",
+    "correctAnswer": "18",
+    "explanation": "每次增加 2，下一個是 18。",
     "tags": [
-      "比較"
+      "兩個一數"
     ]
   },
   {
@@ -3496,25 +3496,26 @@
     "unitName": "30以內的數",
     "difficulty": "medium",
     "type": "sequence",
-    "prompt": "11 的後一個數是多少？",
+    "prompt": "20、22、24，兩個一數，下一個是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-line",
       "values": [
-        11,
+        20,
+        22,
+        24,
         "?"
-      ],
-      "variant": 121
+      ]
     },
     "options": [
-      "12",
-      "11",
-      "13"
+      "26",
+      "25",
+      "27"
     ],
-    "correctAnswer": "12",
-    "explanation": "相鄰的數相差 1，答案是 12。",
+    "correctAnswer": "26",
+    "explanation": "每次增加 2，下一個是 26。",
     "tags": [
-      "30以內"
+      "兩個一數"
     ]
   },
   {
@@ -3523,25 +3524,26 @@
     "unitName": "30以內的數",
     "difficulty": "medium",
     "type": "sequence",
-    "prompt": "12 的前一個數是多少？",
+    "prompt": "24、26、28，兩個一數，下一個是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-line",
       "values": [
-        "?",
-        12
-      ],
-      "variant": 122
+        24,
+        26,
+        28,
+        "?"
+      ]
     },
     "options": [
-      "10",
-      "11",
-      "12"
+      "29",
+      "30",
+      "28"
     ],
-    "correctAnswer": "11",
-    "explanation": "相鄰的數相差 1，答案是 11。",
+    "correctAnswer": "30",
+    "explanation": "每次增加 2，下一個是 30。",
     "tags": [
-      "30以內"
+      "兩個一數"
     ]
   },
   {
@@ -3549,27 +3551,27 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "number-choice",
-    "prompt": "13、14、？",
+    "type": "sequence",
+    "prompt": "10、15、20，五個一數，下一個是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "number-line",
       "values": [
-        13,
-        14,
+        10,
+        15,
+        20,
         "?"
-      ],
-      "variant": 123
+      ]
     },
     "options": [
-      "14",
-      "16",
-      "15"
+      "24",
+      "26",
+      "25"
     ],
-    "correctAnswer": "15",
-    "explanation": "每次增加 1，所以接著是 15。",
+    "correctAnswer": "25",
+    "explanation": "每次增加 5，下一個是 25。",
     "tags": [
-      "順序"
+      "五個一數"
     ]
   },
   {
@@ -3577,27 +3579,27 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "compare",
-    "prompt": "哪一個數最大？",
+    "type": "sequence",
+    "prompt": "15、20、25，五個一數，下一個是多少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-cards",
+      "kind": "number-line",
       "values": [
-        14,
-        17,
-        12
-      ],
-      "variant": 124
+        15,
+        20,
+        25,
+        "?"
+      ]
     },
     "options": [
-      "17",
-      "14",
-      "12"
+      "30",
+      "29",
+      "28"
     ],
-    "correctAnswer": "17",
-    "explanation": "14、17、12 中，17 最大。",
+    "correctAnswer": "30",
+    "explanation": "每次增加 5，下一個是 30。",
     "tags": [
-      "比較"
+      "五個一數"
     ]
   },
   {
@@ -3605,27 +3607,27 @@
     "unitId": 6,
     "unitName": "30以內的數",
     "difficulty": "medium",
-    "type": "compare",
-    "prompt": "哪一個數最小？",
+    "type": "sequence",
+    "prompt": "5、10、15，五個一數，下一個是多少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "number-cards",
+      "kind": "number-line",
       "values": [
+        5,
+        10,
         15,
-        18,
-        13
-      ],
-      "variant": 125
+        "?"
+      ]
     },
     "options": [
-      "15",
-      "13",
-      "18"
+      "19",
+      "20",
+      "21"
     ],
-    "correctAnswer": "13",
-    "explanation": "15、18、13 中，13 最小。",
+    "correctAnswer": "20",
+    "explanation": "每次增加 5，下一個是 20。",
     "tags": [
-      "比較"
+      "五個一數"
     ]
   },
   {
@@ -3634,31 +3636,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "0 + 1 = ？",
+    "prompt": "看圖算一算：1 加 2，合起來有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "apple",
       "groups": [
         {
-          "count": 0
+          "count": 1
         },
         {
-          "count": 1
+          "count": 2
         }
       ],
-      "operator": "+",
-      "variant": 126
+      "operator": "+"
     },
     "options": [
-      "0",
       "2",
-      "1"
+      "4",
+      "3"
     ],
-    "correctAnswer": "1",
-    "explanation": "0 個和 1 個合起來，共有 1 個。",
+    "correctAnswer": "3",
+    "explanation": "1 加 2 等於 3。",
     "tags": [
-      "加法"
+      "圖片加法"
     ]
   },
   {
@@ -3667,21 +3668,20 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "1 + 3 = ？",
+    "prompt": "看圖算一算：2 加 2，合起來有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "pencil",
       "groups": [
         {
-          "count": 1
+          "count": 2
         },
         {
-          "count": 3
+          "count": 2
         }
       ],
-      "operator": "+",
-      "variant": 127
+      "operator": "+"
     },
     "options": [
       "4",
@@ -3689,9 +3689,9 @@
       "5"
     ],
     "correctAnswer": "4",
-    "explanation": "1 個和 3 個合起來，共有 4 個。",
+    "explanation": "2 加 2 等於 4。",
     "tags": [
-      "加法"
+      "圖片加法"
     ]
   },
   {
@@ -3700,31 +3700,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "2 + 5 = ？",
+    "prompt": "看圖算一算：3 加 1，合起來有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "ball",
       "groups": [
         {
-          "count": 2
+          "count": 3
         },
         {
-          "count": 5
+          "count": 1
         }
       ],
-      "operator": "+",
-      "variant": 128
+      "operator": "+"
     },
     "options": [
-      "6",
-      "7",
-      "8"
+      "3",
+      "4",
+      "5"
     ],
-    "correctAnswer": "7",
-    "explanation": "2 個和 5 個合起來，共有 7 個。",
+    "correctAnswer": "4",
+    "explanation": "3 加 1 等於 4。",
     "tags": [
-      "加法"
+      "圖片加法"
     ]
   },
   {
@@ -3733,31 +3732,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "3 + 7 = ？",
+    "prompt": "看圖算一算：2 加 4，合起來有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "cat",
       "groups": [
         {
-          "count": 3
+          "count": 2
         },
         {
-          "count": 7
+          "count": 4
         }
       ],
-      "operator": "+",
-      "variant": 129
+      "operator": "+"
     },
     "options": [
-      "9",
-      "8",
-      "10"
+      "5",
+      "7",
+      "6"
     ],
-    "correctAnswer": "10",
-    "explanation": "3 個和 7 個合起來，共有 10 個。",
+    "correctAnswer": "6",
+    "explanation": "2 加 4 等於 6。",
     "tags": [
-      "加法"
+      "圖片加法"
     ]
   },
   {
@@ -3766,7 +3764,7 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "4 + 2 = ？",
+    "prompt": "看圖算一算：4 加 3，合起來有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
@@ -3776,21 +3774,20 @@
           "count": 4
         },
         {
-          "count": 2
+          "count": 3
         }
       ],
-      "operator": "+",
-      "variant": 130
+      "operator": "+"
     },
     "options": [
+      "7",
       "6",
-      "5",
-      "7"
+      "8"
     ],
-    "correctAnswer": "6",
-    "explanation": "4 個和 2 個合起來，共有 6 個。",
+    "correctAnswer": "7",
+    "explanation": "4 加 3 等於 7。",
     "tags": [
-      "加法"
+      "圖片加法"
     ]
   },
   {
@@ -3799,7 +3796,7 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "5 + 5 = ？",
+    "prompt": "看圖算一算：5 加 2，合起來有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
@@ -3809,21 +3806,20 @@
           "count": 5
         },
         {
-          "count": 5
+          "count": 2
         }
       ],
-      "operator": "+",
-      "variant": 131
+      "operator": "+"
     },
     "options": [
-      "9",
-      "10",
+      "6",
+      "7",
       "8"
     ],
-    "correctAnswer": "10",
-    "explanation": "5 個和 5 個合起來，共有 10 個。",
+    "correctAnswer": "7",
+    "explanation": "5 加 2 等於 7。",
     "tags": [
-      "加法"
+      "圖片加法"
     ]
   },
   {
@@ -3832,31 +3828,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "0 + 2 = ？",
+    "prompt": "看圖算一算：1 加 8，合起來有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "gift",
       "groups": [
         {
-          "count": 0
+          "count": 1
         },
         {
-          "count": 2
+          "count": 8
         }
       ],
-      "operator": "+",
-      "variant": 132
+      "operator": "+"
     },
     "options": [
-      "1",
-      "3",
-      "2"
+      "8",
+      "10",
+      "9"
     ],
-    "correctAnswer": "2",
-    "explanation": "0 個和 2 個合起來，共有 2 個。",
+    "correctAnswer": "9",
+    "explanation": "1 加 8 等於 9。",
     "tags": [
-      "加法"
+      "圖片加法"
     ]
   },
   {
@@ -3865,31 +3860,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "1 + 5 = ？",
+    "prompt": "看圖算一算：6 加 4，合起來有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "apple",
       "groups": [
         {
-          "count": 1
+          "count": 6
         },
         {
-          "count": 5
+          "count": 4
         }
       ],
-      "operator": "+",
-      "variant": 133
+      "operator": "+"
     },
     "options": [
-      "6",
-      "5",
-      "7"
+      "10",
+      "9",
+      "8"
     ],
-    "correctAnswer": "6",
-    "explanation": "1 個和 5 個合起來，共有 6 個。",
+    "correctAnswer": "10",
+    "explanation": "6 加 4 等於 10。",
     "tags": [
-      "加法"
+      "圖片加法"
     ]
   },
   {
@@ -3898,31 +3892,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "2 + 8 = ？",
+    "prompt": "0 + 5 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "pencil",
       "groups": [
         {
-          "count": 2
+          "count": 0
         },
         {
-          "count": 8
+          "count": 5
         }
       ],
-      "operator": "+",
-      "variant": 134
+      "operator": "+"
     },
     "options": [
-      "9",
-      "10",
-      "8"
+      "4",
+      "5",
+      "6"
     ],
-    "correctAnswer": "10",
-    "explanation": "2 個和 8 個合起來，共有 10 個。",
+    "correctAnswer": "5",
+    "explanation": "0 加 5 等於 5。",
     "tags": [
-      "加法"
+      "橫式加法"
     ]
   },
   {
@@ -3931,31 +3924,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "3 + 3 = ？",
+    "prompt": "1 + 4 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "ball",
       "groups": [
         {
-          "count": 3
+          "count": 1
         },
         {
-          "count": 3
+          "count": 4
         }
       ],
-      "operator": "+",
-      "variant": 135
+      "operator": "+"
     },
     "options": [
-      "5",
-      "7",
-      "6"
+      "4",
+      "6",
+      "5"
     ],
-    "correctAnswer": "6",
-    "explanation": "3 個和 3 個合起來，共有 6 個。",
+    "correctAnswer": "5",
+    "explanation": "1 加 4 等於 5。",
     "tags": [
-      "加法"
+      "橫式加法"
     ]
   },
   {
@@ -3964,31 +3956,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "4 + 0 = ？",
+    "prompt": "2 + 5 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "cat",
       "groups": [
         {
-          "count": 4
+          "count": 2
         },
         {
-          "count": 0
+          "count": 5
         }
       ],
-      "operator": "+",
-      "variant": 136
+      "operator": "+"
     },
     "options": [
-      "4",
-      "3",
-      "5"
+      "7",
+      "6",
+      "8"
     ],
-    "correctAnswer": "4",
-    "explanation": "4 個和 0 個合起來，共有 4 個。",
+    "correctAnswer": "7",
+    "explanation": "2 加 5 等於 7。",
     "tags": [
-      "加法"
+      "橫式加法"
     ]
   },
   {
@@ -3997,31 +3988,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "5 + 5 = ？",
+    "prompt": "3 + 5 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "dog",
       "groups": [
         {
-          "count": 5
+          "count": 3
         },
         {
           "count": 5
         }
       ],
-      "operator": "+",
-      "variant": 137
+      "operator": "+"
     },
     "options": [
-      "9",
-      "10",
-      "8"
+      "7",
+      "8",
+      "9"
     ],
-    "correctAnswer": "10",
-    "explanation": "5 個和 5 個合起來，共有 10 個。",
+    "correctAnswer": "8",
+    "explanation": "3 加 5 等於 8。",
     "tags": [
-      "加法"
+      "橫式加法"
     ]
   },
   {
@@ -4030,31 +4020,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "0 + 3 = ？",
+    "prompt": "4 + 5 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "blocks",
       "groups": [
         {
-          "count": 0
+          "count": 4
         },
         {
-          "count": 3
+          "count": 5
         }
       ],
-      "operator": "+",
-      "variant": 138
+      "operator": "+"
     },
     "options": [
-      "2",
-      "4",
-      "3"
+      "8",
+      "10",
+      "9"
     ],
-    "correctAnswer": "3",
-    "explanation": "0 個和 3 個合起來，共有 3 個。",
+    "correctAnswer": "9",
+    "explanation": "4 加 5 等於 9。",
     "tags": [
-      "加法"
+      "橫式加法"
     ]
   },
   {
@@ -4063,31 +4052,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "1 + 7 = ？",
+    "prompt": "5 + 5 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "gift",
       "groups": [
         {
-          "count": 1
+          "count": 5
         },
         {
-          "count": 7
+          "count": 5
         }
       ],
-      "operator": "+",
-      "variant": 139
+      "operator": "+"
     },
     "options": [
-      "8",
-      "7",
-      "9"
+      "10",
+      "9",
+      "8"
     ],
-    "correctAnswer": "8",
-    "explanation": "1 個和 7 個合起來，共有 8 個。",
+    "correctAnswer": "10",
+    "explanation": "5 加 5 等於 10。",
     "tags": [
-      "加法"
+      "橫式加法"
     ]
   },
   {
@@ -4096,7 +4084,7 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "2 + 2 = ？",
+    "prompt": "原有 2 個蘋果，又增加 3 個，一共有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
@@ -4106,21 +4094,20 @@
           "count": 2
         },
         {
-          "count": 2
+          "count": 3
         }
       ],
-      "operator": "+",
-      "variant": 140
+      "operator": "+"
     },
     "options": [
-      "3",
       "4",
-      "5"
+      "5",
+      "6"
     ],
-    "correctAnswer": "4",
-    "explanation": "2 個和 2 個合起來，共有 4 個。",
+    "correctAnswer": "5",
+    "explanation": "2 加 3 等於 5。",
     "tags": [
-      "加法"
+      "生活情境"
     ]
   },
   {
@@ -4129,31 +4116,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "3 + 7 = ？",
+    "prompt": "原有 4 個小球，又增加 2 個，一共有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "pencil",
       "groups": [
         {
-          "count": 3
+          "count": 4
         },
         {
-          "count": 7
+          "count": 2
         }
       ],
-      "operator": "+",
-      "variant": 141
+      "operator": "+"
     },
     "options": [
-      "9",
-      "8",
-      "10"
+      "5",
+      "7",
+      "6"
     ],
-    "correctAnswer": "10",
-    "explanation": "3 個和 7 個合起來，共有 10 個。",
+    "correctAnswer": "6",
+    "explanation": "4 加 2 等於 6。",
     "tags": [
-      "加法"
+      "生活情境"
     ]
   },
   {
@@ -4162,31 +4148,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "4 + 5 = ？",
+    "prompt": "原有 3 個鉛筆，又增加 4 個，一共有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "ball",
       "groups": [
         {
-          "count": 4
+          "count": 3
         },
         {
-          "count": 5
+          "count": 4
         }
       ],
-      "operator": "+",
-      "variant": 142
+      "operator": "+"
     },
     "options": [
-      "9",
-      "8",
-      "10"
+      "7",
+      "6",
+      "8"
     ],
-    "correctAnswer": "9",
-    "explanation": "4 個和 5 個合起來，共有 9 個。",
+    "correctAnswer": "7",
+    "explanation": "3 加 4 等於 7。",
     "tags": [
-      "加法"
+      "生活情境"
     ]
   },
   {
@@ -4195,7 +4180,7 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "5 + 5 = ？",
+    "prompt": "原有 5 個禮物，又增加 1 個，一共有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
@@ -4205,21 +4190,20 @@
           "count": 5
         },
         {
-          "count": 5
+          "count": 1
         }
       ],
-      "operator": "+",
-      "variant": 143
+      "operator": "+"
     },
     "options": [
-      "9",
-      "10",
-      "8"
+      "5",
+      "6",
+      "7"
     ],
-    "correctAnswer": "10",
-    "explanation": "5 個和 5 個合起來，共有 10 個。",
+    "correctAnswer": "6",
+    "explanation": "5 加 1 等於 6。",
     "tags": [
-      "加法"
+      "生活情境"
     ]
   },
   {
@@ -4228,31 +4212,30 @@
     "unitName": "10以內的加法",
     "difficulty": "medium",
     "type": "addition",
-    "prompt": "0 + 4 = ？",
+    "prompt": "原有 6 個積木，又增加 3 個，一共有幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "object-groups",
       "asset": "dog",
       "groups": [
         {
-          "count": 0
+          "count": 6
         },
         {
-          "count": 4
+          "count": 3
         }
       ],
-      "operator": "+",
-      "variant": 144
+      "operator": "+"
     },
     "options": [
-      "3",
-      "5",
-      "4"
+      "8",
+      "10",
+      "9"
     ],
-    "correctAnswer": "4",
-    "explanation": "0 個和 4 個合起來，共有 4 個。",
+    "correctAnswer": "9",
+    "explanation": "6 加 3 等於 9。",
     "tags": [
-      "加法"
+      "生活情境"
     ]
   },
   {
@@ -4260,32 +4243,25 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "1 + 9 = ？",
+    "type": "number-bond",
+    "prompt": "1 + ？ = 5，缺少的數是多少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "blocks",
-      "groups": [
-        {
-          "count": 1
-        },
-        {
-          "count": 9
-        }
-      ],
-      "operator": "+",
-      "variant": 145
+      "kind": "number-bond",
+      "total": 5,
+      "left": 1,
+      "right": null,
+      "missing": "right"
     },
     "options": [
-      "10",
-      "9",
-      "8"
+      "4",
+      "3",
+      "5"
     ],
-    "correctAnswer": "10",
-    "explanation": "1 個和 9 個合起來，共有 10 個。",
+    "correctAnswer": "4",
+    "explanation": "1 加 4 等於 5。",
     "tags": [
-      "加法"
+      "缺少加數"
     ]
   },
   {
@@ -4293,32 +4269,25 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "2 + 5 = ？",
+    "type": "number-bond",
+    "prompt": "2 + ？ = 7，缺少的數是多少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "gift",
-      "groups": [
-        {
-          "count": 2
-        },
-        {
-          "count": 5
-        }
-      ],
-      "operator": "+",
-      "variant": 146
+      "kind": "number-bond",
+      "total": 7,
+      "left": 2,
+      "right": null,
+      "missing": "right"
     },
     "options": [
-      "6",
-      "7",
-      "8"
+      "4",
+      "5",
+      "6"
     ],
-    "correctAnswer": "7",
-    "explanation": "2 個和 5 個合起來，共有 7 個。",
+    "correctAnswer": "5",
+    "explanation": "2 加 5 等於 7。",
     "tags": [
-      "加法"
+      "缺少加數"
     ]
   },
   {
@@ -4326,22 +4295,15 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "3 + 3 = ？",
+    "type": "number-bond",
+    "prompt": "3 + ？ = 9，缺少的數是多少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "apple",
-      "groups": [
-        {
-          "count": 3
-        },
-        {
-          "count": 3
-        }
-      ],
-      "operator": "+",
-      "variant": 147
+      "kind": "number-bond",
+      "total": 9,
+      "left": 3,
+      "right": null,
+      "missing": "right"
     },
     "options": [
       "5",
@@ -4349,9 +4311,9 @@
       "6"
     ],
     "correctAnswer": "6",
-    "explanation": "3 個和 3 個合起來，共有 6 個。",
+    "explanation": "3 加 6 等於 9。",
     "tags": [
-      "加法"
+      "缺少加數"
     ]
   },
   {
@@ -4359,32 +4321,25 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "4 + 3 = ？",
+    "type": "number-bond",
+    "prompt": "4 + ？ = 10，缺少的數是多少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "pencil",
-      "groups": [
-        {
-          "count": 4
-        },
-        {
-          "count": 3
-        }
-      ],
-      "operator": "+",
-      "variant": 148
+      "kind": "number-bond",
+      "total": 10,
+      "left": 4,
+      "right": null,
+      "missing": "right"
     },
     "options": [
-      "7",
       "6",
-      "8"
+      "5",
+      "7"
     ],
-    "correctAnswer": "7",
-    "explanation": "4 個和 3 個合起來，共有 7 個。",
+    "correctAnswer": "6",
+    "explanation": "4 加 6 等於 10。",
     "tags": [
-      "加法"
+      "缺少加數"
     ]
   },
   {
@@ -4392,32 +4347,25 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "5 + 5 = ？",
+    "type": "number-bond",
+    "prompt": "5 + ？ = 8，缺少的數是多少？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "ball",
-      "groups": [
-        {
-          "count": 5
-        },
-        {
-          "count": 5
-        }
-      ],
-      "operator": "+",
-      "variant": 149
+      "kind": "number-bond",
+      "total": 8,
+      "left": 5,
+      "right": null,
+      "missing": "right"
     },
     "options": [
-      "9",
-      "10",
-      "8"
+      "2",
+      "3",
+      "4"
     ],
-    "correctAnswer": "10",
-    "explanation": "5 個和 5 個合起來，共有 10 個。",
+    "correctAnswer": "3",
+    "explanation": "5 加 3 等於 8。",
     "tags": [
-      "加法"
+      "缺少加數"
     ]
   },
   {
@@ -4425,32 +4373,25 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "0 + 5 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "cat",
-      "groups": [
-        {
-          "count": 0
-        },
-        {
-          "count": 5
-        }
-      ],
+      "kind": "equation-card",
+      "left": 1,
+      "right": 6,
       "operator": "+",
-      "variant": 150
+      "total": 7
     },
     "options": [
-      "4",
-      "6",
-      "5"
+      "1 + 6 = 6",
+      "1 + 6 = 8",
+      "1 + 6 = 7"
     ],
-    "correctAnswer": "5",
-    "explanation": "0 個和 5 個合起來，共有 5 個。",
+    "correctAnswer": "1 + 6 = 7",
+    "explanation": "1 加 6 等於 7。",
     "tags": [
-      "加法"
+      "判斷算式"
     ]
   },
   {
@@ -4458,32 +4399,25 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "1 + 1 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "dog",
-      "groups": [
-        {
-          "count": 1
-        },
-        {
-          "count": 1
-        }
-      ],
+      "kind": "equation-card",
+      "left": 2,
+      "right": 6,
       "operator": "+",
-      "variant": 151
+      "total": 8
     },
     "options": [
-      "2",
-      "1",
-      "3"
+      "2 + 6 = 8",
+      "2 + 6 = 7",
+      "2 + 6 = 9"
     ],
-    "correctAnswer": "2",
-    "explanation": "1 個和 1 個合起來，共有 2 個。",
+    "correctAnswer": "2 + 6 = 8",
+    "explanation": "2 加 6 等於 8。",
     "tags": [
-      "加法"
+      "判斷算式"
     ]
   },
   {
@@ -4491,32 +4425,25 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "2 + 8 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "blocks",
-      "groups": [
-        {
-          "count": 2
-        },
-        {
-          "count": 8
-        }
-      ],
+      "kind": "equation-card",
+      "left": 3,
+      "right": 6,
       "operator": "+",
-      "variant": 152
+      "total": 9
     },
     "options": [
-      "9",
-      "10",
-      "8"
+      "3 + 6 = 8",
+      "3 + 6 = 9",
+      "3 + 6 = 7"
     ],
-    "correctAnswer": "10",
-    "explanation": "2 個和 8 個合起來，共有 10 個。",
+    "correctAnswer": "3 + 6 = 9",
+    "explanation": "3 加 6 等於 9。",
     "tags": [
-      "加法"
+      "判斷算式"
     ]
   },
   {
@@ -4524,32 +4451,25 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "3 + 7 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "gift",
-      "groups": [
-        {
-          "count": 3
-        },
-        {
-          "count": 7
-        }
-      ],
+      "kind": "equation-card",
+      "left": 4,
+      "right": 4,
       "operator": "+",
-      "variant": 153
+      "total": 8
     },
     "options": [
-      "9",
-      "8",
-      "10"
+      "4 + 4 = 7",
+      "4 + 4 = 9",
+      "4 + 4 = 8"
     ],
-    "correctAnswer": "10",
-    "explanation": "3 個和 7 個合起來，共有 10 個。",
+    "correctAnswer": "4 + 4 = 8",
+    "explanation": "4 加 4 等於 8。",
     "tags": [
-      "加法"
+      "判斷算式"
     ]
   },
   {
@@ -4557,32 +4477,25 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "4 + 1 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "apple",
-      "groups": [
-        {
-          "count": 4
-        },
-        {
-          "count": 1
-        }
-      ],
+      "kind": "equation-card",
+      "left": 5,
+      "right": 3,
       "operator": "+",
-      "variant": 154
+      "total": 8
     },
     "options": [
-      "5",
-      "4",
-      "6"
+      "5 + 3 = 8",
+      "5 + 3 = 7",
+      "5 + 3 = 9"
     ],
-    "correctAnswer": "5",
-    "explanation": "4 個和 1 個合起來，共有 5 個。",
+    "correctAnswer": "5 + 3 = 8",
+    "explanation": "5 加 3 等於 8。",
     "tags": [
-      "加法"
+      "判斷算式"
     ]
   },
   {
@@ -4590,32 +4503,25 @@
     "unitId": 7,
     "unitName": "10以內的加法",
     "difficulty": "medium",
-    "type": "addition",
-    "prompt": "5 + 5 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "object-groups",
-      "asset": "pencil",
-      "groups": [
-        {
-          "count": 5
-        },
-        {
-          "count": 5
-        }
-      ],
+      "kind": "equation-card",
+      "left": 7,
+      "right": 3,
       "operator": "+",
-      "variant": 155
+      "total": 10
     },
     "options": [
-      "9",
-      "10",
-      "8"
+      "7 + 3 = 9",
+      "7 + 3 = 10",
+      "7 + 3 = 8"
     ],
-    "correctAnswer": "10",
-    "explanation": "5 個和 5 個合起來，共有 10 個。",
+    "correctAnswer": "7 + 3 = 10",
+    "explanation": "7 加 3 等於 10。",
     "tags": [
-      "加法"
+      "判斷算式"
     ]
   },
   {
@@ -4624,24 +4530,23 @@
     "unitName": "10以內的減法",
     "difficulty": "medium",
     "type": "subtraction",
-    "prompt": "1 - 0 = ？",
+    "prompt": "看圖算一算：3 個拿走 1 個，剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "apple",
-      "total": 1,
-      "removed": 0,
-      "variant": 156
+      "asset": "ball",
+      "total": 3,
+      "removed": 1
     },
     "options": [
-      "0",
-      "2",
-      "1"
+      "1",
+      "3",
+      "2"
     ],
-    "correctAnswer": "1",
-    "explanation": "1 個拿走 0 個，還剩下 1 個。",
+    "correctAnswer": "2",
+    "explanation": "3 減 1 等於 2。",
     "tags": [
-      "減法"
+      "圖片減法"
     ]
   },
   {
@@ -4650,14 +4555,13 @@
     "unitName": "10以內的減法",
     "difficulty": "medium",
     "type": "subtraction",
-    "prompt": "2 - 0 = ？",
+    "prompt": "看圖算一算：4 個拿走 2 個，剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "pencil",
-      "total": 2,
-      "removed": 0,
-      "variant": 157
+      "asset": "cat",
+      "total": 4,
+      "removed": 2
     },
     "options": [
       "2",
@@ -4665,9 +4569,9 @@
       "3"
     ],
     "correctAnswer": "2",
-    "explanation": "2 個拿走 0 個，還剩下 2 個。",
+    "explanation": "4 減 2 等於 2。",
     "tags": [
-      "減法"
+      "圖片減法"
     ]
   },
   {
@@ -4676,24 +4580,23 @@
     "unitName": "10以內的減法",
     "difficulty": "medium",
     "type": "subtraction",
-    "prompt": "3 - 2 = ？",
+    "prompt": "看圖算一算：5 個拿走 1 個，剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "ball",
-      "total": 3,
-      "removed": 2,
-      "variant": 158
+      "asset": "dog",
+      "total": 5,
+      "removed": 1
     },
     "options": [
-      "0",
-      "1",
-      "2"
+      "3",
+      "4",
+      "5"
     ],
-    "correctAnswer": "1",
-    "explanation": "3 個拿走 2 個，還剩下 1 個。",
+    "correctAnswer": "4",
+    "explanation": "5 減 1 等於 4。",
     "tags": [
-      "減法"
+      "圖片減法"
     ]
   },
   {
@@ -4702,24 +4605,23 @@
     "unitName": "10以內的減法",
     "difficulty": "medium",
     "type": "subtraction",
-    "prompt": "4 - 4 = ？",
+    "prompt": "看圖算一算：6 個拿走 3 個，剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "cat",
-      "total": 4,
-      "removed": 4,
-      "variant": 159
+      "asset": "blocks",
+      "total": 6,
+      "removed": 3
     },
     "options": [
-      "1",
       "2",
-      "0"
+      "4",
+      "3"
     ],
-    "correctAnswer": "0",
-    "explanation": "4 個拿走 4 個，還剩下 0 個。",
+    "correctAnswer": "3",
+    "explanation": "6 減 3 等於 3。",
     "tags": [
-      "減法"
+      "圖片減法"
     ]
   },
   {
@@ -4728,14 +4630,13 @@
     "unitName": "10以內的減法",
     "difficulty": "medium",
     "type": "subtraction",
-    "prompt": "5 - 0 = ？",
+    "prompt": "看圖算一算：7 個拿走 2 個，剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "dog",
-      "total": 5,
-      "removed": 0,
-      "variant": 160
+      "asset": "gift",
+      "total": 7,
+      "removed": 2
     },
     "options": [
       "5",
@@ -4743,9 +4644,9 @@
       "6"
     ],
     "correctAnswer": "5",
-    "explanation": "5 個拿走 0 個，還剩下 5 個。",
+    "explanation": "7 減 2 等於 5。",
     "tags": [
-      "減法"
+      "圖片減法"
     ]
   },
   {
@@ -4754,24 +4655,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "6 - 1 = ？",
+    "prompt": "看圖算一算：8 個拿走 4 個，剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "blocks",
-      "total": 6,
-      "removed": 1,
-      "variant": 161
+      "asset": "apple",
+      "total": 8,
+      "removed": 4
     },
     "options": [
+      "3",
       "4",
-      "5",
-      "6"
+      "5"
     ],
-    "correctAnswer": "5",
-    "explanation": "6 個拿走 1 個，還剩下 5 個。",
+    "correctAnswer": "4",
+    "explanation": "8 減 4 等於 4。",
     "tags": [
-      "減法"
+      "圖片減法"
     ]
   },
   {
@@ -4780,24 +4680,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "7 - 2 = ？",
+    "prompt": "看圖算一算：9 個拿走 3 個，剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "gift",
-      "total": 7,
-      "removed": 2,
-      "variant": 162
+      "asset": "pencil",
+      "total": 9,
+      "removed": 3
     },
     "options": [
-      "4",
-      "6",
-      "5"
+      "5",
+      "7",
+      "6"
     ],
-    "correctAnswer": "5",
-    "explanation": "7 個拿走 2 個，還剩下 5 個。",
+    "correctAnswer": "6",
+    "explanation": "9 減 3 等於 6。",
     "tags": [
-      "減法"
+      "圖片減法"
     ]
   },
   {
@@ -4806,14 +4705,13 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "8 - 3 = ？",
+    "prompt": "看圖算一算：10 個拿走 5 個，剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "apple",
-      "total": 8,
-      "removed": 3,
-      "variant": 163
+      "asset": "ball",
+      "total": 10,
+      "removed": 5
     },
     "options": [
       "5",
@@ -4821,9 +4719,9 @@
       "6"
     ],
     "correctAnswer": "5",
-    "explanation": "8 個拿走 3 個，還剩下 5 個。",
+    "explanation": "10 減 5 等於 5。",
     "tags": [
-      "減法"
+      "圖片減法"
     ]
   },
   {
@@ -4832,14 +4730,13 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "9 - 4 = ？",
+    "prompt": "5 - 0 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "pencil",
-      "total": 9,
-      "removed": 4,
-      "variant": 164
+      "asset": "cat",
+      "total": 5,
+      "removed": 0
     },
     "options": [
       "4",
@@ -4847,9 +4744,9 @@
       "6"
     ],
     "correctAnswer": "5",
-    "explanation": "9 個拿走 4 個，還剩下 5 個。",
+    "explanation": "5 減 0 等於 5。",
     "tags": [
-      "減法"
+      "橫式減法"
     ]
   },
   {
@@ -4858,14 +4755,13 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "10 - 5 = ？",
+    "prompt": "6 - 1 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "ball",
-      "total": 10,
-      "removed": 5,
-      "variant": 165
+      "asset": "dog",
+      "total": 6,
+      "removed": 1
     },
     "options": [
       "4",
@@ -4873,9 +4769,9 @@
       "5"
     ],
     "correctAnswer": "5",
-    "explanation": "10 個拿走 5 個，還剩下 5 個。",
+    "explanation": "6 減 1 等於 5。",
     "tags": [
-      "減法"
+      "橫式減法"
     ]
   },
   {
@@ -4884,24 +4780,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "1 - 0 = ？",
+    "prompt": "7 - 3 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "cat",
-      "total": 1,
-      "removed": 0,
-      "variant": 166
+      "asset": "blocks",
+      "total": 7,
+      "removed": 3
     },
     "options": [
-      "1",
-      "0",
-      "2"
+      "4",
+      "3",
+      "5"
     ],
-    "correctAnswer": "1",
-    "explanation": "1 個拿走 0 個，還剩下 1 個。",
+    "correctAnswer": "4",
+    "explanation": "7 減 3 等於 4。",
     "tags": [
-      "減法"
+      "橫式減法"
     ]
   },
   {
@@ -4910,24 +4805,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "2 - 0 = ？",
+    "prompt": "8 - 2 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "dog",
-      "total": 2,
-      "removed": 0,
-      "variant": 167
+      "asset": "gift",
+      "total": 8,
+      "removed": 2
     },
     "options": [
-      "1",
-      "2",
-      "3"
+      "5",
+      "6",
+      "7"
     ],
-    "correctAnswer": "2",
-    "explanation": "2 個拿走 0 個，還剩下 2 個。",
+    "correctAnswer": "6",
+    "explanation": "8 減 2 等於 6。",
     "tags": [
-      "減法"
+      "橫式減法"
     ]
   },
   {
@@ -4936,24 +4830,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "3 - 0 = ？",
+    "prompt": "9 - 5 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "blocks",
-      "total": 3,
-      "removed": 0,
-      "variant": 168
+      "asset": "apple",
+      "total": 9,
+      "removed": 5
     },
     "options": [
-      "2",
-      "4",
-      "3"
+      "3",
+      "5",
+      "4"
     ],
-    "correctAnswer": "3",
-    "explanation": "3 個拿走 0 個，還剩下 3 個。",
+    "correctAnswer": "4",
+    "explanation": "9 減 5 等於 4。",
     "tags": [
-      "減法"
+      "橫式減法"
     ]
   },
   {
@@ -4962,24 +4855,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "4 - 4 = ？",
+    "prompt": "10 - 4 = ？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "gift",
-      "total": 4,
-      "removed": 4,
-      "variant": 169
+      "asset": "pencil",
+      "total": 10,
+      "removed": 4
     },
     "options": [
-      "0",
-      "1",
-      "2"
+      "6",
+      "5",
+      "7"
     ],
-    "correctAnswer": "0",
-    "explanation": "4 個拿走 4 個，還剩下 0 個。",
+    "correctAnswer": "6",
+    "explanation": "10 減 4 等於 6。",
     "tags": [
-      "減法"
+      "橫式減法"
     ]
   },
   {
@@ -4988,24 +4880,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "5 - 0 = ？",
+    "prompt": "原有 5 個，吃掉 2 個，還剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "apple",
+      "asset": "ball",
       "total": 5,
-      "removed": 0,
-      "variant": 170
+      "removed": 2
     },
     "options": [
-      "4",
-      "5",
-      "6"
+      "2",
+      "3",
+      "4"
     ],
-    "correctAnswer": "5",
-    "explanation": "5 個拿走 0 個，還剩下 5 個。",
+    "correctAnswer": "3",
+    "explanation": "5 減 2 等於 3。",
     "tags": [
-      "減法"
+      "生活情境"
     ]
   },
   {
@@ -5014,24 +4905,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "6 - 3 = ？",
+    "prompt": "原有 7 個，離開 3 個，還剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "pencil",
-      "total": 6,
-      "removed": 3,
-      "variant": 171
+      "asset": "cat",
+      "total": 7,
+      "removed": 3
     },
     "options": [
-      "2",
-      "4",
-      "3"
+      "3",
+      "5",
+      "4"
     ],
-    "correctAnswer": "3",
-    "explanation": "6 個拿走 3 個，還剩下 3 個。",
+    "correctAnswer": "4",
+    "explanation": "7 減 3 等於 4。",
     "tags": [
-      "減法"
+      "生活情境"
     ]
   },
   {
@@ -5040,24 +4930,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "7 - 0 = ？",
+    "prompt": "原有 8 個，拿走 5 個，還剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "ball",
-      "total": 7,
-      "removed": 0,
-      "variant": 172
+      "asset": "dog",
+      "total": 8,
+      "removed": 5
     },
     "options": [
-      "7",
-      "6",
-      "8"
+      "3",
+      "2",
+      "4"
     ],
-    "correctAnswer": "7",
-    "explanation": "7 個拿走 0 個，還剩下 7 個。",
+    "correctAnswer": "3",
+    "explanation": "8 減 5 等於 3。",
     "tags": [
-      "減法"
+      "生活情境"
     ]
   },
   {
@@ -5066,24 +4955,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "8 - 6 = ？",
+    "prompt": "原有 9 個，送出 4 個，還剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "cat",
-      "total": 8,
-      "removed": 6,
-      "variant": 173
+      "asset": "blocks",
+      "total": 9,
+      "removed": 4
     },
     "options": [
-      "1",
-      "2",
-      "3"
+      "4",
+      "5",
+      "6"
     ],
-    "correctAnswer": "2",
-    "explanation": "8 個拿走 6 個，還剩下 2 個。",
+    "correctAnswer": "5",
+    "explanation": "9 減 4 等於 5。",
     "tags": [
-      "減法"
+      "生活情境"
     ]
   },
   {
@@ -5092,24 +4980,23 @@
     "unitName": "10以內的減法",
     "difficulty": "hard",
     "type": "subtraction",
-    "prompt": "9 - 4 = ？",
+    "prompt": "原有 10 個，用掉 6 個，還剩幾個？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "dog",
-      "total": 9,
-      "removed": 4,
-      "variant": 174
+      "asset": "gift",
+      "total": 10,
+      "removed": 6
     },
     "options": [
-      "4",
-      "6",
-      "5"
+      "3",
+      "5",
+      "4"
     ],
-    "correctAnswer": "5",
-    "explanation": "9 個拿走 4 個，還剩下 5 個。",
+    "correctAnswer": "4",
+    "explanation": "10 減 6 等於 4。",
     "tags": [
-      "減法"
+      "生活情境"
     ]
   },
   {
@@ -5117,25 +5004,24 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "10 - 2 = ？",
+    "type": "number-choice",
+    "prompt": "5 - ？ = 2，缺少的數是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "blocks",
-      "total": 10,
-      "removed": 2,
-      "variant": 175
+      "asset": "apple",
+      "total": 5,
+      "removed": 3
     },
     "options": [
-      "8",
-      "7",
-      "9"
+      "3",
+      "2",
+      "4"
     ],
-    "correctAnswer": "8",
-    "explanation": "10 個拿走 2 個，還剩下 8 個。",
+    "correctAnswer": "3",
+    "explanation": "5 減 3 等於 2。",
     "tags": [
-      "減法"
+      "缺少數字"
     ]
   },
   {
@@ -5143,25 +5029,24 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "1 - 0 = ？",
+    "type": "number-choice",
+    "prompt": "6 - ？ = 4，缺少的數是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "gift",
-      "total": 1,
-      "removed": 0,
-      "variant": 176
+      "asset": "pencil",
+      "total": 6,
+      "removed": 2
     },
     "options": [
-      "0",
       "1",
-      "2"
+      "2",
+      "3"
     ],
-    "correctAnswer": "1",
-    "explanation": "1 個拿走 0 個，還剩下 1 個。",
+    "correctAnswer": "2",
+    "explanation": "6 減 2 等於 4。",
     "tags": [
-      "減法"
+      "缺少數字"
     ]
   },
   {
@@ -5169,25 +5054,24 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "2 - 0 = ？",
+    "type": "number-choice",
+    "prompt": "7 - ？ = 3，缺少的數是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "apple",
-      "total": 2,
-      "removed": 0,
-      "variant": 177
+      "asset": "ball",
+      "total": 7,
+      "removed": 4
     },
     "options": [
-      "1",
       "3",
-      "2"
+      "5",
+      "4"
     ],
-    "correctAnswer": "2",
-    "explanation": "2 個拿走 0 個，還剩下 2 個。",
+    "correctAnswer": "4",
+    "explanation": "7 減 4 等於 3。",
     "tags": [
-      "減法"
+      "缺少數字"
     ]
   },
   {
@@ -5195,25 +5079,24 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "3 - 2 = ？",
+    "type": "number-choice",
+    "prompt": "9 - ？ = 5，缺少的數是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "pencil",
-      "total": 3,
-      "removed": 2,
-      "variant": 178
+      "asset": "cat",
+      "total": 9,
+      "removed": 4
     },
     "options": [
-      "1",
-      "0",
-      "2"
+      "4",
+      "3",
+      "5"
     ],
-    "correctAnswer": "1",
-    "explanation": "3 個拿走 2 個，還剩下 1 個。",
+    "correctAnswer": "4",
+    "explanation": "9 減 4 等於 5。",
     "tags": [
-      "減法"
+      "缺少數字"
     ]
   },
   {
@@ -5221,25 +5104,24 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "4 - 4 = ？",
+    "type": "number-choice",
+    "prompt": "10 - ？ = 7，缺少的數是多少？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "subtraction-group",
-      "asset": "ball",
-      "total": 4,
-      "removed": 4,
-      "variant": 179
+      "asset": "dog",
+      "total": 10,
+      "removed": 3
     },
     "options": [
-      "1",
-      "0",
-      "2"
+      "2",
+      "3",
+      "4"
     ],
-    "correctAnswer": "0",
-    "explanation": "4 個拿走 4 個，還剩下 0 個。",
+    "correctAnswer": "3",
+    "explanation": "10 減 3 等於 7。",
     "tags": [
-      "減法"
+      "缺少數字"
     ]
   },
   {
@@ -5247,25 +5129,25 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "5 - 0 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "subtraction-group",
-      "asset": "cat",
-      "total": 5,
-      "removed": 0,
-      "variant": 180
+      "kind": "equation-card",
+      "left": 6,
+      "right": 2,
+      "operator": "-",
+      "total": 4
     },
     "options": [
-      "4",
-      "6",
-      "5"
+      "6 - 2 = 3",
+      "6 - 2 = 5",
+      "6 - 2 = 4"
     ],
-    "correctAnswer": "5",
-    "explanation": "5 個拿走 0 個，還剩下 5 個。",
+    "correctAnswer": "6 - 2 = 4",
+    "explanation": "6 減 2 等於 4。",
     "tags": [
-      "減法"
+      "判斷算式"
     ]
   },
   {
@@ -5273,25 +5155,25 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "6 - 5 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "subtraction-group",
-      "asset": "dog",
-      "total": 6,
-      "removed": 5,
-      "variant": 181
+      "kind": "equation-card",
+      "left": 7,
+      "right": 5,
+      "operator": "-",
+      "total": 2
     },
     "options": [
-      "1",
-      "0",
-      "2"
+      "7 - 5 = 2",
+      "7 - 5 = 1",
+      "7 - 5 = 3"
     ],
-    "correctAnswer": "1",
-    "explanation": "6 個拿走 5 個，還剩下 1 個。",
+    "correctAnswer": "7 - 5 = 2",
+    "explanation": "7 減 5 等於 2。",
     "tags": [
-      "減法"
+      "判斷算式"
     ]
   },
   {
@@ -5299,25 +5181,25 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "7 - 6 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "subtraction-group",
-      "asset": "blocks",
-      "total": 7,
-      "removed": 6,
-      "variant": 182
+      "kind": "equation-card",
+      "left": 8,
+      "right": 3,
+      "operator": "-",
+      "total": 5
     },
     "options": [
-      "0",
-      "1",
-      "2"
+      "8 - 3 = 4",
+      "8 - 3 = 5",
+      "8 - 3 = 6"
     ],
-    "correctAnswer": "1",
-    "explanation": "7 個拿走 6 個，還剩下 1 個。",
+    "correctAnswer": "8 - 3 = 5",
+    "explanation": "8 減 3 等於 5。",
     "tags": [
-      "減法"
+      "判斷算式"
     ]
   },
   {
@@ -5325,25 +5207,25 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "8 - 0 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "subtraction-group",
-      "asset": "gift",
-      "total": 8,
-      "removed": 0,
-      "variant": 183
+      "kind": "equation-card",
+      "left": 9,
+      "right": 2,
+      "operator": "-",
+      "total": 7
     },
     "options": [
-      "7",
-      "9",
-      "8"
+      "9 - 2 = 6",
+      "9 - 2 = 8",
+      "9 - 2 = 7"
     ],
-    "correctAnswer": "8",
-    "explanation": "8 個拿走 0 個，還剩下 8 個。",
+    "correctAnswer": "9 - 2 = 7",
+    "explanation": "9 減 2 等於 7。",
     "tags": [
-      "減法"
+      "判斷算式"
     ]
   },
   {
@@ -5351,25 +5233,25 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "9 - 4 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "subtraction-group",
-      "asset": "apple",
-      "total": 9,
-      "removed": 4,
-      "variant": 184
+      "kind": "equation-card",
+      "left": 10,
+      "right": 3,
+      "operator": "-",
+      "total": 7
     },
     "options": [
-      "5",
-      "4",
-      "6"
+      "10 - 3 = 7",
+      "10 - 3 = 6",
+      "10 - 3 = 8"
     ],
-    "correctAnswer": "5",
-    "explanation": "9 個拿走 4 個，還剩下 5 個。",
+    "correctAnswer": "10 - 3 = 7",
+    "explanation": "10 減 3 等於 7。",
     "tags": [
-      "減法"
+      "判斷算式"
     ]
   },
   {
@@ -5377,25 +5259,25 @@
     "unitId": 8,
     "unitName": "10以內的減法",
     "difficulty": "hard",
-    "type": "subtraction",
-    "prompt": "10 - 10 = ？",
+    "type": "number-choice",
+    "prompt": "哪一個算式正確？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "subtraction-group",
-      "asset": "pencil",
-      "total": 10,
-      "removed": 10,
-      "variant": 185
+      "kind": "equation-card",
+      "left": 10,
+      "right": 8,
+      "operator": "-",
+      "total": 2
     },
     "options": [
-      "1",
-      "0",
-      "2"
+      "10 - 8 = 1",
+      "10 - 8 = 2",
+      "10 - 8 = 3"
     ],
-    "correctAnswer": "0",
-    "explanation": "10 個拿走 10 個，還剩下 0 個。",
+    "correctAnswer": "10 - 8 = 2",
+    "explanation": "10 減 8 等於 2。",
     "tags": [
-      "減法"
+      "判斷算式"
     ]
   },
   {
@@ -5404,23 +5286,23 @@
     "unitName": "幾點鐘",
     "difficulty": "hard",
     "type": "clock",
-    "prompt": "時鐘現在是幾點？",
+    "prompt": "短短的指針叫什麼？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "clock",
-      "hour": 1,
-      "minute": 0,
-      "variant": 186
+      "kind": "clock-anatomy",
+      "highlight": "hour",
+      "hour": 4,
+      "minute": 0
     },
     "options": [
-      "2點",
-      "12點",
-      "1點"
+      "分針",
+      "秒針",
+      "時針"
     ],
-    "correctAnswer": "1點",
-    "explanation": "分針指向 12、時針指向 1，所以是 1 點。",
+    "correctAnswer": "時針",
+    "explanation": "短短的指針是時針。",
     "tags": [
-      "整點"
+      "時針"
     ]
   },
   {
@@ -5429,23 +5311,23 @@
     "unitName": "幾點鐘",
     "difficulty": "hard",
     "type": "clock",
-    "prompt": "時鐘現在是幾點？",
+    "prompt": "長長的指針叫什麼？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "clock",
-      "hour": 2,
-      "minute": 0,
-      "variant": 187
+      "kind": "clock-anatomy",
+      "highlight": "minute",
+      "hour": 8,
+      "minute": 0
     },
     "options": [
-      "2點",
-      "3點",
-      "1點"
+      "分針",
+      "時針",
+      "秒針"
     ],
-    "correctAnswer": "2點",
-    "explanation": "分針指向 12、時針指向 2，所以是 2 點。",
+    "correctAnswer": "分針",
+    "explanation": "長長的指針是分針；整點時指向 12。",
     "tags": [
-      "整點"
+      "分針"
     ]
   },
   {
@@ -5458,19 +5340,18 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "clock",
-      "hour": 3,
-      "minute": 0,
-      "variant": 188
+      "hour": 1,
+      "minute": 0
     },
     "options": [
-      "4點",
-      "3點",
-      "2點"
+      "2點",
+      "1點",
+      "12點"
     ],
-    "correctAnswer": "3點",
-    "explanation": "分針指向 12、時針指向 3，所以是 3 點。",
+    "correctAnswer": "1點",
+    "explanation": "分針指向 12、時針指向 1，所以是 1 點。",
     "tags": [
-      "整點"
+      "看時鐘"
     ]
   },
   {
@@ -5483,19 +5364,18 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "clock",
-      "hour": 4,
-      "minute": 0,
-      "variant": 189
+      "hour": 2,
+      "minute": 0
     },
     "options": [
-      "5點",
       "3點",
-      "4點"
+      "1點",
+      "2點"
     ],
-    "correctAnswer": "4點",
-    "explanation": "分針指向 12、時針指向 4，所以是 4 點。",
+    "correctAnswer": "2點",
+    "explanation": "分針指向 12、時針指向 2，所以是 2 點。",
     "tags": [
-      "整點"
+      "看時鐘"
     ]
   },
   {
@@ -5508,19 +5388,18 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "clock",
-      "hour": 5,
-      "minute": 0,
-      "variant": 190
+      "hour": 3,
+      "minute": 0
     },
     "options": [
-      "5點",
-      "6點",
-      "4點"
+      "3點",
+      "4點",
+      "2點"
     ],
-    "correctAnswer": "5點",
-    "explanation": "分針指向 12、時針指向 5，所以是 5 點。",
+    "correctAnswer": "3點",
+    "explanation": "分針指向 12、時針指向 3，所以是 3 點。",
     "tags": [
-      "整點"
+      "看時鐘"
     ]
   },
   {
@@ -5533,19 +5412,18 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "clock",
-      "hour": 6,
-      "minute": 0,
-      "variant": 191
+      "hour": 4,
+      "minute": 0
     },
     "options": [
-      "7點",
-      "6點",
-      "5點"
+      "5點",
+      "4點",
+      "3點"
     ],
-    "correctAnswer": "6點",
-    "explanation": "分針指向 12、時針指向 6，所以是 6 點。",
+    "correctAnswer": "4點",
+    "explanation": "分針指向 12、時針指向 4，所以是 4 點。",
     "tags": [
-      "整點"
+      "看時鐘"
     ]
   },
   {
@@ -5558,19 +5436,18 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "clock",
-      "hour": 7,
-      "minute": 0,
-      "variant": 192
+      "hour": 5,
+      "minute": 0
     },
     "options": [
-      "8點",
       "6點",
-      "7點"
+      "4點",
+      "5點"
     ],
-    "correctAnswer": "7點",
-    "explanation": "分針指向 12、時針指向 7，所以是 7 點。",
+    "correctAnswer": "5點",
+    "explanation": "分針指向 12、時針指向 5，所以是 5 點。",
     "tags": [
-      "整點"
+      "看時鐘"
     ]
   },
   {
@@ -5583,19 +5460,18 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "clock",
-      "hour": 8,
-      "minute": 0,
-      "variant": 193
+      "hour": 6,
+      "minute": 0
     },
     "options": [
-      "8點",
-      "9點",
-      "7點"
+      "6點",
+      "7點",
+      "5點"
     ],
-    "correctAnswer": "8點",
-    "explanation": "分針指向 12、時針指向 8，所以是 8 點。",
+    "correctAnswer": "6點",
+    "explanation": "分針指向 12、時針指向 6，所以是 6 點。",
     "tags": [
-      "整點"
+      "看時鐘"
     ]
   },
   {
@@ -5608,19 +5484,18 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "clock",
-      "hour": 9,
-      "minute": 0,
-      "variant": 194
+      "hour": 7,
+      "minute": 0
     },
     "options": [
-      "10點",
-      "9點",
-      "8點"
+      "8點",
+      "7點",
+      "6點"
     ],
-    "correctAnswer": "9點",
-    "explanation": "分針指向 12、時針指向 9，所以是 9 點。",
+    "correctAnswer": "7點",
+    "explanation": "分針指向 12、時針指向 7，所以是 7 點。",
     "tags": [
-      "整點"
+      "看時鐘"
     ]
   },
   {
@@ -5633,19 +5508,18 @@
     "instruction": "選出正確答案",
     "visual": {
       "kind": "clock",
-      "hour": 10,
-      "minute": 0,
-      "variant": 195
+      "hour": 8,
+      "minute": 0
     },
     "options": [
-      "11點",
       "9點",
-      "10點"
+      "7點",
+      "8點"
     ],
-    "correctAnswer": "10點",
-    "explanation": "分針指向 12、時針指向 10，所以是 10 點。",
+    "correctAnswer": "8點",
+    "explanation": "分針指向 12、時針指向 8，所以是 8 點。",
     "tags": [
-      "整點"
+      "看時鐘"
     ]
   },
   {
@@ -5654,23 +5528,32 @@
     "unitName": "幾點鐘",
     "difficulty": "hard",
     "type": "clock",
-    "prompt": "時鐘現在是幾點？",
+    "prompt": "哪一個時鐘是 9 點？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "clock",
-      "hour": 11,
+      "kind": "clock-options",
+      "hour": 9,
+      "hours": [
+        9,
+        10,
+        8
+      ],
       "minute": 0,
-      "variant": 196
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "11點",
-      "12點",
-      "10點"
+      "A",
+      "B",
+      "C"
     ],
-    "correctAnswer": "11點",
-    "explanation": "分針指向 12、時針指向 11，所以是 11 點。",
+    "correctAnswer": "A",
+    "explanation": "A 的分針指向 12、時針指向 9。",
     "tags": [
-      "整點"
+      "選時鐘"
     ]
   },
   {
@@ -5679,23 +5562,32 @@
     "unitName": "幾點鐘",
     "difficulty": "hard",
     "type": "clock",
-    "prompt": "時鐘現在是幾點？",
+    "prompt": "哪一個時鐘是 10 點？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "clock",
-      "hour": 12,
+      "kind": "clock-options",
+      "hour": 10,
+      "hours": [
+        10,
+        11,
+        9
+      ],
       "minute": 0,
-      "variant": 197
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "1點",
-      "12點",
-      "11點"
+      "B",
+      "A",
+      "C"
     ],
-    "correctAnswer": "12點",
-    "explanation": "分針指向 12、時針指向 12，所以是 12 點。",
+    "correctAnswer": "A",
+    "explanation": "A 的分針指向 12、時針指向 10。",
     "tags": [
-      "整點"
+      "選時鐘"
     ]
   },
   {
@@ -5704,23 +5596,32 @@
     "unitName": "幾點鐘",
     "difficulty": "hard",
     "type": "clock",
-    "prompt": "時鐘現在是幾點？",
+    "prompt": "哪一個時鐘是 11 點？",
     "instruction": "選出正確答案",
     "visual": {
-      "kind": "clock",
-      "hour": 1,
+      "kind": "clock-options",
+      "hour": 11,
+      "hours": [
+        11,
+        12,
+        10
+      ],
       "minute": 0,
-      "variant": 198
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ]
     },
     "options": [
-      "2點",
-      "12點",
-      "1點"
+      "B",
+      "C",
+      "A"
     ],
-    "correctAnswer": "1點",
-    "explanation": "分針指向 12、時針指向 1，所以是 1 點。",
+    "correctAnswer": "A",
+    "explanation": "A 的分針指向 12、時針指向 11。",
     "tags": [
-      "整點"
+      "選時鐘"
     ]
   },
   {
@@ -5729,23 +5630,22 @@
     "unitName": "幾點鐘",
     "difficulty": "hard",
     "type": "clock",
-    "prompt": "時鐘現在是幾點？",
+    "prompt": "小朋友在 7 點起床，應該選哪個時間？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "clock",
-      "hour": 2,
-      "minute": 0,
-      "variant": 199
+      "hour": 7,
+      "minute": 0
     },
     "options": [
-      "2點",
-      "3點",
-      "1點"
+      "7點",
+      "8點",
+      "6點"
     ],
-    "correctAnswer": "2點",
-    "explanation": "分針指向 12、時針指向 2，所以是 2 點。",
+    "correctAnswer": "7點",
+    "explanation": "起床時間是 7 點。",
     "tags": [
-      "整點"
+      "日常作息"
     ]
   },
   {
@@ -5754,23 +5654,22 @@
     "unitName": "幾點鐘",
     "difficulty": "hard",
     "type": "clock",
-    "prompt": "時鐘現在是幾點？",
+    "prompt": "小朋友在 12 點吃午餐，應該選哪個時間？",
     "instruction": "選出正確答案",
     "visual": {
       "kind": "clock",
-      "hour": 3,
-      "minute": 0,
-      "variant": 200
+      "hour": 12,
+      "minute": 0
     },
     "options": [
-      "4點",
-      "3點",
-      "2點"
+      "1點",
+      "12點",
+      "11點"
     ],
-    "correctAnswer": "3點",
-    "explanation": "分針指向 12、時針指向 3，所以是 3 點。",
+    "correctAnswer": "12點",
+    "explanation": "吃午餐時間是 12 點。",
     "tags": [
-      "整點"
+      "日常作息"
     ]
   }
 ]);

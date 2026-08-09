@@ -556,6 +556,7 @@
       offlineAssets: Object.freeze([
         './games/math-adventure/index.html',
         './games/math-adventure/css/app.css',
+        './games/math-adventure/css/visual-extras.css',
         './games/math-adventure/js/questions.js',
         './games/math-adventure/js/core.js',
         './games/math-adventure/js/storage.js',
