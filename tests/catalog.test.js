@@ -192,8 +192,8 @@ test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () =>
       title: '貓咪注音尋寶隊',
       href: './games/cat-zhuyin-treasure/index.html',
       tutorialHref: './tutorials/cat-zhuyin-treasure/index.html',
-      storageKey: 'cat-zhuyin-treasure:v1',
-      levelCount: 100,
+      storageKey: 'cat-zhuyin-treasure:v2',
+      levelCount: 500,
       offline: true,
     },
   );
@@ -259,12 +259,43 @@ test('catalog 的頁面、封面與離線資源全部位於專案內', () => {
 
   const zhuyin = CAT_GAME_CATALOG.find((game) => game.id === 'cat-zhuyin-treasure');
   assert.equal(typeof zhuyin.validateBackup, 'function');
+  assert.deepEqual(zhuyin.legacyStorageKeys, ['cat-zhuyin-treasure:v1']);
+  assert.equal(typeof zhuyin.migrateBackupData, 'function');
   for (const dependency of [
     './assets/tutorials/tutorial.css',
     './js/tutorial-page.js',
   ]) {
     assert.equal(zhuyin.offlineAssets.includes(dependency), true, dependency);
   }
+});
+
+test('注音遊戲 catalog 可驗證 v2 並將舊 100 關全破進度遷移到第 101 關', () => {
+  const zhuyin = CAT_GAME_CATALOG.find((game) => game.id === 'cat-zhuyin-treasure');
+  const legacy = {
+    version: 1,
+    currentLevelId: 100,
+    completedLevelIds: Array.from({ length: 100 }, (_, index) => index + 1),
+    totalFish: 100,
+    unlockedAccessories: [
+      'hat', 'scarf', 'backpack', 'glasses', 'bow', 'crown', 'badge', 'cape', 'magnifier', 'compass',
+      'binoculars', 'rain-boots', 'lantern', 'map-pouch', 'flower-garland', 'sailor-cap', 'feather',
+      'bell-collar', 'magic-wand', 'treasure-key',
+    ],
+    equippedAccessory: 'glasses',
+    levelStars: Object.fromEntries(Array.from({ length: 100 }, (_, index) => [String(index + 1), 3])),
+    soundEnabled: true,
+    gameComplete: true,
+    pendingMilestones: [{ type: 'complete' }],
+  };
+
+  assert.equal(zhuyin.validateBackup(legacy), true);
+  const migrated = zhuyin.migrateBackupData('cat-zhuyin-treasure:v1', legacy);
+  assert.equal(migrated.version, 2);
+  assert.equal(migrated.currentLevelId, 101);
+  assert.equal(migrated.gameComplete, false);
+  assert.deepEqual(migrated.unlockedCatStyles, ['calico-explorer', 'forest-scholar']);
+  assert.deepEqual(migrated.pendingMilestones, []);
+  assert.equal(zhuyin.validateBackup(migrated), true);
 });
 
 test('首頁八款非注音遊戲使用本機 Image Gen WebP 封面', () => {

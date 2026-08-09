@@ -1,0 +1,3602 @@
+[
+  {
+    "levelId": 101,
+    "word": "人",
+    "zhuyin": "ㄖㄣˊ",
+    "file": "level-101.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「人」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 102,
+    "word": "天",
+    "zhuyin": "ㄊㄧㄢ",
+    "file": "level-102.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「天」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 103,
+    "word": "地",
+    "zhuyin": "ㄉㄧˋ",
+    "file": "level-103.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「地」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 104,
+    "word": "日",
+    "zhuyin": "ㄖˋ",
+    "file": "level-104.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「日」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 105,
+    "word": "雲",
+    "zhuyin": "ㄩㄣˊ",
+    "file": "level-105.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「雲」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 106,
+    "word": "雪",
+    "zhuyin": "ㄒㄩㄝˇ",
+    "file": "level-106.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「雪」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 107,
+    "word": "海",
+    "zhuyin": "ㄏㄞˇ",
+    "file": "level-107.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「海」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 108,
+    "word": "河",
+    "zhuyin": "ㄏㄜˊ",
+    "file": "level-108.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「河」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 109,
+    "word": "田",
+    "zhuyin": "ㄊㄧㄢˊ",
+    "file": "level-109.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「田」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 110,
+    "word": "土",
+    "zhuyin": "ㄊㄨˇ",
+    "file": "level-110.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「土」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 111,
+    "word": "石",
+    "zhuyin": "ㄕˊ",
+    "file": "level-111.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「石」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 112,
+    "word": "沙",
+    "zhuyin": "ㄕㄚ",
+    "file": "level-112.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「沙」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 113,
+    "word": "木",
+    "zhuyin": "ㄇㄨˋ",
+    "file": "level-113.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「木」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 114,
+    "word": "林",
+    "zhuyin": "ㄌㄧㄣˊ",
+    "file": "level-114.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「林」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 115,
+    "word": "葉",
+    "zhuyin": "ㄧㄝˋ",
+    "file": "level-115.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「葉」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 116,
+    "word": "果",
+    "zhuyin": "ㄍㄨㄛˇ",
+    "file": "level-116.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「果」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 117,
+    "word": "瓜",
+    "zhuyin": "ㄍㄨㄚ",
+    "file": "level-117.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「瓜」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 118,
+    "word": "豆",
+    "zhuyin": "ㄉㄡˋ",
+    "file": "level-118.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「豆」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 119,
+    "word": "飯",
+    "zhuyin": "ㄈㄢˋ",
+    "file": "level-119.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「飯」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 120,
+    "word": "茶",
+    "zhuyin": "ㄔㄚˊ",
+    "file": "level-120.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「茶」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 121,
+    "word": "湯",
+    "zhuyin": "ㄊㄤ",
+    "file": "level-121.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「湯」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 122,
+    "word": "鹽",
+    "zhuyin": "ㄧㄢˊ",
+    "file": "level-122.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鹽」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 123,
+    "word": "肉",
+    "zhuyin": "ㄖㄡˋ",
+    "file": "level-123.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「肉」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 124,
+    "word": "蔥",
+    "zhuyin": "ㄘㄨㄥ",
+    "file": "level-124.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蔥」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 125,
+    "word": "薑",
+    "zhuyin": "ㄐㄧㄤ",
+    "file": "level-125.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「薑」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 126,
+    "word": "蒜",
+    "zhuyin": "ㄙㄨㄢˋ",
+    "file": "level-126.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蒜」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 127,
+    "word": "鴨",
+    "zhuyin": "ㄧㄚ",
+    "file": "level-127.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鴨」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 128,
+    "word": "鵝",
+    "zhuyin": "ㄜˊ",
+    "file": "level-128.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鵝」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 129,
+    "word": "兔",
+    "zhuyin": "ㄊㄨˋ",
+    "file": "level-129.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「兔」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 130,
+    "word": "鼠",
+    "zhuyin": "ㄕㄨˇ",
+    "file": "level-130.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鼠」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 131,
+    "word": "豬",
+    "zhuyin": "ㄓㄨ",
+    "file": "level-131.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「豬」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 132,
+    "word": "虎",
+    "zhuyin": "ㄏㄨˇ",
+    "file": "level-132.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「虎」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 133,
+    "word": "猴",
+    "zhuyin": "ㄏㄡˊ",
+    "file": "level-133.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「猴」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 134,
+    "word": "龜",
+    "zhuyin": "ㄍㄨㄟ",
+    "file": "level-134.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「龜」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 135,
+    "word": "蜂",
+    "zhuyin": "ㄈㄥ",
+    "file": "level-135.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蜂」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 136,
+    "word": "蟬",
+    "zhuyin": "ㄔㄢˊ",
+    "file": "level-136.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蟬」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 137,
+    "word": "蛙",
+    "zhuyin": "ㄨㄚ",
+    "file": "level-137.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蛙」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 138,
+    "word": "蝦",
+    "zhuyin": "ㄒㄧㄚ",
+    "file": "level-138.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蝦」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 139,
+    "word": "蟹",
+    "zhuyin": "ㄒㄧㄝˋ",
+    "file": "level-139.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蟹」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 140,
+    "word": "頭",
+    "zhuyin": "ㄊㄡˊ",
+    "file": "level-140.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「頭」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 141,
+    "word": "臉",
+    "zhuyin": "ㄌㄧㄢˇ",
+    "file": "level-141.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「臉」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 142,
+    "word": "眼",
+    "zhuyin": "ㄧㄢˇ",
+    "file": "level-142.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「眼」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 143,
+    "word": "耳",
+    "zhuyin": "ㄦˇ",
+    "file": "level-143.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「耳」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 144,
+    "word": "鼻",
+    "zhuyin": "ㄅㄧˊ",
+    "file": "level-144.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鼻」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 145,
+    "word": "牙",
+    "zhuyin": "ㄧㄚˊ",
+    "file": "level-145.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「牙」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 146,
+    "word": "腳",
+    "zhuyin": "ㄐㄧㄠˇ",
+    "file": "level-146.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「腳」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 147,
+    "word": "心",
+    "zhuyin": "ㄒㄧㄣ",
+    "file": "level-147.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「心」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 148,
+    "word": "肩",
+    "zhuyin": "ㄐㄧㄢ",
+    "file": "level-148.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「肩」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 149,
+    "word": "腿",
+    "zhuyin": "ㄊㄨㄟˇ",
+    "file": "level-149.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「腿」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 150,
+    "word": "毛",
+    "zhuyin": "ㄇㄠˊ",
+    "file": "level-150.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「毛」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 151,
+    "word": "髮",
+    "zhuyin": "ㄈㄚˇ",
+    "file": "level-151.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「髮」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 152,
+    "word": "窗",
+    "zhuyin": "ㄔㄨㄤ",
+    "file": "level-152.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「窗」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 153,
+    "word": "牆",
+    "zhuyin": "ㄑㄧㄤˊ",
+    "file": "level-153.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「牆」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 154,
+    "word": "屋",
+    "zhuyin": "ㄨ",
+    "file": "level-154.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「屋」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 155,
+    "word": "椅",
+    "zhuyin": "ㄧˇ",
+    "file": "level-155.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「椅」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 156,
+    "word": "鐘",
+    "zhuyin": "ㄓㄨㄥ",
+    "file": "level-156.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鐘」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 157,
+    "word": "鏡",
+    "zhuyin": "ㄐㄧㄥˋ",
+    "file": "level-157.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鏡」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 158,
+    "word": "尺",
+    "zhuyin": "ㄔˇ",
+    "file": "level-158.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「尺」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 159,
+    "word": "盒",
+    "zhuyin": "ㄏㄜˊ",
+    "file": "level-159.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「盒」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 160,
+    "word": "袋",
+    "zhuyin": "ㄉㄞˋ",
+    "file": "level-160.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「袋」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 161,
+    "word": "帽",
+    "zhuyin": "ㄇㄠˋ",
+    "file": "level-161.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「帽」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 162,
+    "word": "衣",
+    "zhuyin": "ㄧ",
+    "file": "level-162.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「衣」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 163,
+    "word": "襪",
+    "zhuyin": "ㄨㄚˋ",
+    "file": "level-163.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「襪」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 164,
+    "word": "裙",
+    "zhuyin": "ㄑㄩㄣˊ",
+    "file": "level-164.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「裙」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 165,
+    "word": "橋",
+    "zhuyin": "ㄑㄧㄠˊ",
+    "file": "level-165.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「橋」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 166,
+    "word": "路",
+    "zhuyin": "ㄌㄨˋ",
+    "file": "level-166.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「路」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 167,
+    "word": "井",
+    "zhuyin": "ㄐㄧㄥˇ",
+    "file": "level-167.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「井」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 168,
+    "word": "塔",
+    "zhuyin": "ㄊㄚˇ",
+    "file": "level-168.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「塔」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 169,
+    "word": "鈴",
+    "zhuyin": "ㄌㄧㄥˊ",
+    "file": "level-169.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鈴」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 170,
+    "word": "旗",
+    "zhuyin": "ㄑㄧˊ",
+    "file": "level-170.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「旗」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 171,
+    "word": "盤",
+    "zhuyin": "ㄆㄢˊ",
+    "file": "level-171.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「盤」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 172,
+    "word": "叉",
+    "zhuyin": "ㄔㄚ",
+    "file": "level-172.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「叉」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 173,
+    "word": "匙",
+    "zhuyin": "ㄔˊ",
+    "file": "level-173.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「匙」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 174,
+    "word": "鍋",
+    "zhuyin": "ㄍㄨㄛ",
+    "file": "level-174.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鍋」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 175,
+    "word": "壺",
+    "zhuyin": "ㄏㄨˊ",
+    "file": "level-175.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「壺」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 176,
+    "word": "光",
+    "zhuyin": "ㄍㄨㄤ",
+    "file": "level-176.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「光」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 177,
+    "word": "影",
+    "zhuyin": "ㄧㄥˇ",
+    "file": "level-177.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「影」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 178,
+    "word": "色",
+    "zhuyin": "ㄙㄜˋ",
+    "file": "level-178.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「色」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 179,
+    "word": "圓",
+    "zhuyin": "ㄩㄢˊ",
+    "file": "level-179.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「圓」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 180,
+    "word": "方",
+    "zhuyin": "ㄈㄤ",
+    "file": "level-180.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「方」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 181,
+    "word": "短",
+    "zhuyin": "ㄉㄨㄢˇ",
+    "file": "level-181.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「短」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 182,
+    "word": "大",
+    "zhuyin": "ㄉㄚˋ",
+    "file": "level-182.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「大」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 183,
+    "word": "小",
+    "zhuyin": "ㄒㄧㄠˇ",
+    "file": "level-183.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「小」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 184,
+    "word": "高",
+    "zhuyin": "ㄍㄠ",
+    "file": "level-184.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「高」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 185,
+    "word": "低",
+    "zhuyin": "ㄉㄧ",
+    "file": "level-185.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「低」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 186,
+    "word": "坐",
+    "zhuyin": "ㄗㄨㄛˋ",
+    "file": "level-186.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「坐」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 187,
+    "word": "站",
+    "zhuyin": "ㄓㄢˋ",
+    "file": "level-187.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「站」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 188,
+    "word": "跑",
+    "zhuyin": "ㄆㄠˇ",
+    "file": "level-188.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「跑」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 189,
+    "word": "走",
+    "zhuyin": "ㄗㄡˇ",
+    "file": "level-189.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「走」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 190,
+    "word": "跳",
+    "zhuyin": "ㄊㄧㄠˋ",
+    "file": "level-190.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「跳」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 191,
+    "word": "笑",
+    "zhuyin": "ㄒㄧㄠˋ",
+    "file": "level-191.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「笑」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 192,
+    "word": "哭",
+    "zhuyin": "ㄎㄨ",
+    "file": "level-192.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「哭」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 193,
+    "word": "聽",
+    "zhuyin": "ㄊㄧㄥ",
+    "file": "level-193.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「聽」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 194,
+    "word": "唱",
+    "zhuyin": "ㄔㄤˋ",
+    "file": "level-194.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「唱」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 195,
+    "word": "畫",
+    "zhuyin": "ㄏㄨㄚˋ",
+    "file": "level-195.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「畫」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 196,
+    "word": "寫",
+    "zhuyin": "ㄒㄧㄝˇ",
+    "file": "level-196.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「寫」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 197,
+    "word": "讀",
+    "zhuyin": "ㄉㄨˊ",
+    "file": "level-197.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「讀」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 198,
+    "word": "喝",
+    "zhuyin": "ㄏㄜ",
+    "file": "level-198.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「喝」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 199,
+    "word": "洗",
+    "zhuyin": "ㄒㄧˇ",
+    "file": "level-199.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「洗」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 200,
+    "word": "睡",
+    "zhuyin": "ㄕㄨㄟˋ",
+    "file": "level-200.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「睡」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 201,
+    "word": "爸爸",
+    "zhuyin": "ㄅㄚˋ ˙ㄅㄚ",
+    "file": "level-201.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「爸爸」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 202,
+    "word": "媽媽",
+    "zhuyin": "ㄇㄚ ˙ㄇㄚ",
+    "file": "level-202.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「媽媽」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 203,
+    "word": "哥哥",
+    "zhuyin": "ㄍㄜ ˙ㄍㄜ",
+    "file": "level-203.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「哥哥」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 204,
+    "word": "姐姐",
+    "zhuyin": "ㄐㄧㄝˇ ˙ㄐㄧㄝ",
+    "file": "level-204.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「姐姐」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 205,
+    "word": "弟弟",
+    "zhuyin": "ㄉㄧˋ ˙ㄉㄧ",
+    "file": "level-205.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「弟弟」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 206,
+    "word": "妹妹",
+    "zhuyin": "ㄇㄟˋ ˙ㄇㄟ",
+    "file": "level-206.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「妹妹」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 207,
+    "word": "爺爺",
+    "zhuyin": "ㄧㄝˊ ˙ㄧㄝ",
+    "file": "level-207.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「爺爺」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 208,
+    "word": "奶奶",
+    "zhuyin": "ㄋㄞˇ ˙ㄋㄞ",
+    "file": "level-208.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「奶奶」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 209,
+    "word": "朋友",
+    "zhuyin": "ㄆㄥˊ ㄧㄡˇ",
+    "file": "level-209.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「朋友」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 210,
+    "word": "同學",
+    "zhuyin": "ㄊㄨㄥˊ ㄒㄩㄝˊ",
+    "file": "level-210.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「同學」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 211,
+    "word": "醫生",
+    "zhuyin": "ㄧ ㄕㄥ",
+    "file": "level-211.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「醫生」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 212,
+    "word": "護士",
+    "zhuyin": "ㄏㄨˋ ㄕˋ",
+    "file": "level-212.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「護士」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 213,
+    "word": "警察",
+    "zhuyin": "ㄐㄧㄥˇ ㄔㄚˊ",
+    "file": "level-213.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「警察」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 214,
+    "word": "農夫",
+    "zhuyin": "ㄋㄨㄥˊ ㄈㄨ",
+    "file": "level-214.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「農夫」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 215,
+    "word": "工人",
+    "zhuyin": "ㄍㄨㄥ ㄖㄣˊ",
+    "file": "level-215.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「工人」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 216,
+    "word": "廚師",
+    "zhuyin": "ㄔㄨˊ ㄕ",
+    "file": "level-216.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「廚師」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 217,
+    "word": "司機",
+    "zhuyin": "ㄙ ㄐㄧ",
+    "file": "level-217.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「司機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 218,
+    "word": "畫家",
+    "zhuyin": "ㄏㄨㄚˋ ㄐㄧㄚ",
+    "file": "level-218.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「畫家」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 219,
+    "word": "歌手",
+    "zhuyin": "ㄍㄜ ㄕㄡˇ",
+    "file": "level-219.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「歌手」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 220,
+    "word": "客人",
+    "zhuyin": "ㄎㄜˋ ㄖㄣˊ",
+    "file": "level-220.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「客人」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 221,
+    "word": "頭髮",
+    "zhuyin": "ㄊㄡˊ ㄈㄚˇ",
+    "file": "level-221.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「頭髮」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 222,
+    "word": "眉毛",
+    "zhuyin": "ㄇㄟˊ ㄇㄠˊ",
+    "file": "level-222.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「眉毛」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 223,
+    "word": "眼睛",
+    "zhuyin": "ㄧㄢˇ ㄐㄧㄥ",
+    "file": "level-223.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「眼睛」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 224,
+    "word": "耳朵",
+    "zhuyin": "ㄦˇ ㄉㄨㄛˇ",
+    "file": "level-224.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「耳朵」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 225,
+    "word": "鼻子",
+    "zhuyin": "ㄅㄧˊ ˙ㄗ",
+    "file": "level-225.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鼻子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 226,
+    "word": "嘴巴",
+    "zhuyin": "ㄗㄨㄟˇ ㄅㄚ",
+    "file": "level-226.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「嘴巴」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 227,
+    "word": "牙齒",
+    "zhuyin": "ㄧㄚˊ ㄔˇ",
+    "file": "level-227.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「牙齒」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 228,
+    "word": "舌頭",
+    "zhuyin": "ㄕㄜˊ ˙ㄊㄡ",
+    "file": "level-228.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「舌頭」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 229,
+    "word": "脖子",
+    "zhuyin": "ㄅㄛˊ ˙ㄗ",
+    "file": "level-229.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「脖子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 230,
+    "word": "肩膀",
+    "zhuyin": "ㄐㄧㄢ ㄅㄤˇ",
+    "file": "level-230.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「肩膀」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 231,
+    "word": "手臂",
+    "zhuyin": "ㄕㄡˇ ㄅㄧˋ",
+    "file": "level-231.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「手臂」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 232,
+    "word": "手指",
+    "zhuyin": "ㄕㄡˇ ㄓˇ",
+    "file": "level-232.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「手指」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 233,
+    "word": "肚子",
+    "zhuyin": "ㄉㄨˇ ˙ㄗ",
+    "file": "level-233.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「肚子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 234,
+    "word": "膝蓋",
+    "zhuyin": "ㄒㄧ ㄍㄞˋ",
+    "file": "level-234.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「膝蓋」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 235,
+    "word": "腳趾",
+    "zhuyin": "ㄐㄧㄠˇ ㄓˇ",
+    "file": "level-235.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「腳趾」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 236,
+    "word": "外套",
+    "zhuyin": "ㄨㄞˋ ㄊㄠˋ",
+    "file": "level-236.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「外套」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 237,
+    "word": "襯衫",
+    "zhuyin": "ㄔㄣˋ ㄕㄢ",
+    "file": "level-237.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「襯衫」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 238,
+    "word": "裙子",
+    "zhuyin": "ㄑㄩㄣˊ ˙ㄗ",
+    "file": "level-238.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「裙子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 239,
+    "word": "襪子",
+    "zhuyin": "ㄨㄚˋ ˙ㄗ",
+    "file": "level-239.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「襪子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 240,
+    "word": "帽子",
+    "zhuyin": "ㄇㄠˋ ˙ㄗ",
+    "file": "level-240.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「帽子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 241,
+    "word": "黑熊",
+    "zhuyin": "ㄏㄟ ㄒㄩㄥˊ",
+    "file": "level-241.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「黑熊」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 242,
+    "word": "老虎",
+    "zhuyin": "ㄌㄠˇ ㄏㄨˇ",
+    "file": "level-242.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「老虎」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 243,
+    "word": "獅子",
+    "zhuyin": "ㄕ ˙ㄗ",
+    "file": "level-243.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「獅子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 244,
+    "word": "猴子",
+    "zhuyin": "ㄏㄡˊ ˙ㄗ",
+    "file": "level-244.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「猴子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 245,
+    "word": "松鼠",
+    "zhuyin": "ㄙㄨㄥ ㄕㄨˇ",
+    "file": "level-245.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「松鼠」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 246,
+    "word": "狐狸",
+    "zhuyin": "ㄏㄨˊ ㄌㄧˊ",
+    "file": "level-246.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「狐狸」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 247,
+    "word": "斑馬",
+    "zhuyin": "ㄅㄢ ㄇㄚˇ",
+    "file": "level-247.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「斑馬」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 248,
+    "word": "河馬",
+    "zhuyin": "ㄏㄜˊ ㄇㄚˇ",
+    "file": "level-248.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「河馬」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 249,
+    "word": "犀牛",
+    "zhuyin": "ㄒㄧ ㄋㄧㄡˊ",
+    "file": "level-249.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「犀牛」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 250,
+    "word": "袋鼠",
+    "zhuyin": "ㄉㄞˋ ㄕㄨˇ",
+    "file": "level-250.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「袋鼠」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 251,
+    "word": "駱駝",
+    "zhuyin": "ㄌㄨㄛˋ ㄊㄨㄛˊ",
+    "file": "level-251.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「駱駝」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 252,
+    "word": "企鵝",
+    "zhuyin": "ㄑㄧˋ ㄜˊ",
+    "file": "level-252.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「企鵝」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 253,
+    "word": "海豚",
+    "zhuyin": "ㄏㄞˇ ㄊㄨㄣˊ",
+    "file": "level-253.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「海豚」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 254,
+    "word": "鯨魚",
+    "zhuyin": "ㄐㄧㄥ ㄩˊ",
+    "file": "level-254.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鯨魚」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 255,
+    "word": "鯊魚",
+    "zhuyin": "ㄕㄚ ㄩˊ",
+    "file": "level-255.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鯊魚」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 256,
+    "word": "章魚",
+    "zhuyin": "ㄓㄤ ㄩˊ",
+    "file": "level-256.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「章魚」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 257,
+    "word": "海星",
+    "zhuyin": "ㄏㄞˇ ㄒㄧㄥ",
+    "file": "level-257.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「海星」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 258,
+    "word": "水母",
+    "zhuyin": "ㄕㄨㄟˇ ㄇㄨˇ",
+    "file": "level-258.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「水母」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 259,
+    "word": "青蛙",
+    "zhuyin": "ㄑㄧㄥ ㄨㄚ",
+    "file": "level-259.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「青蛙」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 260,
+    "word": "蝸牛",
+    "zhuyin": "ㄍㄨㄚ ㄋㄧㄡˊ",
+    "file": "level-260.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蝸牛」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 261,
+    "word": "螞蟻",
+    "zhuyin": "ㄇㄚˇ ㄧˇ",
+    "file": "level-261.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「螞蟻」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 262,
+    "word": "蜜蜂",
+    "zhuyin": "ㄇㄧˋ ㄈㄥ",
+    "file": "level-262.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蜜蜂」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 263,
+    "word": "蜻蜓",
+    "zhuyin": "ㄑㄧㄥ ㄊㄧㄥˊ",
+    "file": "level-263.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蜻蜓」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 264,
+    "word": "蚯蚓",
+    "zhuyin": "ㄑㄧㄡ ㄧㄣˇ",
+    "file": "level-264.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蚯蚓」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 265,
+    "word": "蜘蛛",
+    "zhuyin": "ㄓ ㄓㄨ",
+    "file": "level-265.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蜘蛛」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 266,
+    "word": "鸚鵡",
+    "zhuyin": "ㄧㄥ ㄨˇ",
+    "file": "level-266.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鸚鵡」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 267,
+    "word": "麻雀",
+    "zhuyin": "ㄇㄚˊ ㄑㄩㄝˋ",
+    "file": "level-267.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「麻雀」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 268,
+    "word": "白飯",
+    "zhuyin": "ㄅㄞˊ ㄈㄢˋ",
+    "file": "level-268.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「白飯」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 269,
+    "word": "麵包",
+    "zhuyin": "ㄇㄧㄢˋ ㄅㄠ",
+    "file": "level-269.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「麵包」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 270,
+    "word": "饅頭",
+    "zhuyin": "ㄇㄢˊ ˙ㄊㄡ",
+    "file": "level-270.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「饅頭」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 271,
+    "word": "水餃",
+    "zhuyin": "ㄕㄨㄟˇ ㄐㄧㄠˇ",
+    "file": "level-271.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「水餃」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 272,
+    "word": "麵條",
+    "zhuyin": "ㄇㄧㄢˋ ㄊㄧㄠˊ",
+    "file": "level-272.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「麵條」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 273,
+    "word": "稀飯",
+    "zhuyin": "ㄒㄧ ㄈㄢˋ",
+    "file": "level-273.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「稀飯」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 274,
+    "word": "湯圓",
+    "zhuyin": "ㄊㄤ ㄩㄢˊ",
+    "file": "level-274.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「湯圓」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 275,
+    "word": "餅乾",
+    "zhuyin": "ㄅㄧㄥˇ ㄍㄢ",
+    "file": "level-275.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「餅乾」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 276,
+    "word": "糖果",
+    "zhuyin": "ㄊㄤˊ ㄍㄨㄛˇ",
+    "file": "level-276.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「糖果」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 277,
+    "word": "布丁",
+    "zhuyin": "ㄅㄨˋ ㄉㄧㄥ",
+    "file": "level-277.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「布丁」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 278,
+    "word": "牛奶",
+    "zhuyin": "ㄋㄧㄡˊ ㄋㄞˇ",
+    "file": "level-278.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「牛奶」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 279,
+    "word": "豆漿",
+    "zhuyin": "ㄉㄡˋ ㄐㄧㄤ",
+    "file": "level-279.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「豆漿」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 280,
+    "word": "果汁",
+    "zhuyin": "ㄍㄨㄛˇ ㄓ",
+    "file": "level-280.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「果汁」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 281,
+    "word": "汽水",
+    "zhuyin": "ㄑㄧˋ ㄕㄨㄟˇ",
+    "file": "level-281.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「汽水」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 282,
+    "word": "開水",
+    "zhuyin": "ㄎㄞ ㄕㄨㄟˇ",
+    "file": "level-282.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「開水」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 283,
+    "word": "綠茶",
+    "zhuyin": "ㄌㄩˋ ㄔㄚˊ",
+    "file": "level-283.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「綠茶」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 284,
+    "word": "咖啡",
+    "zhuyin": "ㄎㄚ ㄈㄟ",
+    "file": "level-284.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「咖啡」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 285,
+    "word": "豆腐",
+    "zhuyin": "ㄉㄡˋ ㄈㄨˇ",
+    "file": "level-285.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「豆腐」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 286,
+    "word": "玉米",
+    "zhuyin": "ㄩˋ ㄇㄧˇ",
+    "file": "level-286.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「玉米」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 287,
+    "word": "地瓜",
+    "zhuyin": "ㄉㄧˋ ㄍㄨㄚ",
+    "file": "level-287.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「地瓜」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 288,
+    "word": "番茄",
+    "zhuyin": "ㄈㄢ ㄑㄧㄝˊ",
+    "file": "level-288.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「番茄」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 289,
+    "word": "蘿蔔",
+    "zhuyin": "ㄌㄨㄛˊ ㄅㄛˊ",
+    "file": "level-289.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蘿蔔」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 290,
+    "word": "南瓜",
+    "zhuyin": "ㄋㄢˊ ㄍㄨㄚ",
+    "file": "level-290.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「南瓜」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 291,
+    "word": "冬瓜",
+    "zhuyin": "ㄉㄨㄥ ㄍㄨㄚ",
+    "file": "level-291.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「冬瓜」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 292,
+    "word": "葡萄",
+    "zhuyin": "ㄆㄨˊ ㄊㄠˊ",
+    "file": "level-292.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「葡萄」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 293,
+    "word": "橘子",
+    "zhuyin": "ㄐㄩˊ ˙ㄗ",
+    "file": "level-293.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「橘子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 294,
+    "word": "檸檬",
+    "zhuyin": "ㄋㄧㄥˊ ㄇㄥˊ",
+    "file": "level-294.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「檸檬」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 295,
+    "word": "芒果",
+    "zhuyin": "ㄇㄤˊ ㄍㄨㄛˇ",
+    "file": "level-295.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「芒果」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 296,
+    "word": "柚子",
+    "zhuyin": "ㄧㄡˋ ˙ㄗ",
+    "file": "level-296.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「柚子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 297,
+    "word": "櫻桃",
+    "zhuyin": "ㄧㄥ ㄊㄠˊ",
+    "file": "level-297.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「櫻桃」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 298,
+    "word": "鳳梨",
+    "zhuyin": "ㄈㄥˋ ㄌㄧˊ",
+    "file": "level-298.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鳳梨」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 299,
+    "word": "椰子",
+    "zhuyin": "ㄧㄝˊ ˙ㄗ",
+    "file": "level-299.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「椰子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 300,
+    "word": "教室",
+    "zhuyin": "ㄐㄧㄠˋ ㄕˋ",
+    "file": "level-300.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「教室」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 301,
+    "word": "黑板",
+    "zhuyin": "ㄏㄟ ㄅㄢˇ",
+    "file": "level-301.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「黑板」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 302,
+    "word": "椅子",
+    "zhuyin": "ㄧˇ ˙ㄗ",
+    "file": "level-302.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「椅子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 303,
+    "word": "窗戶",
+    "zhuyin": "ㄔㄨㄤ ㄏㄨˋ",
+    "file": "level-303.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「窗戶」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 304,
+    "word": "屋頂",
+    "zhuyin": "ㄨ ㄉㄧㄥˇ",
+    "file": "level-304.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「屋頂」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 305,
+    "word": "地板",
+    "zhuyin": "ㄉㄧˋ ㄅㄢˇ",
+    "file": "level-305.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「地板」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 306,
+    "word": "樓梯",
+    "zhuyin": "ㄌㄡˊ ㄊㄧ",
+    "file": "level-306.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「樓梯」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 307,
+    "word": "電梯",
+    "zhuyin": "ㄉㄧㄢˋ ㄊㄧ",
+    "file": "level-307.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「電梯」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 308,
+    "word": "廚房",
+    "zhuyin": "ㄔㄨˊ ㄈㄤˊ",
+    "file": "level-308.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「廚房」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 309,
+    "word": "客廳",
+    "zhuyin": "ㄎㄜˋ ㄊㄧㄥ",
+    "file": "level-309.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「客廳」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 310,
+    "word": "臥室",
+    "zhuyin": "ㄨㄛˋ ㄕˋ",
+    "file": "level-310.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「臥室」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 311,
+    "word": "浴室",
+    "zhuyin": "ㄩˋ ㄕˋ",
+    "file": "level-311.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「浴室」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 312,
+    "word": "馬桶",
+    "zhuyin": "ㄇㄚˇ ㄊㄨㄥˇ",
+    "file": "level-312.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「馬桶」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 313,
+    "word": "毛巾",
+    "zhuyin": "ㄇㄠˊ ㄐㄧㄣ",
+    "file": "level-313.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「毛巾」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 314,
+    "word": "肥皂",
+    "zhuyin": "ㄈㄟˊ ㄗㄠˋ",
+    "file": "level-314.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「肥皂」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 315,
+    "word": "牙膏",
+    "zhuyin": "ㄧㄚˊ ㄍㄠ",
+    "file": "level-315.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「牙膏」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 316,
+    "word": "梳子",
+    "zhuyin": "ㄕㄨ ˙ㄗ",
+    "file": "level-316.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「梳子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 317,
+    "word": "鏡子",
+    "zhuyin": "ㄐㄧㄥˋ ˙ㄗ",
+    "file": "level-317.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鏡子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 318,
+    "word": "時鐘",
+    "zhuyin": "ㄕˊ ㄓㄨㄥ",
+    "file": "level-318.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「時鐘」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 319,
+    "word": "鬧鐘",
+    "zhuyin": "ㄋㄠˋ ㄓㄨㄥ",
+    "file": "level-319.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鬧鐘」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 320,
+    "word": "手錶",
+    "zhuyin": "ㄕㄡˇ ㄅㄧㄠˇ",
+    "file": "level-320.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「手錶」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 321,
+    "word": "剪刀",
+    "zhuyin": "ㄐㄧㄢˇ ㄉㄠ",
+    "file": "level-321.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「剪刀」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 322,
+    "word": "膠水",
+    "zhuyin": "ㄐㄧㄠ ㄕㄨㄟˇ",
+    "file": "level-322.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「膠水」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 323,
+    "word": "蠟筆",
+    "zhuyin": "ㄌㄚˋ ㄅㄧˇ",
+    "file": "level-323.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蠟筆」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 324,
+    "word": "書本",
+    "zhuyin": "ㄕㄨ ㄅㄣˇ",
+    "file": "level-324.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「書本」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 325,
+    "word": "課本",
+    "zhuyin": "ㄎㄜˋ ㄅㄣˇ",
+    "file": "level-325.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「課本」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 326,
+    "word": "字典",
+    "zhuyin": "ㄗˋ ㄉㄧㄢˇ",
+    "file": "level-326.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「字典」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 327,
+    "word": "信封",
+    "zhuyin": "ㄒㄧㄣˋ ㄈㄥ",
+    "file": "level-327.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「信封」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 328,
+    "word": "郵票",
+    "zhuyin": "ㄧㄡˊ ㄆㄧㄠˋ",
+    "file": "level-328.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「郵票」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 329,
+    "word": "相片",
+    "zhuyin": "ㄒㄧㄤˋ ㄆㄧㄢˋ",
+    "file": "level-329.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「相片」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 330,
+    "word": "玩具",
+    "zhuyin": "ㄨㄢˊ ㄐㄩˋ",
+    "file": "level-330.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「玩具」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 331,
+    "word": "積木",
+    "zhuyin": "ㄐㄧ ㄇㄨˋ",
+    "file": "level-331.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「積木」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 332,
+    "word": "風箏",
+    "zhuyin": "ㄈㄥ ㄓㄥ",
+    "file": "level-332.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「風箏」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 333,
+    "word": "氣球",
+    "zhuyin": "ㄑㄧˋ ㄑㄧㄡˊ",
+    "file": "level-333.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「氣球」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 334,
+    "word": "陀螺",
+    "zhuyin": "ㄊㄨㄛˊ ㄌㄨㄛˊ",
+    "file": "level-334.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「陀螺」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 335,
+    "word": "拼圖",
+    "zhuyin": "ㄆㄧㄣ ㄊㄨˊ",
+    "file": "level-335.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「拼圖」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 336,
+    "word": "娃娃",
+    "zhuyin": "ㄨㄚˊ ˙ㄨㄚ",
+    "file": "level-336.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「娃娃」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 337,
+    "word": "皮球",
+    "zhuyin": "ㄆㄧˊ ㄑㄧㄡˊ",
+    "file": "level-337.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「皮球」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 338,
+    "word": "鞦韆",
+    "zhuyin": "ㄑㄧㄡ ㄑㄧㄢ",
+    "file": "level-338.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「鞦韆」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 339,
+    "word": "天空",
+    "zhuyin": "ㄊㄧㄢ ㄎㄨㄥ",
+    "file": "level-339.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「天空」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 340,
+    "word": "白雲",
+    "zhuyin": "ㄅㄞˊ ㄩㄣˊ",
+    "file": "level-340.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「白雲」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 341,
+    "word": "彩霞",
+    "zhuyin": "ㄘㄞˇ ㄒㄧㄚˊ",
+    "file": "level-341.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「彩霞」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 342,
+    "word": "閃電",
+    "zhuyin": "ㄕㄢˇ ㄉㄧㄢˋ",
+    "file": "level-342.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「閃電」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 343,
+    "word": "雷聲",
+    "zhuyin": "ㄌㄟˊ ㄕㄥ",
+    "file": "level-343.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「雷聲」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 344,
+    "word": "大地",
+    "zhuyin": "ㄉㄚˋ ㄉㄧˋ",
+    "file": "level-344.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「大地」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 345,
+    "word": "森林",
+    "zhuyin": "ㄙㄣ ㄌㄧㄣˊ",
+    "file": "level-345.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「森林」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 346,
+    "word": "樹葉",
+    "zhuyin": "ㄕㄨˋ ㄧㄝˋ",
+    "file": "level-346.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「樹葉」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 347,
+    "word": "樹枝",
+    "zhuyin": "ㄕㄨˋ ㄓ",
+    "file": "level-347.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「樹枝」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 348,
+    "word": "樹根",
+    "zhuyin": "ㄕㄨˋ ㄍㄣ",
+    "file": "level-348.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「樹根」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 349,
+    "word": "花朵",
+    "zhuyin": "ㄏㄨㄚ ㄉㄨㄛˇ",
+    "file": "level-349.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「花朵」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 350,
+    "word": "花瓣",
+    "zhuyin": "ㄏㄨㄚ ㄅㄢˋ",
+    "file": "level-350.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「花瓣」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 351,
+    "word": "種子",
+    "zhuyin": "ㄓㄨㄥˇ ㄗˇ",
+    "file": "level-351.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「種子」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 352,
+    "word": "稻田",
+    "zhuyin": "ㄉㄠˋ ㄊㄧㄢˊ",
+    "file": "level-352.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「稻田」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 353,
+    "word": "池塘",
+    "zhuyin": "ㄔˊ ㄊㄤˊ",
+    "file": "level-353.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「池塘」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 354,
+    "word": "瀑布",
+    "zhuyin": "ㄆㄨˋ ㄅㄨˋ",
+    "file": "level-354.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「瀑布」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 355,
+    "word": "沙灘",
+    "zhuyin": "ㄕㄚ ㄊㄢ",
+    "file": "level-355.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「沙灘」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 356,
+    "word": "海浪",
+    "zhuyin": "ㄏㄞˇ ㄌㄤˋ",
+    "file": "level-356.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「海浪」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 357,
+    "word": "島嶼",
+    "zhuyin": "ㄉㄠˇ ㄩˇ",
+    "file": "level-357.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「島嶼」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 358,
+    "word": "石頭",
+    "zhuyin": "ㄕˊ ˙ㄊㄡ",
+    "file": "level-358.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「石頭」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 359,
+    "word": "泥土",
+    "zhuyin": "ㄋㄧˊ ㄊㄨˇ",
+    "file": "level-359.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「泥土」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 360,
+    "word": "太空",
+    "zhuyin": "ㄊㄞˋ ㄎㄨㄥ",
+    "file": "level-360.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「太空」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 361,
+    "word": "地球",
+    "zhuyin": "ㄉㄧˋ ㄑㄧㄡˊ",
+    "file": "level-361.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「地球」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 362,
+    "word": "月亮",
+    "zhuyin": "ㄩㄝˋ ㄌㄧㄤˋ",
+    "file": "level-362.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「月亮」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 363,
+    "word": "公車",
+    "zhuyin": "ㄍㄨㄥ ㄔㄜ",
+    "file": "level-363.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「公車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 364,
+    "word": "卡車",
+    "zhuyin": "ㄎㄚˇ ㄔㄜ",
+    "file": "level-364.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「卡車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 365,
+    "word": "貨車",
+    "zhuyin": "ㄏㄨㄛˋ ㄔㄜ",
+    "file": "level-365.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「貨車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 366,
+    "word": "單車",
+    "zhuyin": "ㄉㄢ ㄔㄜ",
+    "file": "level-366.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「單車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 367,
+    "word": "機車",
+    "zhuyin": "ㄐㄧ ㄔㄜ",
+    "file": "level-367.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「機車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 368,
+    "word": "輪船",
+    "zhuyin": "ㄌㄨㄣˊ ㄔㄨㄢˊ",
+    "file": "level-368.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「輪船」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 369,
+    "word": "帆船",
+    "zhuyin": "ㄈㄢˊ ㄔㄨㄢˊ",
+    "file": "level-369.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「帆船」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 370,
+    "word": "漁船",
+    "zhuyin": "ㄩˊ ㄔㄨㄢˊ",
+    "file": "level-370.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「漁船」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 371,
+    "word": "火箭",
+    "zhuyin": "ㄏㄨㄛˇ ㄐㄧㄢˋ",
+    "file": "level-371.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「火箭」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 372,
+    "word": "車站",
+    "zhuyin": "ㄔㄜ ㄓㄢˋ",
+    "file": "level-372.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「車站」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 373,
+    "word": "機場",
+    "zhuyin": "ㄐㄧ ㄔㄤˇ",
+    "file": "level-373.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「機場」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 374,
+    "word": "港口",
+    "zhuyin": "ㄍㄤˇ ㄎㄡˇ",
+    "file": "level-374.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「港口」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 375,
+    "word": "馬路",
+    "zhuyin": "ㄇㄚˇ ㄌㄨˋ",
+    "file": "level-375.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「馬路」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 376,
+    "word": "隧道",
+    "zhuyin": "ㄙㄨㄟˋ ㄉㄠˋ",
+    "file": "level-376.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「隧道」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 377,
+    "word": "城堡",
+    "zhuyin": "ㄔㄥˊ ㄅㄠˇ",
+    "file": "level-377.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「城堡」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 378,
+    "word": "商店",
+    "zhuyin": "ㄕㄤ ㄉㄧㄢˋ",
+    "file": "level-378.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「商店」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 379,
+    "word": "市場",
+    "zhuyin": "ㄕˋ ㄔㄤˇ",
+    "file": "level-379.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「市場」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 380,
+    "word": "醫院",
+    "zhuyin": "ㄧ ㄩㄢˋ",
+    "file": "level-380.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「醫院」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 381,
+    "word": "郵局",
+    "zhuyin": "ㄧㄡˊ ㄐㄩˊ",
+    "file": "level-381.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「郵局」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 382,
+    "word": "銀行",
+    "zhuyin": "ㄧㄣˊ ㄏㄤˊ",
+    "file": "level-382.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「銀行」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 383,
+    "word": "餐廳",
+    "zhuyin": "ㄘㄢ ㄊㄧㄥ",
+    "file": "level-383.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「餐廳」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 384,
+    "word": "農場",
+    "zhuyin": "ㄋㄨㄥˊ ㄔㄤˇ",
+    "file": "level-384.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「農場」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 385,
+    "word": "動物",
+    "zhuyin": "ㄉㄨㄥˋ ㄨˋ",
+    "file": "level-385.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「動物」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 386,
+    "word": "起床",
+    "zhuyin": "ㄑㄧˇ ㄔㄨㄤˊ",
+    "file": "level-386.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「起床」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 387,
+    "word": "刷牙",
+    "zhuyin": "ㄕㄨㄚ ㄧㄚˊ",
+    "file": "level-387.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「刷牙」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 388,
+    "word": "洗手",
+    "zhuyin": "ㄒㄧˇ ㄕㄡˇ",
+    "file": "level-388.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「洗手」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 389,
+    "word": "洗澡",
+    "zhuyin": "ㄒㄧˇ ㄗㄠˇ",
+    "file": "level-389.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「洗澡」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 390,
+    "word": "吃飯",
+    "zhuyin": "ㄔ ㄈㄢˋ",
+    "file": "level-390.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「吃飯」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 391,
+    "word": "走路",
+    "zhuyin": "ㄗㄡˇ ㄌㄨˋ",
+    "file": "level-391.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「走路」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 392,
+    "word": "跑步",
+    "zhuyin": "ㄆㄠˇ ㄅㄨˋ",
+    "file": "level-392.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「跑步」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 393,
+    "word": "跳舞",
+    "zhuyin": "ㄊㄧㄠˋ ㄨˇ",
+    "file": "level-393.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「跳舞」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 394,
+    "word": "唱歌",
+    "zhuyin": "ㄔㄤˋ ㄍㄜ",
+    "file": "level-394.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「唱歌」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 395,
+    "word": "畫畫",
+    "zhuyin": "ㄏㄨㄚˋ ㄏㄨㄚˋ",
+    "file": "level-395.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「畫畫」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 396,
+    "word": "寫字",
+    "zhuyin": "ㄒㄧㄝˇ ㄗˋ",
+    "file": "level-396.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「寫字」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 397,
+    "word": "讀書",
+    "zhuyin": "ㄉㄨˊ ㄕㄨ",
+    "file": "level-397.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「讀書」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 398,
+    "word": "拍手",
+    "zhuyin": "ㄆㄞ ㄕㄡˇ",
+    "file": "level-398.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「拍手」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 399,
+    "word": "游泳",
+    "zhuyin": "ㄧㄡˊ ㄩㄥˇ",
+    "file": "level-399.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「游泳」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 400,
+    "word": "騎車",
+    "zhuyin": "ㄑㄧˊ ㄔㄜ",
+    "file": "level-400.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「騎車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 401,
+    "word": "長頸鹿",
+    "zhuyin": "ㄔㄤˊ ㄐㄧㄥˇ ㄌㄨˋ",
+    "file": "level-401.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「長頸鹿」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 402,
+    "word": "梅花鹿",
+    "zhuyin": "ㄇㄟˊ ㄏㄨㄚ ㄌㄨˋ",
+    "file": "level-402.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「梅花鹿」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 403,
+    "word": "無尾熊",
+    "zhuyin": "ㄨˊ ㄨㄟˇ ㄒㄩㄥˊ",
+    "file": "level-403.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「無尾熊」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 404,
+    "word": "黑猩猩",
+    "zhuyin": "ㄏㄟ ㄒㄧㄥ ㄒㄧㄥ",
+    "file": "level-404.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「黑猩猩」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 405,
+    "word": "穿山甲",
+    "zhuyin": "ㄔㄨㄢ ㄕㄢ ㄐㄧㄚˇ",
+    "file": "level-405.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「穿山甲」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 406,
+    "word": "食蟻獸",
+    "zhuyin": "ㄕˊ ㄧˇ ㄕㄡˋ",
+    "file": "level-406.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「食蟻獸」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 407,
+    "word": "土撥鼠",
+    "zhuyin": "ㄊㄨˇ ㄅㄛ ㄕㄨˇ",
+    "file": "level-407.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「土撥鼠」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 408,
+    "word": "寄居蟹",
+    "zhuyin": "ㄐㄧˋ ㄐㄩ ㄒㄧㄝˋ",
+    "file": "level-408.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「寄居蟹」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 409,
+    "word": "熱帶魚",
+    "zhuyin": "ㄖㄜˋ ㄉㄞˋ ㄩˊ",
+    "file": "level-409.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「熱帶魚」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 410,
+    "word": "三明治",
+    "zhuyin": "ㄙㄢ ㄇㄧㄥˊ ㄓˋ",
+    "file": "level-410.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「三明治」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 411,
+    "word": "冰淇淋",
+    "zhuyin": "ㄅㄧㄥ ㄑㄧˊ ㄌㄧㄣˊ",
+    "file": "level-411.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「冰淇淋」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 412,
+    "word": "巧克力",
+    "zhuyin": "ㄑㄧㄠˇ ㄎㄜˋ ㄌㄧˋ",
+    "file": "level-412.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「巧克力」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 413,
+    "word": "甜甜圈",
+    "zhuyin": "ㄊㄧㄢˊ ㄊㄧㄢˊ ㄑㄩㄢ",
+    "file": "level-413.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「甜甜圈」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 414,
+    "word": "爆米花",
+    "zhuyin": "ㄅㄠˋ ㄇㄧˇ ㄏㄨㄚ",
+    "file": "level-414.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「爆米花」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 415,
+    "word": "荷包蛋",
+    "zhuyin": "ㄏㄜˊ ㄅㄠ ㄉㄢˋ",
+    "file": "level-415.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「荷包蛋」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 416,
+    "word": "陽春麵",
+    "zhuyin": "ㄧㄤˊ ㄔㄨㄣ ㄇㄧㄢˋ",
+    "file": "level-416.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「陽春麵」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 417,
+    "word": "棉花糖",
+    "zhuyin": "ㄇㄧㄢˊ ㄏㄨㄚ ㄊㄤˊ",
+    "file": "level-417.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「棉花糖」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 418,
+    "word": "動物園",
+    "zhuyin": "ㄉㄨㄥˋ ㄨˋ ㄩㄢˊ",
+    "file": "level-418.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「動物園」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 419,
+    "word": "植物園",
+    "zhuyin": "ㄓˊ ㄨˋ ㄩㄢˊ",
+    "file": "level-419.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「植物園」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 420,
+    "word": "圖書館",
+    "zhuyin": "ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ",
+    "file": "level-420.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「圖書館」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 421,
+    "word": "博物館",
+    "zhuyin": "ㄅㄛˊ ㄨˋ ㄍㄨㄢˇ",
+    "file": "level-421.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「博物館」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 422,
+    "word": "美術館",
+    "zhuyin": "ㄇㄟˇ ㄕㄨˋ ㄍㄨㄢˇ",
+    "file": "level-422.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「美術館」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 423,
+    "word": "電影院",
+    "zhuyin": "ㄉㄧㄢˋ ㄧㄥˇ ㄩㄢˋ",
+    "file": "level-423.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「電影院」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 424,
+    "word": "理髮店",
+    "zhuyin": "ㄌㄧˇ ㄈㄚˇ ㄉㄧㄢˋ",
+    "file": "level-424.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「理髮店」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 425,
+    "word": "停車場",
+    "zhuyin": "ㄊㄧㄥˊ ㄔㄜ ㄔㄤˇ",
+    "file": "level-425.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「停車場」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 426,
+    "word": "運動場",
+    "zhuyin": "ㄩㄣˋ ㄉㄨㄥˋ ㄔㄤˇ",
+    "file": "level-426.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「運動場」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 427,
+    "word": "游泳池",
+    "zhuyin": "ㄧㄡˊ ㄩㄥˇ ㄔˊ",
+    "file": "level-427.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「游泳池」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 428,
+    "word": "火車站",
+    "zhuyin": "ㄏㄨㄛˇ ㄔㄜ ㄓㄢˋ",
+    "file": "level-428.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「火車站」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 429,
+    "word": "飛機場",
+    "zhuyin": "ㄈㄟ ㄐㄧ ㄔㄤˇ",
+    "file": "level-429.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「飛機場」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 430,
+    "word": "電視機",
+    "zhuyin": "ㄉㄧㄢˋ ㄕˋ ㄐㄧ",
+    "file": "level-430.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「電視機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 431,
+    "word": "洗衣機",
+    "zhuyin": "ㄒㄧˇ ㄧ ㄐㄧ",
+    "file": "level-431.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「洗衣機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 432,
+    "word": "吹風機",
+    "zhuyin": "ㄔㄨㄟ ㄈㄥ ㄐㄧ",
+    "file": "level-432.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「吹風機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 433,
+    "word": "吸塵器",
+    "zhuyin": "ㄒㄧ ㄔㄣˊ ㄑㄧˋ",
+    "file": "level-433.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「吸塵器」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 434,
+    "word": "照相機",
+    "zhuyin": "ㄓㄠˋ ㄒㄧㄤˋ ㄐㄧ",
+    "file": "level-434.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「照相機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 435,
+    "word": "計算機",
+    "zhuyin": "ㄐㄧˋ ㄙㄨㄢˋ ㄐㄧ",
+    "file": "level-435.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「計算機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 436,
+    "word": "收音機",
+    "zhuyin": "ㄕㄡ ㄧㄣ ㄐㄧ",
+    "file": "level-436.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「收音機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 437,
+    "word": "錄音機",
+    "zhuyin": "ㄌㄨˋ ㄧㄣ ㄐㄧ",
+    "file": "level-437.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「錄音機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 438,
+    "word": "熱水瓶",
+    "zhuyin": "ㄖㄜˋ ㄕㄨㄟˇ ㄆㄧㄥˊ",
+    "file": "level-438.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「熱水瓶」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 439,
+    "word": "電風扇",
+    "zhuyin": "ㄉㄧㄢˋ ㄈㄥ ㄕㄢˋ",
+    "file": "level-439.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「電風扇」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 440,
+    "word": "冷氣機",
+    "zhuyin": "ㄌㄥˇ ㄑㄧˋ ㄐㄧ",
+    "file": "level-440.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「冷氣機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 441,
+    "word": "垃圾桶",
+    "zhuyin": "ㄌㄜˋ ㄙㄜˋ ㄊㄨㄥˇ",
+    "file": "level-441.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「垃圾桶」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 442,
+    "word": "望遠鏡",
+    "zhuyin": "ㄨㄤˋ ㄩㄢˇ ㄐㄧㄥˋ",
+    "file": "level-442.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「望遠鏡」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 443,
+    "word": "放大鏡",
+    "zhuyin": "ㄈㄤˋ ㄉㄚˋ ㄐㄧㄥˋ",
+    "file": "level-443.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「放大鏡」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 444,
+    "word": "指南針",
+    "zhuyin": "ㄓˇ ㄋㄢˊ ㄓㄣ",
+    "file": "level-444.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「指南針」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 445,
+    "word": "向日葵",
+    "zhuyin": "ㄒㄧㄤˋ ㄖˋ ㄎㄨㄟˊ",
+    "file": "level-445.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「向日葵」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 446,
+    "word": "蒲公英",
+    "zhuyin": "ㄆㄨˊ ㄍㄨㄥ ㄧㄥ",
+    "file": "level-446.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「蒲公英」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 447,
+    "word": "玫瑰花",
+    "zhuyin": "ㄇㄟˊ ㄍㄨㄟ ㄏㄨㄚ",
+    "file": "level-447.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「玫瑰花」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 448,
+    "word": "百合花",
+    "zhuyin": "ㄅㄞˇ ㄏㄜˊ ㄏㄨㄚ",
+    "file": "level-448.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「百合花」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 449,
+    "word": "聖誕樹",
+    "zhuyin": "ㄕㄥˋ ㄉㄢˋ ㄕㄨˋ",
+    "file": "level-449.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「聖誕樹」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 450,
+    "word": "仙人掌",
+    "zhuyin": "ㄒㄧㄢ ㄖㄣˊ ㄓㄤˇ",
+    "file": "level-450.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「仙人掌」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 451,
+    "word": "含羞草",
+    "zhuyin": "ㄏㄢˊ ㄒㄧㄡ ㄘㄠˇ",
+    "file": "level-451.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「含羞草」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 452,
+    "word": "毛毛蟲",
+    "zhuyin": "ㄇㄠˊ ㄇㄠˊ ㄔㄨㄥˊ",
+    "file": "level-452.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「毛毛蟲」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 453,
+    "word": "螢火蟲",
+    "zhuyin": "ㄧㄥˊ ㄏㄨㄛˇ ㄔㄨㄥˊ",
+    "file": "level-453.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「螢火蟲」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 454,
+    "word": "啄木鳥",
+    "zhuyin": "ㄓㄨㄛˊ ㄇㄨˋ ㄋㄧㄠˇ",
+    "file": "level-454.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「啄木鳥」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 455,
+    "word": "白頭翁",
+    "zhuyin": "ㄅㄞˊ ㄊㄡˊ ㄨㄥ",
+    "file": "level-455.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「白頭翁」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 456,
+    "word": "和平鴿",
+    "zhuyin": "ㄏㄜˊ ㄆㄧㄥˊ ㄍㄜ",
+    "file": "level-456.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「和平鴿」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 457,
+    "word": "好朋友",
+    "zhuyin": "ㄏㄠˇ ㄆㄥˊ ㄧㄡˇ",
+    "file": "level-457.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「好朋友」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 458,
+    "word": "小朋友",
+    "zhuyin": "ㄒㄧㄠˇ ㄆㄥˊ ㄧㄡˇ",
+    "file": "level-458.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「小朋友」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 459,
+    "word": "機器人",
+    "zhuyin": "ㄐㄧ ㄑㄧˋ ㄖㄣˊ",
+    "file": "level-459.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「機器人」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 460,
+    "word": "運動員",
+    "zhuyin": "ㄩㄣˋ ㄉㄨㄥˋ ㄩㄢˊ",
+    "file": "level-460.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「運動員」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 461,
+    "word": "飛行員",
+    "zhuyin": "ㄈㄟ ㄒㄧㄥˊ ㄩㄢˊ",
+    "file": "level-461.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「飛行員」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 462,
+    "word": "太空人",
+    "zhuyin": "ㄊㄞˋ ㄎㄨㄥ ㄖㄣˊ",
+    "file": "level-462.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「太空人」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 463,
+    "word": "科學家",
+    "zhuyin": "ㄎㄜ ㄒㄩㄝˊ ㄐㄧㄚ",
+    "file": "level-463.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「科學家」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 464,
+    "word": "音樂家",
+    "zhuyin": "ㄧㄣ ㄩㄝˋ ㄐㄧㄚ",
+    "file": "level-464.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「音樂家」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 465,
+    "word": "藝術家",
+    "zhuyin": "ㄧˋ ㄕㄨˋ ㄐㄧㄚ",
+    "file": "level-465.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「藝術家」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 466,
+    "word": "工程師",
+    "zhuyin": "ㄍㄨㄥ ㄔㄥˊ ㄕ",
+    "file": "level-466.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「工程師」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 467,
+    "word": "建築師",
+    "zhuyin": "ㄐㄧㄢˋ ㄓㄨˊ ㄕ",
+    "file": "level-467.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「建築師」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 468,
+    "word": "理髮師",
+    "zhuyin": "ㄌㄧˇ ㄈㄚˇ ㄕ",
+    "file": "level-468.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「理髮師」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 469,
+    "word": "服務員",
+    "zhuyin": "ㄈㄨˊ ㄨˋ ㄩㄢˊ",
+    "file": "level-469.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「服務員」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 470,
+    "word": "放風箏",
+    "zhuyin": "ㄈㄤˋ ㄈㄥ ㄓㄥ",
+    "file": "level-470.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「放風箏」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 471,
+    "word": "捉迷藏",
+    "zhuyin": "ㄓㄨㄛ ㄇㄧˊ ㄘㄤˊ",
+    "file": "level-471.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「捉迷藏」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 472,
+    "word": "紅綠燈",
+    "zhuyin": "ㄏㄨㄥˊ ㄌㄩˋ ㄉㄥ",
+    "file": "level-472.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「紅綠燈」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 473,
+    "word": "斑馬線",
+    "zhuyin": "ㄅㄢ ㄇㄚˇ ㄒㄧㄢˋ",
+    "file": "level-473.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「斑馬線」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 474,
+    "word": "安全帽",
+    "zhuyin": "ㄢ ㄑㄩㄢˊ ㄇㄠˋ",
+    "file": "level-474.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「安全帽」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 475,
+    "word": "救護車",
+    "zhuyin": "ㄐㄧㄡˋ ㄏㄨˋ ㄔㄜ",
+    "file": "level-475.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「救護車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 476,
+    "word": "消防車",
+    "zhuyin": "ㄒㄧㄠ ㄈㄤˊ ㄔㄜ",
+    "file": "level-476.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「消防車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 477,
+    "word": "垃圾車",
+    "zhuyin": "ㄌㄜˋ ㄙㄜˋ ㄔㄜ",
+    "file": "level-477.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「垃圾車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 478,
+    "word": "腳踏車",
+    "zhuyin": "ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ",
+    "file": "level-478.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「腳踏車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 479,
+    "word": "摩托車",
+    "zhuyin": "ㄇㄛˊ ㄊㄨㄛ ㄔㄜ",
+    "file": "level-479.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「摩托車」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 480,
+    "word": "救生圈",
+    "zhuyin": "ㄐㄧㄡˋ ㄕㄥ ㄑㄩㄢ",
+    "file": "level-480.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「救生圈」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 481,
+    "word": "手電筒",
+    "zhuyin": "ㄕㄡˇ ㄉㄧㄢˋ ㄊㄨㄥˇ",
+    "file": "level-481.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「手電筒」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 482,
+    "word": "原子筆",
+    "zhuyin": "ㄩㄢˊ ㄗˇ ㄅㄧˇ",
+    "file": "level-482.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「原子筆」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 483,
+    "word": "聯絡簿",
+    "zhuyin": "ㄌㄧㄢˊ ㄌㄨㄛˋ ㄅㄨˋ",
+    "file": "level-483.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「聯絡簿」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 484,
+    "word": "圖畫書",
+    "zhuyin": "ㄊㄨˊ ㄏㄨㄚˋ ㄕㄨ",
+    "file": "level-484.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「圖畫書」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 485,
+    "word": "摩天輪",
+    "zhuyin": "ㄇㄛˊ ㄊㄧㄢ ㄌㄨㄣˊ",
+    "file": "level-485.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「摩天輪」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 486,
+    "word": "洋娃娃",
+    "zhuyin": "ㄧㄤˊ ㄨㄚˊ ˙ㄨㄚ",
+    "file": "level-486.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「洋娃娃」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 487,
+    "word": "不倒翁",
+    "zhuyin": "ㄅㄨˋ ㄉㄠˇ ㄨㄥ",
+    "file": "level-487.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「不倒翁」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 488,
+    "word": "萬花筒",
+    "zhuyin": "ㄨㄢˋ ㄏㄨㄚ ㄊㄨㄥˇ",
+    "file": "level-488.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「萬花筒」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 489,
+    "word": "托兒所",
+    "zhuyin": "ㄊㄨㄛ ㄦˊ ㄙㄨㄛˇ",
+    "file": "level-489.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「托兒所」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 490,
+    "word": "水族館",
+    "zhuyin": "ㄕㄨㄟˇ ㄗㄨˊ ㄍㄨㄢˇ",
+    "file": "level-490.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「水族館」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 491,
+    "word": "體育館",
+    "zhuyin": "ㄊㄧˇ ㄩˋ ㄍㄨㄢˇ",
+    "file": "level-491.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「體育館」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 492,
+    "word": "火車頭",
+    "zhuyin": "ㄏㄨㄛˇ ㄔㄜ ㄊㄡˊ",
+    "file": "level-492.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「火車頭」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 493,
+    "word": "垃圾袋",
+    "zhuyin": "ㄌㄜˋ ㄙㄜˋ ㄉㄞˋ",
+    "file": "level-493.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「垃圾袋」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 494,
+    "word": "電冰箱",
+    "zhuyin": "ㄉㄧㄢˋ ㄅㄧㄥ ㄒㄧㄤ",
+    "file": "level-494.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「電冰箱」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 495,
+    "word": "抽水機",
+    "zhuyin": "ㄔㄡ ㄕㄨㄟˇ ㄐㄧ",
+    "file": "level-495.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「抽水機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 496,
+    "word": "打字機",
+    "zhuyin": "ㄉㄚˇ ㄗˋ ㄐㄧ",
+    "file": "level-496.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「打字機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 497,
+    "word": "果汁機",
+    "zhuyin": "ㄍㄨㄛˇ ㄓ ㄐㄧ",
+    "file": "level-497.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「果汁機」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 498,
+    "word": "微波爐",
+    "zhuyin": "ㄨㄟˊ ㄅㄛ ㄌㄨˊ",
+    "file": "level-498.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「微波爐」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 499,
+    "word": "瓦斯爐",
+    "zhuyin": "ㄨㄚˇ ㄙ ㄌㄨˊ",
+    "file": "level-499.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「瓦斯爐」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  },
+  {
+    "levelId": 500,
+    "word": "電磁爐",
+    "zhuyin": "ㄉㄧㄢˋ ㄘˊ ㄌㄨˊ",
+    "file": "level-500.webp",
+    "status": "verified",
+    "source": "ChatGPT/Codex built-in Image Gen",
+    "prompt": "適合台灣國小一年級注音遊戲、清楚呈現「電磁爐」的單一主體兒童插圖；暖色簡潔背景、圓潤柔和、縮圖仍容易辨認；不得出現文字、注音、數字、標誌或浮水印。"
+  }
+]

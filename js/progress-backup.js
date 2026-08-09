@@ -23,11 +23,42 @@
     return typeof game.validateBackup !== 'function' || game.validateBackup(data) === true;
   }
 
+  function gameStorageKeys(game) {
+    const legacy = Array.isArray(game.legacyStorageKeys)
+      ? game.legacyStorageKeys.filter((key) => typeof key === 'string' && key !== game.storageKey)
+      : [];
+    return [game.storageKey, ...legacy];
+  }
+
+  function normalizeGameProgress(game, storageKey, data) {
+    if (!validateGameProgress(game, data)) {
+      throw new TypeError(`${game.title} 的進度格式無效`);
+    }
+    if (storageKey === game.storageKey) return data;
+    if (!gameStorageKeys(game).includes(storageKey)
+      || typeof game.migrateBackupData !== 'function') {
+      throw new TypeError(`${game.title} 的進度格式無效`);
+    }
+    const migrated = game.migrateBackupData(storageKey, data);
+    if (!isDataObject(migrated) || !validateGameProgress(game, migrated)) {
+      throw new TypeError(`${game.title} 的進度格式無效`);
+    }
+    return migrated;
+  }
+
   function createBackup(storage, catalog, exportedAt = new Date().toISOString()) {
     const games = {};
 
     for (const game of catalog) {
-      const rawProgress = storage.getItem(game.storageKey);
+      let sourceStorageKey = game.storageKey;
+      let rawProgress = null;
+      for (const storageKey of gameStorageKeys(game)) {
+        rawProgress = storage.getItem(storageKey);
+        if (rawProgress !== null) {
+          sourceStorageKey = storageKey;
+          break;
+        }
+      }
       if (rawProgress === null) {
         continue;
       }
@@ -36,13 +67,11 @@
       if (!isDataObject(data)) {
         throw new TypeError(`${game.title} 的進度格式無效`);
       }
-      if (!validateGameProgress(game, data)) {
-        throw new TypeError(`${game.title} 的進度格式無效`);
-      }
+      const normalizedData = normalizeGameProgress(game, sourceStorageKey, data);
 
       games[game.id] = {
         storageKey: game.storageKey,
-        data,
+        data: normalizedData,
       };
     }
 
@@ -79,17 +108,20 @@
       if (!game) {
         continue;
       }
-      if (
-        !isDataObject(entry) ||
-        entry.storageKey !== game.storageKey ||
-        !isDataObject(entry.data) ||
-        !validateGameProgress(game, entry.data)
-      ) {
+      if (!isDataObject(entry)
+        || !gameStorageKeys(game).includes(entry.storageKey)
+        || !isDataObject(entry.data)) {
+        throw new TypeError(`${game.title} 的備份資料格式無效`);
+      }
+      let normalizedData;
+      try {
+        normalizedData = normalizeGameProgress(game, entry.storageKey, entry.data);
+      } catch {
         throw new TypeError(`${game.title} 的備份資料格式無效`);
       }
       games[gameId] = {
         storageKey: game.storageKey,
-        data: entry.data,
+        data: normalizedData,
       };
     }
 

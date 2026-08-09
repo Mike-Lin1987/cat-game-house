@@ -194,3 +194,47 @@ test('遊戲專用 validator 拒絕無效備份且不覆寫原進度', () => {
   );
   assert.equal(storage.getItem('cat-zhuyin-treasure:v1'), original);
 });
+
+test('舊版遊戲進度可在匯出與還原時遷移到目前 storage key', () => {
+  const legacyData = { version: 1, completedLevelIds: [1, 2] };
+  const migratedData = { version: 2, completedLevelIds: [1, 2], currentLevelId: 3 };
+  const catalog = [{
+    id: 'cat-zhuyin-treasure',
+    title: '貓咪注音尋寶隊',
+    storageKey: 'cat-zhuyin-treasure:v2',
+    legacyStorageKeys: ['cat-zhuyin-treasure:v1'],
+    validateBackup(data) {
+      return data?.version === 1 || data?.version === 2;
+    },
+    migrateBackupData(storageKey, data) {
+      assert.equal(storageKey, 'cat-zhuyin-treasure:v1');
+      assert.deepEqual(data, legacyData);
+      return migratedData;
+    },
+  }];
+  const storage = createStorage({
+    'cat-zhuyin-treasure:v1': JSON.stringify(legacyData),
+  });
+
+  const backup = ProgressBackup.createBackup(storage, catalog, '2026-08-09T00:00:00.000Z');
+  assert.deepEqual(backup.games['cat-zhuyin-treasure'], {
+    storageKey: 'cat-zhuyin-treasure:v2',
+    data: migratedData,
+  });
+  assert.deepEqual(JSON.parse(storage.getItem('cat-zhuyin-treasure:v1')), legacyData);
+
+  const oldEnvelope = {
+    format: 'cat-game-house-progress',
+    version: 1,
+    games: {
+      'cat-zhuyin-treasure': {
+        storageKey: 'cat-zhuyin-treasure:v1',
+        data: legacyData,
+      },
+    },
+  };
+  const restored = createStorage();
+  assert.deepEqual(ProgressBackup.restoreBackup(restored, catalog, oldEnvelope), ['cat-zhuyin-treasure']);
+  assert.deepEqual(JSON.parse(restored.getItem('cat-zhuyin-treasure:v2')), migratedData);
+  assert.equal(restored.getItem('cat-zhuyin-treasure:v1'), null);
+});

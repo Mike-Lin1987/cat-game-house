@@ -7,14 +7,17 @@
   const tripleConfig = commonJs
     ? require('../games/cat-triple-match/js/config.js')
     : root.CAT_TRIPLE_CONFIG;
-  const api = factory(packs, tripleConfig);
+  const zhuyinConfig = commonJs
+    ? require('../games/cat-zhuyin-treasure/js/config.js')
+    : root.CAT_ZHUYIN_CONFIG;
+  const api = factory(packs, tripleConfig, zhuyinConfig);
   if (commonJs) {
     module.exports = api;
   } else {
     root.CAT_GAME_CATALOG = api.CAT_GAME_CATALOG;
     root.CatGameCatalog = api;
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (packs, tripleConfig) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (packs, tripleConfig, zhuyinConfig) {
   'use strict';
 
   if (!Array.isArray(packs)) {
@@ -22,6 +25,12 @@
   }
   if (!tripleConfig || !Number.isInteger(tripleConfig.totalLevels)) {
     throw new Error('貓咪三層配對設定尚未載入');
+  }
+  if (!zhuyinConfig || zhuyinConfig.TOTAL_LEVELS !== 500
+    || !Array.isArray(zhuyinConfig.ACCESSORIES)
+    || !Array.isArray(zhuyinConfig.QUESTION_ASSETS)
+    || !Array.isArray(zhuyinConfig.CAT_STYLES)) {
+    throw new Error('貓咪注音尋寶隊設定尚未載入');
   }
 
   const catGridLevelCount = packs.reduce(
@@ -33,35 +42,30 @@
     (chapter) => './games/cat-triple-match/js/data/'
       + `levels-${padLevel(chapter.startLevel)}-${padLevel(chapter.endLevel)}.js`,
   );
-  const zhuyinQuestionAssets = Object.freeze([
-    'bag', 'ball', 'bamboo', 'basket', 'bird', 'boat', 'book', 'bottle', 'box', 'bug',
-    'cake', 'candy', 'car', 'cat', 'chicken', 'cow', 'cup', 'dog', 'drum', 'eating',
-    'fire', 'fish', 'flower', 'grass', 'hand', 'horse', 'house', 'jujube', 'knife', 'lake',
-    'lamp', 'lion', 'moon', 'mountain', 'mouth', 'pants', 'paper', 'peach', 'pear', 'pearl',
-    'pencil', 'rain', 'rice', 'seven', 'sheep', 'shoe', 'star', 'table', 'tree', 'umbrella',
-    'vegetables', 'water', 'wind',
-  ].map((slug) => `./games/cat-zhuyin-treasure/assets/questions/${slug}.webp`));
+  const zhuyinQuestionAssets = zhuyinConfig.QUESTION_ASSETS;
   const abcWordAssets = Object.freeze([
     'apple', 'ball', 'cat', 'dog', 'egg', 'fish', 'goat', 'hat', 'igloo', 'juice',
     'kite', 'lion', 'moon', 'nest', 'octopus', 'pig', 'queen', 'rabbit', 'sun', 'tiger',
     'umbrella', 'van', 'whale', 'x-ray', 'yoyo', 'zebra',
   ].map((slug) => `./games/abc-sound/assets/words/${slug}.webp`));
-  const zhuyinAccessoryIds = Object.freeze([
-    'hat', 'scarf', 'backpack', 'glasses', 'bow', 'crown', 'badge', 'cape', 'magnifier', 'compass',
-    'binoculars', 'rain-boots', 'lantern', 'map-pouch', 'flower-garland', 'sailor-cap', 'feather',
-    'bell-collar', 'magic-wand', 'treasure-key',
-  ]);
+  const zhuyinAccessoryIds = Object.freeze(zhuyinConfig.ACCESSORIES.map((item) => item.id));
+  const zhuyinCatStyleIds = Object.freeze(zhuyinConfig.CAT_STYLES.map((style) => style.id));
 
   function validateZhuyinBackup(data) {
-    if (!data || typeof data !== 'object' || Array.isArray(data) || data.version !== 1) return false;
-    if (!Array.isArray(data.completedLevelIds) || data.completedLevelIds.length > 100) return false;
+    if (!data || typeof data !== 'object' || Array.isArray(data)
+      || ![1, 2].includes(data.version)) return false;
+    const maxLevels = data.version === 1 ? 100 : zhuyinConfig.TOTAL_LEVELS;
+    if (!Array.isArray(data.completedLevelIds) || data.completedLevelIds.length > maxLevels) return false;
     if (data.completedLevelIds.some((id, index) => id !== index + 1)) return false;
 
     const totalFish = data.completedLevelIds.length;
-    const expectedCurrentLevel = totalFish === 100 ? 100 : totalFish + 1;
-    const expectedAccessories = zhuyinAccessoryIds.slice(0, Math.floor(totalFish / 5));
+    const expectedCurrentLevel = totalFish === maxLevels ? maxLevels : totalFish + 1;
+    const expectedAccessories = zhuyinAccessoryIds.slice(
+      0,
+      Math.min(zhuyinAccessoryIds.length, Math.floor(totalFish / 5)),
+    );
     if (data.totalFish !== totalFish || data.currentLevelId !== expectedCurrentLevel) return false;
-    if (data.gameComplete !== (totalFish === 100) || typeof data.soundEnabled !== 'boolean') return false;
+    if (data.gameComplete !== (totalFish === maxLevels) || typeof data.soundEnabled !== 'boolean') return false;
     if (!Array.isArray(data.unlockedAccessories)
       || data.unlockedAccessories.length !== expectedAccessories.length
       || data.unlockedAccessories.some((id, index) => id !== expectedAccessories[index])) return false;
@@ -71,15 +75,34 @@
     if (data.completedLevelIds.some((id) => !Number.isInteger(data.levelStars[String(id)])
       || data.levelStars[String(id)] < 1
       || data.levelStars[String(id)] > 3)) return false;
-    if (!Array.isArray(data.pendingMilestones) || data.pendingMilestones.length > 3) return false;
+    if (data.version === 2) {
+      const expectedCats = zhuyinConfig.CAT_STYLES
+        .filter((style) => style.unlockLevel <= totalFish)
+        .map((style) => style.id);
+      if (!Array.isArray(data.unlockedCatStyles)
+        || data.unlockedCatStyles.length !== expectedCats.length
+        || data.unlockedCatStyles.some((id, index) => id !== expectedCats[index])
+        || !expectedCats.includes(data.equippedCatStyle)) return false;
+    }
+    if (!Array.isArray(data.pendingMilestones) || data.pendingMilestones.length > 4) return false;
 
     return data.pendingMilestones.every((item) => {
       if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
       if (item.type === 'reward') {
         const index = (totalFish / 5) - 1;
-        return totalFish % 5 === 0
+        return totalFish <= 100
+          && totalFish % 5 === 0
           && item.fish === totalFish
           && item.accessoryId === zhuyinAccessoryIds[index];
+      }
+      if (item.type === 'cat') {
+        const style = zhuyinConfig.CAT_STYLES.find((candidate) => candidate.unlockLevel === totalFish);
+        return data.version === 2
+          && totalFish > 0
+          && totalFish % 100 === 0
+          && style
+          && item.level === totalFish
+          && item.catStyleId === style.id;
       }
       if (item.type === 'chapter') {
         if (totalFish % 10 !== 0 || item.chapter !== totalFish / 10) return false;
@@ -88,8 +111,32 @@
           .reduce((sum, value) => sum + value, 0);
         return item.stars === stars;
       }
-      return item.type === 'complete' && totalFish === 100;
+      return item.type === 'complete' && totalFish === maxLevels;
     });
+  }
+
+  function migrateZhuyinBackupData(storageKey, data) {
+    if (storageKey === zhuyinConfig.STORAGE_KEY && data.version === 2) return data;
+    if (storageKey !== zhuyinConfig.LEGACY_STORAGE_KEY
+      || data.version !== 1
+      || !validateZhuyinBackup(data)) {
+      throw new TypeError('舊版注音進度格式無效');
+    }
+    const totalFish = data.completedLevelIds.length;
+    const unlockedCatStyles = zhuyinConfig.CAT_STYLES
+      .filter((style) => style.unlockLevel <= totalFish)
+      .map((style) => style.id);
+    return {
+      ...data,
+      version: 2,
+      currentLevelId: totalFish >= zhuyinConfig.TOTAL_LEVELS
+        ? zhuyinConfig.TOTAL_LEVELS
+        : totalFish + 1,
+      unlockedCatStyles,
+      equippedCatStyle: zhuyinCatStyleIds[0],
+      gameComplete: totalFish === zhuyinConfig.TOTAL_LEVELS,
+      pendingMilestones: data.pendingMilestones.filter((item) => item.type !== 'complete'),
+    };
   }
 
   const alphabetLetters = Object.freeze('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
@@ -376,18 +423,26 @@
       id: 'cat-zhuyin-treasure',
       title: '貓咪注音尋寶隊',
       eyebrow: '注音學習 · 單人',
-      description: '看圖片、聽名稱，從兩張大字卡找出正確注音',
+      description: '挑戰 500 關圖片詞彙，聽名稱並從兩張大字卡找出正確注音',
       href: './games/cat-zhuyin-treasure/index.html',
       tutorialHref: './tutorials/cat-zhuyin-treasure/index.html',
-      storageKey: 'cat-zhuyin-treasure:v1',
+      storageKey: zhuyinConfig.STORAGE_KEY,
+      legacyStorageKeys: Object.freeze([zhuyinConfig.LEGACY_STORAGE_KEY]),
       validateBackup: validateZhuyinBackup,
+      migrateBackupData: migrateZhuyinBackupData,
       cover: './assets/game-covers/cat-zhuyin-treasure.webp',
-      levelCount: 100,
+      levelCount: zhuyinConfig.TOTAL_LEVELS,
       offline: true,
       accent: '#f4776f',
       offlineAssets: Object.freeze([
         './games/cat-zhuyin-treasure/index.html',
         './games/cat-zhuyin-treasure/styles.css',
+        './games/cat-zhuyin-treasure/js/config.js',
+        './games/cat-zhuyin-treasure/js/data/levels-001-100.js',
+        './games/cat-zhuyin-treasure/js/data/levels-101-200.js',
+        './games/cat-zhuyin-treasure/js/data/levels-201-300.js',
+        './games/cat-zhuyin-treasure/js/data/levels-301-400.js',
+        './games/cat-zhuyin-treasure/js/data/levels-401-500.js',
         './games/cat-zhuyin-treasure/js/levels.js',
         './games/cat-zhuyin-treasure/js/core.js',
         './games/cat-zhuyin-treasure/js/app.js',
@@ -395,6 +450,8 @@
         './games/cat-zhuyin-treasure/assets/mascot/cat-idle.webp',
         './games/cat-zhuyin-treasure/assets/mascot/cat-happy.webp',
         './games/cat-zhuyin-treasure/assets/mascot/cat-encourage.webp',
+        ...zhuyinConfig.CAT_STYLES.slice(1).flatMap((style) => Object.values(style.assets)
+          .map((asset) => `./games/cat-zhuyin-treasure/${asset.replace(/^\.\//, '')}`)),
         './games/cat-zhuyin-treasure/assets/accessories/accessories-sprite.png',
         './tutorials/cat-zhuyin-treasure/index.html',
         './assets/tutorials/tutorial.css',
@@ -504,6 +561,23 @@
         errors.push(`${label} 的 storageKey 重複`);
       } else {
         storageKeys.add(game.storageKey);
+      }
+
+      if (game.legacyStorageKeys !== undefined) {
+        if (!Array.isArray(game.legacyStorageKeys)) {
+          errors.push(`${label} 的 legacyStorageKeys 必須是陣列`);
+        } else {
+          for (const legacyKey of game.legacyStorageKeys) {
+            if (typeof legacyKey !== 'string'
+              || !/^[a-z0-9-]+:v[1-9]\d*$/.test(legacyKey)
+              || legacyKey === game.storageKey
+              || storageKeys.has(legacyKey)) {
+              errors.push(`${label} 的 legacyStorageKeys 格式無效或重複`);
+            } else {
+              storageKeys.add(legacyKey);
+            }
+          }
+        }
       }
 
       for (const field of ['href', 'tutorialHref', 'cover']) {

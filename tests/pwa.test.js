@@ -56,7 +56,7 @@ test('Service Worker 從 catalog 衍生遊戲快取且只代理同來源 GET', (
 
   assert.match(
     serviceWorker,
-    /importScripts\(['"]\.\/js\/packs\.js['"], ['"]\.\/games\/cat-triple-match\/js\/config\.js['"], ['"]\.\/js\/game-catalog\.js['"]\)/,
+    /['"]\.\/games\/cat-zhuyin-treasure\/js\/config\.js['"]/,
   );
   assert.match(serviceWorker, /CAT_GAME_CATALOG/);
   assert.match(serviceWorker, /request\.method\s*!==\s*['"]GET['"]/);
@@ -165,5 +165,6 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
 
 test('功能更新會同步更新既有 PWA 離線快取', () => {
   const serviceWorker = read('service-worker.js');
-  assert.match(serviceWorker, /const CACHE_VERSION = 'v33';/);
+  assert.match(serviceWorker, /const CACHE_VERSION = 'v34';/);
+  assert.match(serviceWorker, /cacheInChunks\(cache, OFFLINE_ASSETS\)/);
 });

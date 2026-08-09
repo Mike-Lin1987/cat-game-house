@@ -124,6 +124,26 @@ button:focus-visible, a:focus-visible { outline: 4px solid #245bd6; outline-offs
 
 .collection { width: min(820px, 100%); margin-top: 10px; }
 .collection h2 { text-align: center; }
+.collection-note { margin: -6px auto 12px; color: var(--muted); text-align: center; font-weight: 800; }
+.cat-style-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cat-style-card {
+  min-width: 0;
+  min-height: 166px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  padding: 8px;
+  border: 3px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 800;
+}
+.cat-style-card img { width: 100%; max-width: 112px; aspect-ratio: 1; object-fit: contain; }
+.cat-style-card span { color: var(--muted); font-size: .78rem; }
+.cat-style-card[disabled] { cursor: default; opacity: .58; }
+.cat-style-card.is-equipped { border-color: var(--green); background: #f3ffef; }
 .accessory-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .accessory-card {
   min-width: 0;
@@ -203,6 +223,7 @@ button:focus-visible, a:focus-visible { outline: 4px solid #245bd6; outline-offs
 .milestone-card h2 { margin: 0 0 8px; font-size: 2rem; }
 .milestone-icon { font-size: 4rem; }
 .milestone-card .accessory-sprite { width: 120px; margin: 8px auto; }
+.milestone-cat .mascot-wrap { width: min(230px, 60vw); margin: -16px auto 6px; }
 
 .toast { position: fixed; left: 50%; bottom: 20px; z-index: 40; transform: translateX(-50%); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 14px; background: #4a2d26; color: white; font-weight: 800; }
 
@@ -215,6 +236,8 @@ button:focus-visible, a:focus-visible { outline: 4px solid #245bd6; outline-offs
   .mascot-wrap { width: min(230px, 62vw); }
   .stats strong { font-size: 1.35rem; }
   .accessory-grid { grid-template-columns: repeat(4, 1fr); }
+  .cat-style-grid { grid-template-columns: repeat(2, 1fr); }
+  .cat-style-card { min-height: 146px; }
   .game-status { gap: 5px; }
   .status-chip { min-height: 42px; padding: 4px 7px; font-size: .82rem; }
   .icon-button { width: 44px; height: 44px; }
