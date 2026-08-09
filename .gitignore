@@ -2,4 +2,5 @@ dist/
 .tmp/
 .scratch/game-portal-pwa/*.png
 .scratch/game-portal-pwa/*.log
+.scratch/math-adventure/*.log
 games/cat-courier/.generation-cache/
