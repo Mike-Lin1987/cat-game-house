@@ -138,6 +138,7 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
   const courierScript = read('games/cat-courier/js/app.js');
   const zhuyinPage = read('games/cat-zhuyin-treasure/index.html');
   const zhuyinScript = read('games/cat-zhuyin-treasure/js/app.js');
+  const mathScript = read('games/math-adventure/js/app.js');
 
   assert.match(portalScript, /window\.location\.protocol\s*===\s*['"]file:['"]/);
   assert.match(portalScript, /\/index\\\.html/);
@@ -161,10 +162,13 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
   assert.match(zhuyinScript, /href="\$\{PORTAL_HREF\}"[^>]*data-portal-home/);
   assert.match(zhuyinScript, /window\.location\.protocol\s*===\s*['"]file:['"]/);
   assert.match(zhuyinScript, /const PORTAL_HREF/);
+  assert.match(mathScript, /window\.location\.protocol\s*===\s*['"]file:['"]/);
+  assert.match(mathScript, /const PORTAL_HREF/);
+  assert.match(mathScript, /href="\$\{PORTAL_HREF\}"[^>]*data-portal-home/);
 });
 
 test('功能更新會同步更新既有 PWA 離線快取', () => {
   const serviceWorker = read('service-worker.js');
-  assert.match(serviceWorker, /const CACHE_VERSION = 'v36';/);
+  assert.match(serviceWorker, /const CACHE_VERSION = 'v37';/);
   assert.match(serviceWorker, /cacheInChunks\(cache, OFFLINE_ASSETS\)/);
 });
