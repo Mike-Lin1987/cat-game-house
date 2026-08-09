@@ -13,9 +13,55 @@ const {
   CAT_STYLES,
   completeLevel,
   createInitialProgress,
+  loadStoredProgress,
   sanitizeProgress,
   validateLevels,
 } = require('../games/cat-zhuyin-treasure/js/core.js');
+
+test('損壞的 v2 會回退有效 v1，且遷移寫入失敗不會丟失舊進度', () => {
+  const legacy = {
+    version: 1,
+    completedLevelIds: Array.from({ length: 100 }, (_, index) => index + 1),
+    levelStars: Object.fromEntries(Array.from({ length: 100 }, (_, index) => [String(index + 1), 3])),
+    soundEnabled: false,
+  };
+  for (const damagedV2 of ['{broken-json', JSON.stringify({ version: 1 })]) {
+    const storage = {
+      getItem(key) {
+        return key === Config.STORAGE_KEY ? damagedV2 : JSON.stringify(legacy);
+      },
+      setItem() {
+        throw new Error('quota exceeded');
+      },
+    };
+
+    const migrated = loadStoredProgress(storage);
+    assert.equal(migrated.currentLevelId, 101);
+    assert.equal(migrated.totalFish, 100);
+    assert.equal(migrated.soundEnabled, false);
+  }
+});
+
+test('進度修復會去除重複里程碑並恢復固定顯示順序', () => {
+  const completedLevelIds = Array.from({ length: 500 }, (_, index) => index + 1);
+  const repaired = sanitizeProgress({
+    version: 2,
+    completedLevelIds,
+    levelStars: Object.fromEntries(completedLevelIds.map((id) => [String(id), 3])),
+    pendingMilestones: [
+      { type: 'complete' },
+      { type: 'chapter', chapter: 50, stars: 30 },
+      { type: 'cat', catStyleId: 'star-mage', level: 500 },
+      { type: 'cat', catStyleId: 'star-mage', level: 500 },
+    ],
+  });
+
+  assert.deepEqual(repaired.pendingMilestones.map((item) => item.type), [
+    'cat',
+    'chapter',
+    'complete',
+  ]);
+});
 
 function readLossyWebpSize(image) {
   assert.equal(image.subarray(12, 16).toString('ascii'), 'VP8 ');
@@ -238,8 +284,7 @@ test('瀏覽器介面載入分段題庫、遷移舊進度並提供雙層衣櫃',
   for (const range of ['001-100', '101-200', '201-300', '301-400', '401-500']) {
     assert.match(page, new RegExp(`levels-${range}\\.js`));
   }
-  assert.match(app, /config\.LEGACY_STORAGE_KEY/);
-  assert.match(app, /config\.STORAGE_KEY/);
+  assert.match(app, /core\.loadStoredProgress\(localStorage\)/);
   assert.match(app, /data-cat-style/);
   assert.match(app, /data-accessory/);
   assert.match(app, /500 關全破/);

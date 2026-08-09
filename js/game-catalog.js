@@ -86,6 +86,14 @@
     }
     if (!Array.isArray(data.pendingMilestones) || data.pendingMilestones.length > 4) return false;
 
+    const milestoneOrder = { reward: 0, cat: 1, chapter: 2, complete: 3 };
+    const milestoneTypes = data.pendingMilestones.map((item) => item?.type);
+    if (new Set(milestoneTypes).size !== milestoneTypes.length
+      || milestoneTypes.some((type, index) => type === undefined
+        || (index > 0 && milestoneOrder[type] <= milestoneOrder[milestoneTypes[index - 1]]))) {
+      return false;
+    }
+
     return data.pendingMilestones.every((item) => {
       if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
       if (item.type === 'reward') {
@@ -113,6 +121,12 @@
       }
       return item.type === 'complete' && totalFish === maxLevels;
     });
+  }
+
+  function validateZhuyinBackupForStorageKey(storageKey, data) {
+    if (storageKey === zhuyinConfig.STORAGE_KEY) return data?.version === 2;
+    if (storageKey === zhuyinConfig.LEGACY_STORAGE_KEY) return data?.version === 1;
+    return false;
   }
 
   function migrateZhuyinBackupData(storageKey, data) {
@@ -429,6 +443,7 @@
       storageKey: zhuyinConfig.STORAGE_KEY,
       legacyStorageKeys: Object.freeze([zhuyinConfig.LEGACY_STORAGE_KEY]),
       validateBackup: validateZhuyinBackup,
+      validateBackupForStorageKey: validateZhuyinBackupForStorageKey,
       migrateBackupData: migrateZhuyinBackupData,
       cover: './assets/game-covers/cat-zhuyin-treasure.webp',
       levelCount: zhuyinConfig.TOTAL_LEVELS,

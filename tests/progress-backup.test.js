@@ -238,3 +238,33 @@ test('舊版遊戲進度可在匯出與還原時遷移到目前 storage key', ()
   assert.deepEqual(JSON.parse(restored.getItem('cat-zhuyin-treasure:v2')), migratedData);
   assert.equal(restored.getItem('cat-zhuyin-treasure:v1'), null);
 });
+
+test('目前 storage key 不接受舊版 schema，避免錯配備份覆寫進度', () => {
+  const original = JSON.stringify({ version: 2, completedLevelIds: [1, 2] });
+  const storage = createStorage({ 'cat-zhuyin-treasure:v2': original });
+  const catalog = [{
+    id: 'cat-zhuyin-treasure',
+    title: '貓咪注音尋寶隊',
+    storageKey: 'cat-zhuyin-treasure:v2',
+    legacyStorageKeys: ['cat-zhuyin-treasure:v1'],
+    validateBackup(data) {
+      return data?.version === 1 || data?.version === 2;
+    },
+    validateBackupForStorageKey(storageKey, data) {
+      return storageKey.endsWith(':v1') ? data?.version === 1 : data?.version === 2;
+    },
+  }];
+  const mismatched = {
+    format: 'cat-game-house-progress',
+    version: 1,
+    games: {
+      'cat-zhuyin-treasure': {
+        storageKey: 'cat-zhuyin-treasure:v2',
+        data: { version: 1, completedLevelIds: [1] },
+      },
+    },
+  };
+
+  assert.throws(() => ProgressBackup.restoreBackup(storage, catalog, mismatched), /備份資料格式無效/);
+  assert.equal(storage.getItem('cat-zhuyin-treasure:v2'), original);
+});

@@ -34,6 +34,10 @@
     if (!validateGameProgress(game, data)) {
       throw new TypeError(`${game.title} 的進度格式無效`);
     }
+    if (typeof game.validateBackupForStorageKey === 'function'
+      && game.validateBackupForStorageKey(storageKey, data) !== true) {
+      throw new TypeError(`${game.title} 的進度格式無效`);
+    }
     if (storageKey === game.storageKey) return data;
     if (!gameStorageKeys(game).includes(storageKey)
       || typeof game.migrateBackupData !== 'function') {

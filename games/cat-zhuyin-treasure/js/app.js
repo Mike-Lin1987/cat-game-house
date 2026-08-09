@@ -20,16 +20,7 @@
   }
 
   function loadProgress() {
-    try {
-      const currentRaw = localStorage.getItem(config.STORAGE_KEY);
-      if (currentRaw !== null) return core.sanitizeProgress(JSON.parse(currentRaw));
-      const legacyRaw = localStorage.getItem(config.LEGACY_STORAGE_KEY);
-      const migrated = core.sanitizeProgress(legacyRaw === null ? null : JSON.parse(legacyRaw));
-      if (legacyRaw !== null) localStorage.setItem(config.STORAGE_KEY, JSON.stringify(migrated));
-      return migrated;
-    } catch {
-      return core.createInitialProgress();
-    }
+    return core.loadStoredProgress(localStorage);
   }
 
   function saveProgress(next) {

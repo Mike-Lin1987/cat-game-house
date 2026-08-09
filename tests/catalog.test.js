@@ -7,6 +7,7 @@ const test = require('node:test');
 const packs = require('../js/packs.js');
 const tripleConfig = require('../games/cat-triple-match/js/config.js');
 const AbcSoundCore = require('../games/abc-sound/js/core.js');
+const ZhuyinCore = require('../games/cat-zhuyin-treasure/js/core.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const catalogSource = fs.readFileSync(path.join(ROOT, 'js', 'game-catalog.js'), 'utf8');
@@ -15,6 +16,31 @@ const {
   normalizeLocalAssetPath,
   validateGameCatalog,
 } = require('../js/game-catalog.js');
+
+test('注音備份拒絕重排或重複的里程碑佇列', () => {
+  const zhuyin = CAT_GAME_CATALOG.find((game) => game.id === 'cat-zhuyin-treasure');
+  const completedLevelIds = Array.from({ length: 500 }, (_, index) => index + 1);
+  const valid = ZhuyinCore.sanitizeProgress({
+    version: 2,
+    completedLevelIds,
+    levelStars: Object.fromEntries(completedLevelIds.map((id) => [String(id), 3])),
+    pendingMilestones: [
+      { type: 'cat', catStyleId: 'star-mage', level: 500 },
+      { type: 'chapter', chapter: 50, stars: 30 },
+      { type: 'complete' },
+    ],
+  });
+
+  assert.equal(zhuyin.validateBackup(valid), true);
+  assert.equal(zhuyin.validateBackup({
+    ...valid,
+    pendingMilestones: [...valid.pendingMilestones].reverse(),
+  }), false);
+  assert.equal(zhuyin.validateBackup({
+    ...valid,
+    pendingMilestones: [valid.pendingMilestones[0], valid.pendingMilestones[0]],
+  }), false);
+});
 
 test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () => {
   assert.equal(Array.isArray(CAT_GAME_CATALOG), true);

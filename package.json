@@ -27,6 +27,7 @@
     "report-cat-courier-levels": "node games/cat-courier/scripts/generate-report.js",
     "validate-levels": "node --test tests/levels.test.js tests/packs.test.js",
     "validate-offline": "node scripts/validate-offline.js",
-    "verify": "npm run validate-cat-connect-levels && npm run validate-cat-word-levels && npm run validate-cat-milk-pipe-levels && npm run validate-cat-storage-levels && npm run validate-cat-triple-levels && npm run validate-cat-courier-levels && npm run validate-offline && npm test && npm run build"
+    "verify-zhuyin-generation": "python games/cat-zhuyin-treasure/scripts/build-expansion-data.py --check",
+    "verify": "npm run validate-cat-connect-levels && npm run validate-cat-word-levels && npm run validate-cat-milk-pipe-levels && npm run validate-cat-storage-levels && npm run validate-cat-triple-levels && npm run validate-cat-courier-levels && npm run verify-zhuyin-generation && npm run validate-offline && npm test && npm run build"
   }
 }

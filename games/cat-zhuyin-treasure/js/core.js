@@ -19,6 +19,7 @@
   }
 
   const { ACCESSORIES, CAT_STYLES, TOTAL_LEVELS } = config;
+  const MILESTONE_ORDER = Object.freeze({ reward: 0, cat: 1, chapter: 2, complete: 3 });
 
   function phonemeDistance(left, right) {
     const toneMarks = new Set(['ˊ', 'ˇ', 'ˋ', '˙']);
@@ -86,7 +87,7 @@
       levelStars[String(id)] = Number.isInteger(value) ? Math.max(1, Math.min(3, value)) : 1;
     }
 
-    const pendingMilestones = Array.isArray(source.pendingMilestones)
+    const validMilestones = Array.isArray(source.pendingMilestones)
       ? source.pendingMilestones.flatMap((item) => {
         if (!item || typeof item !== 'object' || Array.isArray(item)) return [];
         if (item.type === 'reward') {
@@ -121,8 +122,11 @@
         return item.type === 'complete' && totalFish === TOTAL_LEVELS
           ? [{ type: 'complete' }]
           : [];
-      }).slice(0, 4)
+      })
       : [];
+    const pendingMilestones = [...new Map(
+      validMilestones.map((item) => [item.type, item]),
+    ).values()].sort((left, right) => MILESTONE_ORDER[left.type] - MILESTONE_ORDER[right.type]);
 
     return {
       version: 2,
@@ -142,6 +146,36 @@
       gameComplete: totalFish === TOTAL_LEVELS,
       pendingMilestones,
     };
+  }
+
+  function loadStoredProgress(storage) {
+    let currentRaw = null;
+    try {
+      currentRaw = storage.getItem(config.STORAGE_KEY);
+      if (currentRaw !== null) {
+        const current = JSON.parse(currentRaw);
+        if (!current || typeof current !== 'object' || Array.isArray(current) || current.version !== 2) {
+          throw new TypeError('invalid v2 progress');
+        }
+        return sanitizeProgress(current);
+      }
+    } catch {
+      // A malformed v2 must not hide the retained v1 progress.
+    }
+
+    try {
+      const legacyRaw = storage.getItem(config.LEGACY_STORAGE_KEY);
+      if (legacyRaw === null) return createInitialProgress();
+      const migrated = sanitizeProgress(JSON.parse(legacyRaw));
+      try {
+        storage.setItem(config.STORAGE_KEY, JSON.stringify(migrated));
+      } catch {
+        // Keep playing with the migrated in-memory value when storage is unavailable.
+      }
+      return migrated;
+    } catch {
+      return createInitialProgress();
+    }
   }
 
   function validateLevels(levels) {
@@ -276,6 +310,7 @@
     CAT_STYLES,
     completeLevel,
     createInitialProgress,
+    loadStoredProgress,
     phonemeDistance,
     sanitizeProgress,
     validateLevels,

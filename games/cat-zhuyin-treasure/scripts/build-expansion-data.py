@@ -1,7 +1,8 @@
 """Build the fixed 101-500 Zhuyin data from the official MOE concise dictionary.
 
 Usage:
-  python build-expansion-data.py --dictionary path/to/dict_concised.xlsx
+  python build-expansion-data.py --check
+  python build-expansion-data.py --dictionary path/to/dict_concised.xlsx --check
 
 The generated JavaScript and prompt manifest are committed, so the dictionary is
 only a provenance/validation input and is never needed by the game at runtime.
@@ -10,10 +11,14 @@ only a provenance/validation input and is never needed by the game at runtime.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
-import openpyxl
+
+EXPECTED_OPENPYXL_VERSION = '3.1.5'
+EXPECTED_DICTIONARY_SHA256 = 'a9a4fd7259180113bfae2e94110eae87ac4dcf0bfcc91a6437c3ad4773ab7865'
+EXPECTED_SOURCE_FINGERPRINT = '1f8da77e565f011d636ce8c8454bdd9571d48af7e38b9500a367efd52dfa81f5'
 
 
 ORIGINAL_WORDS = {
@@ -105,6 +110,16 @@ PRONUNCIATION_OVERRIDES = {
 
 
 def load_dictionary(path: Path) -> dict[str, str]:
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != EXPECTED_DICTIONARY_SHA256:
+        raise RuntimeError(
+            f'dictionary checksum mismatch: expected {EXPECTED_DICTIONARY_SHA256}, got {digest}'
+        )
+    import openpyxl
+    if openpyxl.__version__ != EXPECTED_OPENPYXL_VERSION:
+        raise RuntimeError(
+            f'openpyxl {EXPECTED_OPENPYXL_VERSION} is required, got {openpyxl.__version__}'
+        )
     sheet = openpyxl.load_workbook(path, read_only=True, data_only=True).active
     values: dict[str, str] = {}
     for row in sheet.iter_rows(min_row=2, values_only=True):
@@ -112,6 +127,29 @@ def load_dictionary(path: Path) -> dict[str, str]:
         if isinstance(word, str) and isinstance(zhuyin, str):
             values.setdefault(word.strip(), ' '.join(zhuyin.split()))
     return values
+
+
+def load_committed_source(manifest_path: Path) -> dict[str, str]:
+    entries = json.loads(manifest_path.read_text(encoding='utf-8'))
+    source = [
+        {'levelId': entry['levelId'], 'word': entry['word'], 'zhuyin': entry['zhuyin']}
+        for entry in entries
+    ]
+    payload = json.dumps(source, ensure_ascii=False, separators=(',', ':')).encode()
+    digest = hashlib.sha256(payload).hexdigest()
+    if digest != EXPECTED_SOURCE_FINGERPRINT:
+        raise RuntimeError(
+            f'committed source fingerprint mismatch: expected {EXPECTED_SOURCE_FINGERPRINT}, got {digest}'
+        )
+    return {entry['word']: entry['zhuyin'] for entry in source}
+
+
+def write_or_check(path: Path, content: str, check: bool) -> None:
+    if check:
+        if not path.is_file() or path.read_text(encoding='utf-8') != content:
+            raise RuntimeError(f'generated output is stale: {path}')
+        return
+    path.write_text(content, encoding='utf-8')
 
 
 def choose(candidates: list[str], length: int, count: int, dictionary: dict[str, str]) -> list[str]:
@@ -146,10 +184,20 @@ def javascript_module(global_name: str, levels: list[dict]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument('--dictionary', required=True, type=Path)
+    parser.add_argument('--dictionary', type=Path)
+    parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
 
-    dictionary = load_dictionary(args.dictionary)
+    game_root = Path(__file__).resolve().parents[1]
+    data_root = game_root / 'js' / 'data'
+    data_root.mkdir(parents=True, exist_ok=True)
+    questions_root = game_root / 'assets' / 'questions'
+    manifest_path = questions_root / 'generation-manifest.json'
+    dictionary = (
+        load_dictionary(args.dictionary)
+        if args.dictionary
+        else load_committed_source(manifest_path)
+    )
     dictionary.update(PRONUNCIATION_OVERRIDES)
     selected = [
         (choose(SINGLE_WORDS, 1, 100, dictionary), 'single-character'),
@@ -157,11 +205,6 @@ def main() -> None:
         (choose(TRIPLE_CANDIDATES, 3, 100, dictionary), 'triple-character'),
     ]
 
-    game_root = Path(__file__).resolve().parents[1]
-    data_root = game_root / 'js' / 'data'
-    data_root.mkdir(parents=True, exist_ok=True)
-    questions_root = game_root / 'assets' / 'questions'
-    manifest_path = questions_root / 'generation-manifest.json'
     previous = {}
     if manifest_path.exists():
         previous = {entry['levelId']: entry for entry in json.loads(manifest_path.read_text(encoding='utf-8'))}
@@ -211,13 +254,19 @@ def main() -> None:
         for offset in range(0, len(block), 100):
             chunk = block[offset:offset + 100]
             start, end = chunk[0]['id'], chunk[-1]['id']
-            (data_root / f'levels-{start:03d}-{end:03d}.js').write_text(
+            write_or_check(
+                data_root / f'levels-{start:03d}-{end:03d}.js',
                 javascript_module(f'CAT_ZHUYIN_LEVELS_{start}_{end}', chunk),
-                encoding='utf-8',
+                args.check,
             )
 
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(f'generated {next_level - 101} levels and {len(manifest)} image prompts')
+    write_or_check(
+        manifest_path,
+        json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
+        args.check,
+    )
+    verb = 'verified' if args.check else 'generated'
+    print(f'{verb} {next_level - 101} levels and {len(manifest)} image prompts')
 
 
 if __name__ == '__main__':

@@ -9,11 +9,16 @@
 - `assets/questions/generation-manifest.json` 記錄第 101–500 關的詞彙、注音、檔名、提示詞與生成狀態。
 - 400 張新增題圖與 15 張新貓狀態圖皆由 ChatGPT／Codex 內建 Image Gen 逐張產生，再轉為本機 WebP；遊戲執行時不會呼叫圖像 API，也不需要 API Key。
 
-如需重建題庫資料，可執行：
+產生器預設使用已提交清單中的 400 筆正規化詞音資料，並以固定 SHA-256 指紋檢查來源；`npm run verify-zhuyin-generation` 會以唯讀模式重建並逐檔比對，確保結果沒有漂移。
+
+如需以教育部原始 XLSX 重新交叉檢查，先安裝鎖定版本的工具，再執行產生器：
 
 ```powershell
-python games/cat-zhuyin-treasure/scripts/build-expansion-data.py --dictionary <教育部簡編本 xlsx>
+python -m pip install -r games/cat-zhuyin-treasure/scripts/requirements-generation.txt
+python games/cat-zhuyin-treasure/scripts/build-expansion-data.py --dictionary dict_concised_2014_20260626.xlsx --check
 ```
+
+產生器只接受本次核對檔案的 SHA-256 `a9a4fd7259180113bfae2e94110eae87ac4dcf0bfcc91a6437c3ad4773ab7865`；教育部 ZIP 的 SHA-256 為 `fc83d27eb3fbf6fcfdb791e7d05ef60946b58ef8e8857ed165b612217b392806`。
 
 ## 進度與獎勵
 
