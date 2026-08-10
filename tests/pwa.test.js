@@ -52,8 +52,12 @@ test('入口與遊戲頁共用 manifest 並以正確相對路徑註冊 Service W
 
 test('Service Worker 從 catalog 衍生遊戲快取且只代理同來源 GET', () => {
   const serviceWorker = read('service-worker.js');
+  const cacheDefinition = serviceWorker.replace(/importScripts\([^;]+\);/, '');
 
-  assert.match(serviceWorker, /importScripts\(['"]\.\/js\/game-catalog\.js['"]\)/);
+  assert.match(
+    serviceWorker,
+    /['"]\.\/games\/cat-zhuyin-treasure\/js\/config\.js['"]/,
+  );
   assert.match(serviceWorker, /CAT_GAME_CATALOG/);
   assert.match(serviceWorker, /request\.method\s*!==\s*['"]GET['"]/);
   assert.match(serviceWorker, /url\.origin\s*!==\s*self\.location\.origin/);
@@ -61,7 +65,7 @@ test('Service Worker 從 catalog 衍生遊戲快取且只代理同來源 GET', (
   for (const game of CAT_GAME_CATALOG) {
     for (const asset of game.offlineAssets) {
       assert.equal(
-        serviceWorker.includes(asset),
+        cacheDefinition.includes(asset),
         false,
         '遊戲資源應由 catalog 取得，不應逐項硬編碼在 Service Worker',
       );
@@ -132,6 +136,9 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
   const courierPage = read('games/cat-courier/index.html');
   const courierRenderer = read('games/cat-courier/js/renderer.js');
   const courierScript = read('games/cat-courier/js/app.js');
+  const zhuyinPage = read('games/cat-zhuyin-treasure/index.html');
+  const zhuyinScript = read('games/cat-zhuyin-treasure/js/app.js');
+  const mathScript = read('games/math-adventure/js/app.js');
 
   assert.match(portalScript, /window\.location\.protocol\s*===\s*['"]file:['"]/);
   assert.match(portalScript, /\/index\\\.html/);
@@ -152,9 +159,16 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
   assert.match(courierRenderer, /href="\.\.\/\.\.\/index\.html"[^>]*data-portal-home[^>]*aria-label="回到遊戲小屋"/);
   assert.match(courierScript, /root\.location\.protocol\s*===\s*['"]file:['"]/);
   assert.match(courierScript, /const PORTAL_HREF/);
+  assert.match(zhuyinScript, /href="\$\{PORTAL_HREF\}"[^>]*data-portal-home/);
+  assert.match(zhuyinScript, /window\.location\.protocol\s*===\s*['"]file:['"]/);
+  assert.match(zhuyinScript, /const PORTAL_HREF/);
+  assert.match(mathScript, /window\.location\.protocol\s*===\s*['"]file:['"]/);
+  assert.match(mathScript, /const PORTAL_HREF/);
+  assert.match(mathScript, /href="\$\{PORTAL_HREF\}"[^>]*data-portal-home/);
 });
 
-test('加入兩款遊戲 GPT 圖示會更新既有 PWA 離線快取', () => {
+test('功能更新會同步更新既有 PWA 離線快取', () => {
   const serviceWorker = read('service-worker.js');
-  assert.match(serviceWorker, /const CACHE_VERSION = 'v27';/);
+  assert.match(serviceWorker, /const CACHE_VERSION = 'v38';/);
+  assert.match(serviceWorker, /cacheInChunks\(cache, OFFLINE_ASSETS\)/);
 });

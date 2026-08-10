@@ -1,6 +1,6 @@
 # 遊戲小屋
 
-一個可安裝、可離線、可持續增加新遊戲的純 HTML／CSS／JavaScript 單機遊戲入口。目前收錄「貓咪方格」、「貓咪彩色連線」、「喵語分類接龍」、「貓咪鮮奶管線」、「貓咪收納大師」、「貓咪三層配對」與「貓咪快遞員」，各 100 關，不載入 CDN、外部字型或第三方套件。
+一個可安裝、可離線、可持續增加新遊戲的純 HTML／CSS／JavaScript 單機遊戲入口。目前收錄十款遊戲，包含適合 6～7 歲初學者的「ABC 發音小冒險」與 200 題「一年級數學冒險」；不載入 CDN、外部字型或第三方套件。
 
 ## 開始遊玩
 
@@ -21,7 +21,7 @@
 
 ## 目前遊戲
 
-入口網站的每款遊戲名稱旁都有「教學影片」連結。七支影片皆使用繁體中文字幕、無旁白，並與遊戲一起加入離線快取。
+入口網站的每款遊戲名稱旁都有「操作教學」連結。既有九款遊戲提供繁體中文字幕、無旁白的離線影片；「一年級數學冒險」提供圖文操作指南，並與遊戲一起加入離線快取。
 
 ### 貓咪方格
 
@@ -33,14 +33,14 @@
 - X 或貓咪超過 0.5 秒後再點一下，會取消回空白。
 - X 是玩家筆記，不影響答案判定。
 
-內建 100 關：
+內建 365 關：
 
 | 關卡包 | 棋盤 | 關卡數 |
 | --- | ---: | ---: |
-| 入門 | 6×6 | 15 |
-| 進階 | 8×8 | 20 |
-| 挑戰 | 10×10 | 30 |
-| 大師 | 12×12 | 35 |
+| 入門 | 6×6 | 100 |
+| 進階 | 8×8 | 100 |
+| 挑戰 | 10×10 | 100 |
+| 大師 | 12×12 | 65 |
 
 ### 貓咪彩色連線
 
@@ -117,7 +117,7 @@
 - 提示使用限時 Solver；安全洗牌只在認證剩餘盤面仍可完成後才套用。
 - 提示、復原與洗牌各 3 次；失敗後仍可復原上一步。
 
-內建 L001～L100，共五章、每章 20 關。L038 依第二章規格為 36～54 張，L100 固定 108 張。全部關卡皆由不讀 `knownSolution` 的 BigInt Solver 重新完成，峰值暫存槽小於 9，並以 D4 canonical signature 排除旋轉、鏡像與純圖案換名重複。
+內建 L001～L120，共六章、每章 20 關。L038 依第二章規格為 36～54 張，L100 固定 108 張，第六章「銀河天台」由 108 張漸進至 L120 的 126 張。全部關卡皆由不讀 `knownSolution` 的 BigInt Solver 重新完成，峰值暫存槽小於 9，並以 D4 canonical signature 排除旋轉、鏡像與純圖案換名重複。
 
 ### 貓咪快遞員
 
@@ -131,12 +131,61 @@
 
 內建 L001～L100，共五章、每章 20 關，尺寸依序為 6×6、7×7、8×8、9×9、10×10。全部關卡由不讀 `solutionPath` 的 BigInt visited-mask Solver 重算並證明唯一最短路線；100 個 D4 canonical signature 全部不同。
 
+### 貓咪注音尋寶隊
+
+規則：
+
+- 看圖片或圖示辨認詞彙，再從兩個選項選出正確注音。
+- 題目依序練習基礎圖像、聲母、相近聲母、韻母與聲調，以及雙字詞綜合題。
+- 答錯可以立即重試；答對會獲得一條小魚並進入下一關。
+- 每五條小魚解鎖一件不重複的貓咪裝飾，每十關顯示章節成果。
+- 支援鍵盤選項、`zh-TW` 語音朗讀與柔和提示音；關閉音效時會一併停用朗讀。
+
+內建 L001～L100，共五個學習階段、每階段 20 關；每 10 關另顯示一次進度成果。題庫包含 53 個本機 WebP 插圖詞彙，其餘複習題重用圖片或清楚圖示；所有資產均隨網站離線快取，不呼叫外部圖片或付費 API。
+
+### ABC 發音小冒險
+
+適合台灣國小一年級、約 6～7 歲的英文字母初學者。介面以繁體中文引導，英文內容使用瀏覽器 `SpeechSynthesis` 的 `en-US` 英文語音，播放速率固定為適合低年級聆聽的 `0.5`：
+
+- 每關先看字母學習卡，可重複聽字母、單字與「A is for Apple.」完整句子。
+- 按「開始挑戰」後只保留圖片與單字語音，從兩張大型字母卡選答案。
+- 答錯不扣分、不揭露答案，可立即重試；連錯兩次會再播放一次單字。
+- 答對獲得一顆星星並解鎖圖鑑；每五個字母顯示一次鼓勵成果。
+- 支援數字鍵 1／2 作答、空白鍵播放單字、Enter 前往下一步及 Escape 返回遊戲首頁。
+- A～Z 共 26 關；進度、星星、答錯統計、圖鑑與音效設定都保存在本機。
+
+固定字母與單字：
+
+| 字母 | 單字 | 中文 | 字母 | 單字 | 中文 |
+| --- | --- | --- | --- | --- | --- |
+| A a | Apple | 蘋果 | N n | Nest | 鳥巢 |
+| B b | Ball | 球 | O o | Octopus | 章魚 |
+| C c | Cat | 貓 | P p | Pig | 豬 |
+| D d | Dog | 狗 | Q q | Queen | 女王 |
+| E e | Egg | 蛋 | R r | Rabbit | 兔子 |
+| F f | Fish | 魚 | S s | Sun | 太陽 |
+| G g | Goat | 山羊 | T t | Tiger | 老虎 |
+| H h | Hat | 帽子 | U u | Umbrella | 雨傘 |
+| I i | Igloo | 冰屋 | V v | Van | 廂型車 |
+| J j | Juice | 果汁 | W w | Whale | 鯨魚 |
+| K k | Kite | 風箏 | X x | X-ray | X 光 |
+| L l | Lion | 獅子 | Y y | Yo-yo | 溜溜球 |
+| M m | Moon | 月亮 | Z z | Zebra | 斑馬 |
+
+ABC 題庫位於 `games/abc-sound/js/levels.js`，26 張不含答案文字的原創插圖位於 `games/abc-sound/assets/words/`。這批插圖在開發階段以 ChatGPT／Codex 內建 Image Gen 逐張生成，再轉成 512×512 WebP；正式遊戲只讀取本機檔案，不呼叫圖片生成 API、不需要 API Key，也不依賴外部圖片。替換單字時須同步更新英文、中文、圖片路徑、三種語音文字與干擾字母，並執行 `node --test games/abc-sound/tests/*.test.js`；新圖需提供繁體中文 `alt`，且不可在圖中直接放答案。
+
+若要加入真人錄音，可在關卡增加選用的 `audio.letter`、`audio.word`、`audio.sentence` 或 `audio.feedback` 本機相對路徑，並將音檔加入 catalog 的 `offlineAssets`。語音控制器會優先播放指定音檔，失敗或未提供時才回退至 `SpeechSynthesis`；不需要 API Key。
+
+### 一年級數學冒險
+
+依台灣國小一年級上學期範圍提供 001～200 題，分為 10 以內的數、比長短、順序與多少、分與合、生活形狀、30 以內的數、加法、減法與整點九個單元。支援冒險、單元、錯題與快速挑戰；進度使用 `math-adventure:v1` 保存在本機。精確數量由程式排列單一 GPT Image 物件，長短與整點由 CSS／SVG 繪製。
+
 ## 新增其他遊戲
 
 `js/game-catalog.js` 是入口卡片、路由與離線資源的單一資料來源。標準流程：
 
 1. 在 `games/<game-id>/` 放入可直接執行的遊戲頁與資源。
-2. 在 `assets/game-covers/` 加入入口卡片封面。
+2. 在 `assets/game-covers/` 加入 960×540 WebP 入口卡片封面。現有八款非注音遊戲封面由 ChatGPT／Codex 內建 Image Gen 產生並存為本機檔案；執行遊戲時不會呼叫圖像 API，也不需要 API Key。
 3. 在 `CAT_GAME_CATALOG` 新增一筆資料，包含穩定 `id`、標題、卡片眉題 `eyebrow`、說明、明確 HTML 入口 `href`、教學頁 `tutorialHref`、進度用 `storageKey`、封面與 `offlineAssets`。
 4. 執行 `npm run verify`。
 
@@ -182,7 +231,7 @@ npm run report-cat-word-levels
 
 ## 開發與驗證
 
-需求：Node.js 18 以上。專案沒有 npm runtime dependencies。
+需求：Node.js 18 以上。專案沒有 npm runtime dependencies；完整 `npm run verify` 的瀏覽器 QA 另需 Codex Desktop 內建 Playwright，或設定 `PLAYWRIGHT_NODE_MODULES` 指向可用的 Playwright 安裝。
 
 ```powershell
 npm test
@@ -200,7 +249,7 @@ npm run build
 
 `npm run build` 是 GPT Sites 專用的零依賴靜態複製步驟，輸出至忽略版控的 `dist/`；直接雙擊 source `index.html` 不需要先建置。
 
-教學影片的可重現 Canvas 場景位於 `scripts/tutorial-videos/` 與各遊戲的產生腳本。分別產生七支 WebM 後放回各遊戲目錄，再執行：
+教學影片的可重現 Canvas 場景位於 `scripts/tutorial-videos/` 與各遊戲的產生腳本。分別產生九支 WebM 後放回各遊戲目錄，再執行：
 
 ```powershell
 npm run fix-tutorial-video-duration
@@ -221,6 +270,8 @@ npm run generate-levels
 - 喵語分類接龍進度使用 `localStorage` key `cat-word-solitaire:v2`，包含章節解鎖、最佳紀錄、設定與五欄未完成 session；舊四欄 session 會安全清除。
 - 貓咪鮮奶管線進度使用 `localStorage` key `cat-milk-pipes:v1`，包含逐關解鎖、最佳星級／步數／時間、設定、累計時間與未完成 rotation session。
 - 貓咪收納大師進度使用 `localStorage` key `cat-storage-master:v1`，包含逐關解鎖、最佳星級／步數／時間、設定、累計時間與未完成 placements session。
+- 貓咪注音尋寶隊進度使用 `localStorage` key `cat-zhuyin-treasure:v1`，包含目前關卡、小魚、裝飾、答題統計及待顯示里程碑。
+- ABC 發音小冒險進度使用 `localStorage` key `abc-sound-adventure:v1`，包含 `currentLevel`、`highestUnlockedLevel`、永久 `completedLetters`、本輪 `currentRunCompletedLetters`、`totalStars`、`totalWrongAnswers`、逐字母錯答統計、`soundEnabled`、完成狀態及待顯示里程碑；損壞欄位會由公開核心安全修復。
 - 入口會在 HTTPS 環境自動向瀏覽器申請 persistent storage，降低系統因容量壓力自動清除進度的機率。
 - 「備份進度」會將 catalog 宣告的全部遊戲進度匯出成單一 JSON；「還原進度」只接受目前 catalog 中 storage key 相符的遊戲，寫入失敗時會回復原值。
 - persistent storage 不能抵抗使用者清除網站資料；iPhone／iPad 的新主畫面圖示也可能使用獨立儲存空間，因此重新安裝前仍應保留備份檔。
@@ -238,10 +289,13 @@ npm run generate-levels
 - `games/cat-word-solitaire/`：喵語分類接龍獨立 runtime、固定 54 張牌關卡、Solver 與內容 review 頁。
 - `games/cat-milk-pipes/`：貓咪鮮奶管線獨立 runtime、固定樹狀關卡、rotation Solver、generator 與 review 頁。
 - `games/cat-storage-master/`：貓咪收納大師獨立 runtime、100 關固定 Exact Cover 關卡、Solver、generator 與 review 頁。
+- `games/cat-triple-match/`：貓咪三層配對獨立 runtime、120 關固定三層配對關卡、Solver、generator 與 review 頁。
+- `games/cat-zhuyin-treasure/`：貓咪注音尋寶隊獨立 runtime、100 關固定題庫、本機插圖與進度狀態機。
+- `games/abc-sound/`：ABC 發音小冒險獨立 runtime、A～Z 固定題庫、英文語音控制器、本機 GPT 生成 WebP、圖鑑與版本化進度。
 - `tutorials/*/index.html`、`games/*/tutorial.webm`：各遊戲的離線教學頁與影片。
 - `assets/tutorials/`、`scripts/tutorial-videos/`：共用教學頁樣式及可重現影片產製工具。
 - `styles.css`、`js/app.js`：貓咪方格 UI 與遊戲流程。
-- `js/packs.js`、`js/core.js`、`js/levels.js`：關卡設定、規則與固定 100 關。
+- `js/packs.js`、`js/core.js`、`js/levels.js`：關卡設定、規則與固定 365 關。
 - `scripts/`、`tests/`：產生、離線稽核與自動化驗證。
 - `reports/cat-color-connect/`：100 關獨立求解及唯一性驗證報告。
 - `reports/cat-word-solitaire/`：100 關五欄、五槽、54 張牌及內容驗證報告。

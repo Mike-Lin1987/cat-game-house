@@ -1,13 +1,224 @@
 (function (root, factory) {
-  const api = factory();
-  if (typeof module === 'object' && module.exports) {
+  const commonJs = typeof module === 'object' && module.exports;
+  const packs =
+    commonJs
+      ? require('./packs.js')
+      : root.CAT_PUZZLE_PACKS;
+  const tripleConfig = commonJs
+    ? require('../games/cat-triple-match/js/config.js')
+    : root.CAT_TRIPLE_CONFIG;
+  const zhuyinConfig = commonJs
+    ? require('../games/cat-zhuyin-treasure/js/config.js')
+    : root.CAT_ZHUYIN_CONFIG;
+  const api = factory(packs, tripleConfig, zhuyinConfig);
+  if (commonJs) {
     module.exports = api;
   } else {
     root.CAT_GAME_CATALOG = api.CAT_GAME_CATALOG;
     root.CatGameCatalog = api;
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (packs, tripleConfig, zhuyinConfig) {
   'use strict';
+
+  if (!Array.isArray(packs)) {
+    throw new Error('貓咪方格關卡包尚未載入');
+  }
+  if (!tripleConfig || !Number.isInteger(tripleConfig.totalLevels)) {
+    throw new Error('貓咪三層配對設定尚未載入');
+  }
+  if (!zhuyinConfig || zhuyinConfig.TOTAL_LEVELS !== 500
+    || !Array.isArray(zhuyinConfig.ACCESSORIES)
+    || !Array.isArray(zhuyinConfig.QUESTION_ASSETS)
+    || !Array.isArray(zhuyinConfig.CAT_STYLES)) {
+    throw new Error('貓咪注音尋寶隊設定尚未載入');
+  }
+
+  const catGridLevelCount = packs.reduce(
+    (total, pack) => total + pack.levelCount,
+    0,
+  );
+  const padLevel = (number) => String(number).padStart(3, '0');
+  const tripleLevelAssets = tripleConfig.chapters.map(
+    (chapter) => './games/cat-triple-match/js/data/'
+      + `levels-${padLevel(chapter.startLevel)}-${padLevel(chapter.endLevel)}.js`,
+  );
+  const zhuyinQuestionAssets = zhuyinConfig.QUESTION_ASSETS;
+  const abcWordAssets = Object.freeze([
+    'apple', 'ball', 'cat', 'dog', 'egg', 'fish', 'goat', 'hat', 'igloo', 'juice',
+    'kite', 'lion', 'moon', 'nest', 'octopus', 'pig', 'queen', 'rabbit', 'sun', 'tiger',
+    'umbrella', 'van', 'whale', 'x-ray', 'yoyo', 'zebra',
+  ].map((slug) => `./games/abc-sound/assets/words/${slug}.webp`));
+  const zhuyinAccessoryIds = Object.freeze(zhuyinConfig.ACCESSORIES.map((item) => item.id));
+  const zhuyinCatStyleIds = Object.freeze(zhuyinConfig.CAT_STYLES.map((style) => style.id));
+
+  function validateZhuyinBackup(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)
+      || ![1, 2].includes(data.version)) return false;
+    const maxLevels = data.version === 1 ? 100 : zhuyinConfig.TOTAL_LEVELS;
+    if (!Array.isArray(data.completedLevelIds) || data.completedLevelIds.length > maxLevels) return false;
+    if (data.completedLevelIds.some((id, index) => id !== index + 1)) return false;
+
+    const totalFish = data.completedLevelIds.length;
+    const expectedCurrentLevel = totalFish === maxLevels ? maxLevels : totalFish + 1;
+    const expectedAccessories = zhuyinAccessoryIds.slice(
+      0,
+      Math.min(zhuyinAccessoryIds.length, Math.floor(totalFish / 5)),
+    );
+    if (data.totalFish !== totalFish || data.currentLevelId !== expectedCurrentLevel) return false;
+    if (data.gameComplete !== (totalFish === maxLevels) || typeof data.soundEnabled !== 'boolean') return false;
+    if (!Array.isArray(data.unlockedAccessories)
+      || data.unlockedAccessories.length !== expectedAccessories.length
+      || data.unlockedAccessories.some((id, index) => id !== expectedAccessories[index])) return false;
+    if (data.equippedAccessory !== null && !expectedAccessories.includes(data.equippedAccessory)) return false;
+    if (!data.levelStars || typeof data.levelStars !== 'object' || Array.isArray(data.levelStars)) return false;
+    if (Object.keys(data.levelStars).length !== totalFish) return false;
+    if (data.completedLevelIds.some((id) => !Number.isInteger(data.levelStars[String(id)])
+      || data.levelStars[String(id)] < 1
+      || data.levelStars[String(id)] > 3)) return false;
+    if (data.version === 2) {
+      const expectedCats = zhuyinConfig.CAT_STYLES
+        .filter((style) => style.unlockLevel <= totalFish)
+        .map((style) => style.id);
+      if (!Array.isArray(data.unlockedCatStyles)
+        || data.unlockedCatStyles.length !== expectedCats.length
+        || data.unlockedCatStyles.some((id, index) => id !== expectedCats[index])
+        || !expectedCats.includes(data.equippedCatStyle)) return false;
+    }
+    if (!Array.isArray(data.pendingMilestones) || data.pendingMilestones.length > 4) return false;
+
+    const milestoneOrder = { reward: 0, cat: 1, chapter: 2, complete: 3 };
+    const milestoneTypes = data.pendingMilestones.map((item) => item?.type);
+    if (new Set(milestoneTypes).size !== milestoneTypes.length
+      || milestoneTypes.some((type, index) => type === undefined
+        || (index > 0 && milestoneOrder[type] <= milestoneOrder[milestoneTypes[index - 1]]))) {
+      return false;
+    }
+
+    return data.pendingMilestones.every((item) => {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
+      if (item.type === 'reward') {
+        const index = (totalFish / 5) - 1;
+        return totalFish <= 100
+          && totalFish % 5 === 0
+          && item.fish === totalFish
+          && item.accessoryId === zhuyinAccessoryIds[index];
+      }
+      if (item.type === 'cat') {
+        const style = zhuyinConfig.CAT_STYLES.find((candidate) => candidate.unlockLevel === totalFish);
+        return data.version === 2
+          && totalFish > 0
+          && totalFish % 100 === 0
+          && style
+          && item.level === totalFish
+          && item.catStyleId === style.id;
+      }
+      if (item.type === 'chapter') {
+        if (totalFish % 10 !== 0 || item.chapter !== totalFish / 10) return false;
+        const start = totalFish - 9;
+        const stars = Array.from({ length: 10 }, (_, offset) => data.levelStars[String(start + offset)])
+          .reduce((sum, value) => sum + value, 0);
+        return item.stars === stars;
+      }
+      return item.type === 'complete' && totalFish === maxLevels;
+    });
+  }
+
+  function validateZhuyinBackupForStorageKey(storageKey, data) {
+    if (storageKey === zhuyinConfig.STORAGE_KEY) return data?.version === 2;
+    if (storageKey === zhuyinConfig.LEGACY_STORAGE_KEY) return data?.version === 1;
+    return false;
+  }
+
+  function migrateZhuyinBackupData(storageKey, data) {
+    if (storageKey === zhuyinConfig.STORAGE_KEY && data.version === 2) return data;
+    if (storageKey !== zhuyinConfig.LEGACY_STORAGE_KEY
+      || data.version !== 1
+      || !validateZhuyinBackup(data)) {
+      throw new TypeError('舊版注音進度格式無效');
+    }
+    const totalFish = data.completedLevelIds.length;
+    const unlockedCatStyles = zhuyinConfig.CAT_STYLES
+      .filter((style) => style.unlockLevel <= totalFish)
+      .map((style) => style.id);
+    return {
+      ...data,
+      version: 2,
+      currentLevelId: totalFish >= zhuyinConfig.TOTAL_LEVELS
+        ? zhuyinConfig.TOTAL_LEVELS
+        : totalFish + 1,
+      unlockedCatStyles,
+      equippedCatStyle: zhuyinCatStyleIds[0],
+      gameComplete: totalFish === zhuyinConfig.TOTAL_LEVELS,
+      pendingMilestones: data.pendingMilestones.filter((item) => item.type !== 'complete'),
+    };
+  }
+
+  const alphabetLetters = Object.freeze('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
+
+  function validateAbcBackup(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data) || data.version !== 1) return false;
+    if (!Array.isArray(data.completedLetters) || !Array.isArray(data.currentRunCompletedLetters)) return false;
+    const completedLetters = data.completedLetters;
+    if (completedLetters.length > 26
+      || completedLetters.some((letter, index) => letter !== alphabetLetters[index])) return false;
+    const runLength = data.currentRunCompletedLetters.length;
+    if (runLength > 26 || data.currentRunCompletedLetters.some((letter, index) => letter !== alphabetLetters[index])) return false;
+    if (runLength > completedLetters.length) return false;
+    const expectedCurrentLevel = runLength === 26 ? 26 : runLength + 1;
+    const furthestCompleted = completedLetters.length;
+    const expectedHighest = Math.min(26, Math.max(1, furthestCompleted + (furthestCompleted < 26 ? 1 : 0)));
+    if (data.currentLevel !== expectedCurrentLevel || data.highestUnlockedLevel !== expectedHighest) return false;
+    if (!Number.isInteger(data.totalStars) || data.totalStars < completedLetters.length
+      || !Number.isInteger(data.totalWrongAnswers) || data.totalWrongAnswers < 0
+      || typeof data.soundEnabled !== 'boolean'
+      || data.completedGame !== (runLength === 26)) return false;
+    if (!data.wrongAnswerCountByLetter || typeof data.wrongAnswerCountByLetter !== 'object'
+      || Array.isArray(data.wrongAnswerCountByLetter)) return false;
+    const wrongEntries = Object.entries(data.wrongAnswerCountByLetter);
+    if (wrongEntries.some(([letter, count]) => !alphabetLetters.includes(letter)
+      || !Number.isInteger(count) || count <= 0)) return false;
+    if (wrongEntries.reduce((sum, entry) => sum + entry[1], 0) !== data.totalWrongAnswers) return false;
+    if (data.pendingMilestone === null) return true;
+    if (!data.pendingMilestone || typeof data.pendingMilestone !== 'object' || Array.isArray(data.pendingMilestone)) return false;
+    const isMilestone = [5, 10, 15, 20, 26].includes(runLength);
+    const groupSize = runLength === 26 ? 6 : 5;
+    return isMilestone
+      && data.pendingMilestone.startLetter === alphabetLetters[runLength - groupSize]
+      && data.pendingMilestone.endLetter === alphabetLetters[runLength - 1]
+      && data.pendingMilestone.learnedCount === runLength;
+  }
+
+  function validateMathBackup(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data) || data.version !== 1) return false;
+    const validId = (id) => typeof id === 'string' && /^(?:00[1-9]|0[1-9]\d|1\d\d|200)$/.test(id);
+    const orderedUniqueIds = (value) => Array.isArray(value)
+      && value.every(validId)
+      && new Set(value).size === value.length
+      && value.every((id, index) => index === 0 || Number(value[index - 1]) < Number(id));
+    if (!validId(data.currentQuestionId)
+      || !orderedUniqueIds(data.completedQuestionIds)
+      || !orderedUniqueIds(data.correctQuestionIds)
+      || !orderedUniqueIds(data.wrongQuestionIds)
+      || !orderedUniqueIds(data.reviewedWrongIds)
+      || data.correctQuestionIds.some((id) => !data.completedQuestionIds.includes(id))
+      || data.wrongQuestionIds.some((id) => !data.completedQuestionIds.includes(id))
+      || data.reviewedWrongIds.some((id) => !data.wrongQuestionIds.includes(id))) return false;
+    if (!data.attemptsById || typeof data.attemptsById !== 'object' || Array.isArray(data.attemptsById)
+      || Object.keys(data.attemptsById).some((id) => !data.completedQuestionIds.includes(id))) return false;
+    if (data.completedQuestionIds.some((id) => {
+      const attempt = data.attemptsById[id];
+      return !attempt || !Number.isInteger(attempt.attempts) || attempt.attempts < 1
+        || !Number.isInteger(attempt.correctAttempts) || attempt.correctAttempts < 0
+        || attempt.correctAttempts > attempt.attempts || typeof attempt.firstTryCorrect !== 'boolean';
+    })) return false;
+    return Number.isInteger(data.totalStars) && data.totalStars >= 0
+      && Number.isInteger(data.streak) && data.streak >= 0
+      && Array.isArray(data.badges) && data.badges.every((id) => Number.isInteger(id) && id >= 1 && id <= 9)
+      && new Set(data.badges).size === data.badges.length
+      && typeof data.hasTrophy === 'boolean'
+      && typeof data.soundEnabled === 'boolean'
+      && (data.lastPlayedAt === null || typeof data.lastPlayedAt === 'string');
+  }
 
   const CAT_GAME_CATALOG = Object.freeze([
     Object.freeze({
@@ -18,8 +229,8 @@
       href: './games/cat-grid/index.html',
       tutorialHref: './tutorials/cat-grid/index.html',
       storageKey: 'cat-grid-game:v1',
-      cover: './assets/game-covers/cat-grid.svg',
-      levelCount: 100,
+      cover: './assets/game-covers/cat-grid.webp',
+      levelCount: catGridLevelCount,
       offline: true,
       accent: '#ff8e68',
       offlineAssets: Object.freeze([
@@ -50,7 +261,7 @@
         './games/cat-grid/assets/icons/chevron.webp',
         './games/cat-grid/assets/icons/star.webp',
         './games/cat-grid/assets/icons/lock.webp',
-        './assets/game-covers/cat-grid.svg',
+        './assets/game-covers/cat-grid.webp',
       ]),
     }),
     Object.freeze({
@@ -61,7 +272,7 @@
       href: './games/cat-color-connect/index.html',
       tutorialHref: './tutorials/cat-color-connect/index.html',
       storageKey: 'cat-color-connect:v1',
-      cover: './assets/game-covers/cat-color-connect.svg',
+      cover: './assets/game-covers/cat-color-connect.webp',
       levelCount: 100,
       offline: true,
       accent: '#118a83',
@@ -104,7 +315,7 @@
         './games/cat-grid/assets/icons/star.webp',
         './games/cat-grid/assets/icons/close.webp',
         './games/cat-grid/assets/icons/chevron.webp',
-        './assets/game-covers/cat-color-connect.svg',
+        './assets/game-covers/cat-color-connect.webp',
       ]),
     }),
     Object.freeze({
@@ -115,7 +326,7 @@
       href: './games/cat-word-solitaire/index.html',
       tutorialHref: './tutorials/cat-word-solitaire/index.html',
       storageKey: 'cat-word-solitaire:v2',
-      cover: './assets/game-covers/cat-word-solitaire.svg',
+      cover: './assets/game-covers/cat-word-solitaire.webp',
       levelCount: 100,
       offline: true,
       accent: '#dcae56',
@@ -142,7 +353,7 @@
         './games/cat-word-solitaire/js/data/levels-061-080.js',
         './games/cat-word-solitaire/js/data/levels-081-100.js',
         './games/cat-word-solitaire/js/data/levels-index.js',
-        './assets/game-covers/cat-word-solitaire.svg',
+        './assets/game-covers/cat-word-solitaire.webp',
       ]),
     }),
     Object.freeze({
@@ -153,7 +364,7 @@
       href: './games/cat-milk-pipes/index.html',
       tutorialHref: './tutorials/cat-milk-pipes/index.html',
       storageKey: 'cat-milk-pipes:v1',
-      cover: './assets/game-covers/cat-milk-pipes.svg',
+      cover: './assets/game-covers/cat-milk-pipes.webp',
       levelCount: 100,
       offline: true,
       accent: '#4d91a8',
@@ -193,7 +404,7 @@
         './games/cat-grid/assets/icons/replay.webp',
         './games/cat-grid/assets/icons/close.webp',
         './games/cat-grid/assets/icons/lock.webp',
-        './assets/game-covers/cat-milk-pipes.svg',
+        './assets/game-covers/cat-milk-pipes.webp',
       ]),
     }),
     Object.freeze({
@@ -204,7 +415,7 @@
       href: './games/cat-storage-master/index.html',
       tutorialHref: './tutorials/cat-storage-master/index.html',
       storageKey: 'cat-storage-master:v1',
-      cover: './assets/game-covers/cat-storage-master.svg',
+      cover: './assets/game-covers/cat-storage-master.webp',
       levelCount: 100,
       offline: true,
       accent: '#d59059',
@@ -254,7 +465,7 @@
         './games/cat-grid/assets/icons/paw.webp',
         './games/cat-grid/assets/icons/star.webp',
         './games/cat-grid/assets/icons/clock.webp',
-        './assets/game-covers/cat-storage-master.svg',
+        './assets/game-covers/cat-storage-master.webp',
       ]),
     }),
     Object.freeze({
@@ -265,8 +476,8 @@
       href: './games/cat-triple-match/index.html',
       tutorialHref: './tutorials/cat-triple-match/index.html',
       storageKey: 'cat-triple-match:v1',
-      cover: './assets/game-covers/cat-triple-match.svg',
-      levelCount: 100,
+      cover: './assets/game-covers/cat-triple-match.webp',
+      levelCount: tripleConfig.totalLevels,
       offline: true,
       accent: '#bd7441',
       offlineAssets: Object.freeze([
@@ -286,11 +497,8 @@
         './games/cat-triple-match/js/renderer.js',
         './games/cat-triple-match/js/app.js',
         './games/cat-triple-match/js/review.js',
-        './games/cat-triple-match/js/data/levels-001-020.js',
-        './games/cat-triple-match/js/data/levels-021-040.js',
-        './games/cat-triple-match/js/data/levels-041-060.js',
-        './games/cat-triple-match/js/data/levels-061-080.js',
-        './games/cat-triple-match/js/data/levels-081-100.js',
+        './games/cat-triple-match/js/levels-loader.js',
+        ...tripleLevelAssets,
         './games/cat-triple-match/js/data/levels-index.js',
         './games/cat-triple-match/assets/icons/fishbone.webp',
         './games/cat-triple-match/assets/icons/milk.webp',
@@ -319,7 +527,7 @@
         './games/cat-grid/assets/icons/undo.webp',
         './games/cat-grid/assets/icons/replay.webp',
         './games/cat-grid/assets/icons/lock.webp',
-        './assets/game-covers/cat-triple-match.svg',
+        './assets/game-covers/cat-triple-match.webp',
       ]),
     }),
     Object.freeze({
@@ -330,7 +538,7 @@
       href: './games/cat-courier/index.html',
       tutorialHref: './tutorials/cat-courier/index.html',
       storageKey: 'cat-courier:v1',
-      cover: './assets/game-covers/cat-courier.svg',
+      cover: './assets/game-covers/cat-courier.webp',
       levelCount: 100,
       offline: true,
       accent: '#d8893f',
@@ -384,7 +592,128 @@
         './games/cat-courier/assets/icons/map-pin.webp',
         './games/cat-grid/assets/icons/back.webp',
         './games/cat-grid/assets/icons/close.webp',
-        './assets/game-covers/cat-courier.svg',
+        './assets/game-covers/cat-courier.webp',
+      ]),
+    }),
+    Object.freeze({
+      id: 'cat-zhuyin-treasure',
+      title: '貓咪注音尋寶隊',
+      eyebrow: '注音學習 · 單人',
+      description: '挑戰 500 關圖片詞彙，聽名稱並從兩張大字卡找出正確注音',
+      href: './games/cat-zhuyin-treasure/index.html',
+      tutorialHref: './tutorials/cat-zhuyin-treasure/index.html',
+      storageKey: zhuyinConfig.STORAGE_KEY,
+      legacyStorageKeys: Object.freeze([zhuyinConfig.LEGACY_STORAGE_KEY]),
+      validateBackup: validateZhuyinBackup,
+      validateBackupForStorageKey: validateZhuyinBackupForStorageKey,
+      migrateBackupData: migrateZhuyinBackupData,
+      cover: './assets/game-covers/cat-zhuyin-treasure.webp',
+      levelCount: zhuyinConfig.TOTAL_LEVELS,
+      offline: true,
+      accent: '#f4776f',
+      offlineAssets: Object.freeze([
+        './games/cat-zhuyin-treasure/index.html',
+        './games/cat-zhuyin-treasure/styles.css',
+        './games/cat-zhuyin-treasure/js/config.js',
+        './games/cat-zhuyin-treasure/js/data/levels-001-100.js',
+        './games/cat-zhuyin-treasure/js/data/levels-101-200.js',
+        './games/cat-zhuyin-treasure/js/data/levels-201-300.js',
+        './games/cat-zhuyin-treasure/js/data/levels-301-400.js',
+        './games/cat-zhuyin-treasure/js/data/levels-401-500.js',
+        './games/cat-zhuyin-treasure/js/levels.js',
+        './games/cat-zhuyin-treasure/js/core.js',
+        './games/cat-zhuyin-treasure/js/app.js',
+        './games/cat-zhuyin-treasure/tutorial.webm',
+        './games/cat-zhuyin-treasure/assets/mascot/cat-idle.webp',
+        './games/cat-zhuyin-treasure/assets/mascot/cat-happy.webp',
+        './games/cat-zhuyin-treasure/assets/mascot/cat-encourage.webp',
+        ...zhuyinConfig.CAT_STYLES.slice(1).flatMap((style) => Object.values(style.assets)
+          .map((asset) => `./games/cat-zhuyin-treasure/${asset.replace(/^\.\//, '')}`)),
+        './games/cat-zhuyin-treasure/assets/accessories/accessories-sprite.png',
+        './tutorials/cat-zhuyin-treasure/index.html',
+        './assets/tutorials/tutorial.css',
+        './js/tutorial-page.js',
+        './assets/game-covers/cat-zhuyin-treasure.webp',
+        ...zhuyinQuestionAssets,
+      ]),
+    }),
+    Object.freeze({
+      id: 'abc-sound-adventure',
+      title: 'ABC 發音小冒險',
+      eyebrow: '英文字母 · 單人',
+      description: '看圖片、聽單字，找出正確的英文字母',
+      href: './games/abc-sound/index.html',
+      tutorialHref: './tutorials/abc-sound/index.html',
+      storageKey: 'abc-sound-adventure:v1',
+      validateBackup: validateAbcBackup,
+      cover: './assets/game-covers/abc-sound-adventure.webp',
+      levelCount: 26,
+      offline: true,
+      accent: '#f4776f',
+      offlineAssets: Object.freeze([
+        './games/abc-sound/index.html',
+        './games/abc-sound/css/app.css',
+        './games/abc-sound/js/levels.js',
+        './games/abc-sound/js/core.js',
+        './games/abc-sound/js/storage.js',
+        './games/abc-sound/js/speech.js',
+        './games/abc-sound/js/renderer.js',
+        './games/abc-sound/js/app.js',
+        './games/abc-sound/tutorial.webm',
+        './games/cat-zhuyin-treasure/assets/mascot/cat-idle.webp',
+        './games/cat-zhuyin-treasure/assets/mascot/cat-happy.webp',
+        './games/cat-zhuyin-treasure/assets/mascot/cat-encourage.webp',
+        './tutorials/abc-sound/index.html',
+        './assets/tutorials/tutorial.css',
+        './js/tutorial-page.js',
+        './assets/game-covers/abc-sound-adventure.webp',
+        ...abcWordAssets,
+      ]),
+    }),
+    Object.freeze({
+      id: 'math-adventure',
+      title: '一年級數學冒險',
+      eyebrow: '一年級數學 · 單人',
+      description: '跟小兔子老師完成 200 題數數、比較、加減法與整點挑戰',
+      href: './games/math-adventure/index.html',
+      tutorialHref: './tutorials/math-adventure/index.html',
+      storageKey: 'math-adventure:v1',
+      validateBackup: validateMathBackup,
+      cover: './assets/game-covers/math-adventure.webp',
+      levelCount: 200,
+      offline: true,
+      accent: '#199fdf',
+      offlineAssets: Object.freeze([
+        './games/math-adventure/index.html',
+        './games/math-adventure/css/app.css',
+        './games/math-adventure/css/visual-extras.css',
+        './games/math-adventure/js/questions.js',
+        './games/math-adventure/js/core.js',
+        './games/math-adventure/js/storage.js',
+        './games/math-adventure/js/visual.js',
+        './games/math-adventure/js/speech.js',
+        './games/math-adventure/js/app.js',
+        './games/math-adventure/assets/backgrounds/classroom.webp',
+        './games/math-adventure/assets/mascot/bunny-idle.webp',
+        './games/math-adventure/assets/mascot/bunny-happy.webp',
+        './games/math-adventure/assets/mascot/bunny-encourage.webp',
+        './games/math-adventure/assets/icons/star.webp',
+        './games/math-adventure/assets/objects/apple.webp',
+        './games/math-adventure/assets/objects/pencil.webp',
+        './games/math-adventure/assets/objects/ball.webp',
+        './games/math-adventure/assets/objects/cat.webp',
+        './games/math-adventure/assets/objects/dog.webp',
+        './games/math-adventure/assets/objects/blocks.webp',
+        './games/math-adventure/assets/objects/gift.webp',
+        './games/math-adventure/assets/objects/can.webp',
+        './games/math-adventure/assets/objects/sphere.webp',
+        './games/math-adventure/assets/rewards/star-badge.webp',
+        './games/math-adventure/assets/rewards/unit-badge.webp',
+        './games/math-adventure/assets/rewards/trophy.webp',
+        './tutorials/math-adventure/index.html',
+        './assets/tutorials/tutorial.css',
+        './js/tutorial-page.js',
+        './assets/game-covers/math-adventure.webp',
       ]),
     }),
   ]);
@@ -455,6 +784,23 @@
         errors.push(`${label} 的 storageKey 重複`);
       } else {
         storageKeys.add(game.storageKey);
+      }
+
+      if (game.legacyStorageKeys !== undefined) {
+        if (!Array.isArray(game.legacyStorageKeys)) {
+          errors.push(`${label} 的 legacyStorageKeys 必須是陣列`);
+        } else {
+          for (const legacyKey of game.legacyStorageKeys) {
+            if (typeof legacyKey !== 'string'
+              || !/^[a-z0-9-]+:v[1-9]\d*$/.test(legacyKey)
+              || legacyKey === game.storageKey
+              || storageKeys.has(legacyKey)) {
+              errors.push(`${label} 的 legacyStorageKeys 格式無效或重複`);
+            } else {
+              storageKeys.add(legacyKey);
+            }
+          }
+        }
       }
 
       for (const field of ['href', 'tutorialHref', 'cover']) {

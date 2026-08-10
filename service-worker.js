@@ -1,9 +1,14 @@
 'use strict';
 
-importScripts('./js/game-catalog.js');
+importScripts(
+  './js/packs.js',
+  './games/cat-triple-match/js/config.js',
+  './games/cat-zhuyin-treasure/js/config.js',
+  './js/game-catalog.js',
+);
 
 const CACHE_PREFIX = 'game-house';
-const CACHE_VERSION = 'v27';
+const CACHE_VERSION = 'v38';
 const CACHE_NAME = `${CACHE_PREFIX}:${CACHE_VERSION}`;
 const PORTAL_ASSETS = [
   './',
@@ -23,12 +28,19 @@ const GAME_ASSETS = self.CAT_GAME_CATALOG.flatMap(
   (game) => game.offlineAssets,
 );
 const OFFLINE_ASSETS = [...new Set([...PORTAL_ASSETS, ...GAME_ASSETS])];
+const PRECACHE_CHUNK_SIZE = 40;
+
+async function cacheInChunks(cache, assets) {
+  for (let index = 0; index < assets.length; index += PRECACHE_CHUNK_SIZE) {
+    await cache.addAll(assets.slice(index, index + PRECACHE_CHUNK_SIZE));
+  }
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(OFFLINE_ASSETS))
+      .then((cache) => cacheInChunks(cache, OFFLINE_ASSETS))
       .then(() => self.skipWaiting()),
   );
 });
