@@ -133,6 +133,11 @@ async function snapshot(send, selector, screen) {
       documentWidth: document.documentElement.scrollWidth,
       bodyWidth: document.body.scrollWidth,
       visibleScreens,
+      appRootPresent: Boolean(document.querySelector('#app, #courier-app, main.app-shell, .app-shell')),
+      loadedImageCount: [...document.images]
+        .filter((image) => image.complete && image.naturalWidth > 0).length,
+      documentTitle: document.title,
+      currentUrl: location.href,
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
       brokenImages: [...document.images]
         .filter((image) => !image.complete || image.naturalWidth === 0)
@@ -194,13 +199,21 @@ async function run() {
           expression: 'navigator.serviceWorker ? navigator.serviceWorker.ready : Promise.resolve()',
           awaitPromise: true,
         });
+        await client.navigate(`${normalizedOrigin}/`);
+        const controller = await client.send('Runtime.evaluate', {
+          returnByValue: true,
+          expression: 'Boolean(navigator.serviceWorker && navigator.serviceWorker.controller)',
+        });
+        if (!controller.result.value) {
+          throw new Error(`Service Worker did not control ${normalizedOrigin}`);
+        }
         for (const game of GAMES) {
           await client.navigate(`${normalizedOrigin}/games/${game}/index.html`);
           await client.send('Network.emulateNetworkConditions', {
             offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0,
           });
-          await client.send('Page.reload', { ignoreCache: true });
-          await delay(900);
+          await client.navigate(`${normalizedOrigin}/games/${game}/index.html`);
+          await delay(500);
           const result = await snapshot(client.send, null, 'offline-reload');
           offlineResults.push({ origin, viewport: '390x844', game, ...result });
           await client.send('Network.emulateNetworkConditions', {
@@ -222,8 +235,12 @@ async function run() {
     results,
     offlineResults,
   };
-  const failures = [...results, ...offlineResults].filter((result) => result.horizontalOverflow
-    || result.brokenImages.length > 0 || !result.reducedMotion || !result.interactionFound);
+  const failures = results.filter((result) => result.horizontalOverflow
+    || result.brokenImages.length > 0 || !result.reducedMotion || !result.interactionFound
+    || !result.appRootPresent || result.loadedImageCount === 0);
+  failures.push(...offlineResults.filter((result) => result.horizontalOverflow
+    || result.brokenImages.length > 0 || !result.appRootPresent
+    || result.loadedImageCount === 0 || !result.currentUrl.includes(`/games/${result.game}/`)));
   if (outputArgument) {
     const outputPath = path.resolve(outputArgument.slice('--output='.length));
     fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 2)}\n`);
