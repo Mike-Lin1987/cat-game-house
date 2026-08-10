@@ -10,6 +10,14 @@ const GAMES = Object.freeze([
   'cat-grid', 'cat-color-connect', 'cat-milk-pipes',
   'cat-storage-master', 'cat-triple-match', 'cat-courier',
 ]);
+const BOARD_SELECTORS = Object.freeze({
+  'cat-grid': '.game-board',
+  'cat-color-connect': '.connect-board',
+  'cat-milk-pipes': '.pipe-board',
+  'cat-storage-master': '.board',
+  'cat-triple-match': '.tile-board',
+  'cat-courier': '.courier-map',
+});
 const VIEWPORTS = Object.freeze([
   Object.freeze({ width: 320, height: 800 }),
   Object.freeze({ width: 390, height: 844 }),
@@ -52,6 +60,9 @@ function selfCheck() {
   }
   if (Object.values(FLOWS).some((steps) => !steps.some(({ name }) => name === 'game'))) {
     throw new Error('Mobile QA contract must reach a real game screen for every game');
+  }
+  if (Object.keys(BOARD_SELECTORS).length !== GAMES.length) {
+    throw new Error('Mobile QA contract must define the interactive board for every game');
   }
   console.log('Mobile browser QA contract passed: 6 games, 320/390px, home/levels/game, reduced motion.');
 }
@@ -108,7 +119,7 @@ async function connect(endpoint) {
   return { socket, send, navigate, browserErrors };
 }
 
-async function snapshot(send, selector, screen) {
+async function snapshot(send, selector, screen, boardSelector = null) {
   let interactionFound = true;
   if (selector) {
     const interaction = await send('Runtime.evaluate', {
@@ -126,6 +137,8 @@ async function snapshot(send, selector, screen) {
     const visible = (element) => !element.hidden && getComputedStyle(element).display !== 'none';
     const visibleScreens = [...document.querySelectorAll('.screen')]
       .filter(visible).map((element) => element.id || element.className);
+    const board = ${JSON.stringify(boardSelector)}
+      ? document.querySelector(${JSON.stringify(boardSelector)}) : null;
     return {
       screen: ${JSON.stringify(screen)},
       interactionFound: ${JSON.stringify(interactionFound)},
@@ -138,6 +151,7 @@ async function snapshot(send, selector, screen) {
         .filter((image) => image.complete && image.naturalWidth > 0).length,
       documentTitle: document.title,
       currentUrl: location.href,
+      boardTouchAction: board ? getComputedStyle(board).touchAction : null,
       reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
       brokenImages: [...document.images]
         .filter((image) => !image.complete || image.naturalWidth === 0)
@@ -185,7 +199,9 @@ async function run() {
           });
           await delay(700);
           for (const step of FLOWS[game]) {
-            const result = await snapshot(client.send, step.selector, step.name);
+            const result = await snapshot(
+              client.send, step.selector, step.name, BOARD_SELECTORS[game],
+            );
             results.push({ origin, viewport: `${viewport.width}x${viewport.height}`, game, ...result });
           }
         }
@@ -237,7 +253,8 @@ async function run() {
   };
   const failures = results.filter((result) => result.horizontalOverflow
     || result.brokenImages.length > 0 || !result.reducedMotion || !result.interactionFound
-    || !result.appRootPresent || result.loadedImageCount === 0);
+    || !result.appRootPresent || result.loadedImageCount === 0
+    || (result.screen === 'game' && result.boardTouchAction !== 'none'));
   failures.push(...offlineResults.filter((result) => result.horizontalOverflow
     || result.brokenImages.length > 0 || !result.appRootPresent
     || result.loadedImageCount === 0 || !result.currentUrl.includes(`/games/${result.game}/`)));

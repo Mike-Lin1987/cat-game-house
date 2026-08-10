@@ -44,7 +44,7 @@ h1 { margin:.2em 0; font-size:clamp(38px,10vw,62px); text-shadow:0 3px #fff; }
 .pennant{align-self:center;background:#dc8174;color:white;padding:5px 14px 16px;clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%)}
 .cat-peek{font-size:24px;font-weight:900}.plant{font-size:53px;color:#85a65b}
 .board-frame { padding:12px; border-radius:28px; background:linear-gradient(135deg,#d99958,#95552e); border:4px solid #78401f; box-shadow:inset 0 0 0 5px #efc487,0 9px 0 #82502c,0 14px 22px #5633174d; }
-.tile-board { position:relative; width:100%; aspect-ratio:1; border-radius:18px; background:radial-gradient(circle,#a4683f22 1.3px,transparent 1.7px) 0 0/14px 14px,linear-gradient(#ebc48d,#d79d60); overflow:hidden; box-shadow:inset 0 5px 12px #6c3b2180; }
+.tile-board { position:relative; width:100%; aspect-ratio:1; border-radius:18px; background:radial-gradient(circle,#a4683f22 1.3px,transparent 1.7px) 0 0/14px 14px,linear-gradient(#ebc48d,#d79d60); overflow:hidden; box-shadow:inset 0 5px 12px #6c3b2180; touch-action:none; }
 .game-tile { position:absolute; left:var(--x); top:var(--y); width:var(--s); aspect-ratio:1; padding:3px; border:2px solid #88532d; border-radius:17%; background:linear-gradient(145deg,#fffdf6,#eed0a0); box-shadow:calc(var(--layer)*2px) calc(5px + var(--layer)*3px) 0 #8e5733,0 7px 9px #49271355; cursor:pointer; transition:transform .16s,filter .16s; z-index:calc(2 + var(--layer)); }
 .game-tile.exposed:hover{transform:translateY(-4px) scale(1.04)}.game-tile.blocked{filter:saturate(.45) brightness(.7);cursor:not-allowed}
 .game-tile.blocked::after{content:"";position:absolute;inset:4px;border:2px dashed #6a402b88;border-radius:16%}

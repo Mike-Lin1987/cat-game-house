@@ -24,7 +24,8 @@ if ((qa.browserErrors || []).length > 0) errors.push('browser QA 有主控台例
 
 for (const result of qa.results || []) {
   if (!result.interactionFound || !result.appRootPresent || result.loadedImageCount === 0
-      || result.horizontalOverflow || result.brokenImages.length > 0 || !result.reducedMotion) {
+      || result.horizontalOverflow || result.brokenImages.length > 0 || !result.reducedMotion
+      || (result.screen === 'game' && result.boardTouchAction !== 'none')) {
     errors.push(`${result.origin} ${result.viewport} ${result.game}/${result.screen} 不合格`);
   }
 }

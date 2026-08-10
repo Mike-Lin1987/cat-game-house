@@ -16,6 +16,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪方格",
       "currentUrl": "http://127.0.0.1:4173/games/cat-grid/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -34,6 +35,7 @@
       "loadedImageCount": 21,
       "documentTitle": "貓咪方格",
       "currentUrl": "http://127.0.0.1:4173/games/cat-grid/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -54,6 +56,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -74,6 +77,7 @@
       "loadedImageCount": 28,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -94,6 +98,7 @@
       "loadedImageCount": 40,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -114,6 +119,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -134,6 +140,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -154,6 +161,7 @@
       "loadedImageCount": 47,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -174,6 +182,7 @@
       "loadedImageCount": 7,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4173/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -194,6 +203,7 @@
       "loadedImageCount": 32,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4173/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -214,6 +224,7 @@
       "loadedImageCount": 16,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4173/games/cat-storage-master/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -234,6 +245,7 @@
       "loadedImageCount": 17,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4173/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -254,6 +266,7 @@
       "loadedImageCount": 116,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4173/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -274,6 +287,7 @@
       "loadedImageCount": 134,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4173/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -294,6 +308,7 @@
       "loadedImageCount": 6,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4173/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -314,6 +329,7 @@
       "loadedImageCount": 3,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4173/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -334,6 +350,7 @@
       "loadedImageCount": 44,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4173/games/cat-courier/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -352,6 +369,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪方格",
       "currentUrl": "http://127.0.0.1:4173/games/cat-grid/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -370,6 +388,7 @@
       "loadedImageCount": 21,
       "documentTitle": "貓咪方格",
       "currentUrl": "http://127.0.0.1:4173/games/cat-grid/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -390,6 +409,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -410,6 +430,7 @@
       "loadedImageCount": 28,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -430,6 +451,7 @@
       "loadedImageCount": 40,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -450,6 +472,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -470,6 +493,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -490,6 +514,7 @@
       "loadedImageCount": 47,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -510,6 +535,7 @@
       "loadedImageCount": 7,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4173/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -530,6 +556,7 @@
       "loadedImageCount": 32,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4173/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -550,6 +577,7 @@
       "loadedImageCount": 16,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4173/games/cat-storage-master/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -570,6 +598,7 @@
       "loadedImageCount": 17,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4173/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -590,6 +619,7 @@
       "loadedImageCount": 116,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4173/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -610,6 +640,7 @@
       "loadedImageCount": 134,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4173/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -630,6 +661,7 @@
       "loadedImageCount": 6,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4173/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -650,6 +682,7 @@
       "loadedImageCount": 3,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4173/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -670,6 +703,7 @@
       "loadedImageCount": 44,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4173/games/cat-courier/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -688,6 +722,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪方格",
       "currentUrl": "http://127.0.0.1:4174/games/cat-grid/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -706,6 +741,7 @@
       "loadedImageCount": 21,
       "documentTitle": "貓咪方格",
       "currentUrl": "http://127.0.0.1:4174/games/cat-grid/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -726,6 +762,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -746,6 +783,7 @@
       "loadedImageCount": 28,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -766,6 +804,7 @@
       "loadedImageCount": 40,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -786,6 +825,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -806,6 +846,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -826,6 +867,7 @@
       "loadedImageCount": 47,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -846,6 +888,7 @@
       "loadedImageCount": 7,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4174/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -866,6 +909,7 @@
       "loadedImageCount": 32,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4174/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -886,6 +930,7 @@
       "loadedImageCount": 16,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4174/games/cat-storage-master/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -906,6 +951,7 @@
       "loadedImageCount": 17,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4174/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -926,6 +972,7 @@
       "loadedImageCount": 116,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4174/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -946,6 +993,7 @@
       "loadedImageCount": 134,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4174/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -966,6 +1014,7 @@
       "loadedImageCount": 6,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4174/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -986,6 +1035,7 @@
       "loadedImageCount": 3,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4174/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1006,6 +1056,7 @@
       "loadedImageCount": 44,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4174/games/cat-courier/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1024,6 +1075,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪方格",
       "currentUrl": "http://127.0.0.1:4174/games/cat-grid/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1042,6 +1094,7 @@
       "loadedImageCount": 21,
       "documentTitle": "貓咪方格",
       "currentUrl": "http://127.0.0.1:4174/games/cat-grid/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1062,6 +1115,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1082,6 +1136,7 @@
       "loadedImageCount": 28,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1102,6 +1157,7 @@
       "loadedImageCount": 40,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1122,6 +1178,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1142,6 +1199,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1162,6 +1220,7 @@
       "loadedImageCount": 47,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1182,6 +1241,7 @@
       "loadedImageCount": 7,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4174/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1202,6 +1262,7 @@
       "loadedImageCount": 32,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4174/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1222,6 +1283,7 @@
       "loadedImageCount": 16,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4174/games/cat-storage-master/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1242,6 +1304,7 @@
       "loadedImageCount": 17,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4174/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1262,6 +1325,7 @@
       "loadedImageCount": 116,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4174/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1282,6 +1346,7 @@
       "loadedImageCount": 134,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4174/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1302,6 +1367,7 @@
       "loadedImageCount": 6,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4174/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1322,6 +1388,7 @@
       "loadedImageCount": 3,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4174/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1342,6 +1409,7 @@
       "loadedImageCount": 44,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4174/games/cat-courier/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1360,6 +1428,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪方格",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-grid/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1378,6 +1447,7 @@
       "loadedImageCount": 21,
       "documentTitle": "貓咪方格",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-grid/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1398,6 +1468,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1418,6 +1489,7 @@
       "loadedImageCount": 28,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1438,6 +1510,7 @@
       "loadedImageCount": 40,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1458,6 +1531,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1478,6 +1552,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1498,6 +1573,7 @@
       "loadedImageCount": 47,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1518,6 +1594,7 @@
       "loadedImageCount": 7,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1538,6 +1615,7 @@
       "loadedImageCount": 32,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1558,6 +1636,7 @@
       "loadedImageCount": 16,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-storage-master/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1578,6 +1657,7 @@
       "loadedImageCount": 17,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1598,6 +1678,7 @@
       "loadedImageCount": 116,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1618,6 +1699,7 @@
       "loadedImageCount": 134,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1638,6 +1720,7 @@
       "loadedImageCount": 6,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1658,6 +1741,7 @@
       "loadedImageCount": 3,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1678,6 +1762,7 @@
       "loadedImageCount": 44,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-courier/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1696,6 +1781,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪方格",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-grid/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1714,6 +1800,7 @@
       "loadedImageCount": 21,
       "documentTitle": "貓咪方格",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-grid/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1734,6 +1821,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1754,6 +1842,7 @@
       "loadedImageCount": 28,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1774,6 +1863,7 @@
       "loadedImageCount": 40,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-color-connect/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1794,6 +1884,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1814,6 +1905,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1834,6 +1926,7 @@
       "loadedImageCount": 47,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-milk-pipes/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1854,6 +1947,7 @@
       "loadedImageCount": 7,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1874,6 +1968,7 @@
       "loadedImageCount": 32,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1894,6 +1989,7 @@
       "loadedImageCount": 16,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-storage-master/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1914,6 +2010,7 @@
       "loadedImageCount": 17,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1934,6 +2031,7 @@
       "loadedImageCount": 116,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1954,6 +2052,7 @@
       "loadedImageCount": 134,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-triple-match/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1974,6 +2073,7 @@
       "loadedImageCount": 6,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -1994,6 +2094,7 @@
       "loadedImageCount": 3,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2014,6 +2115,7 @@
       "loadedImageCount": 44,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons/games/cat-courier/index.html",
+      "boardTouchAction": "none",
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2034,6 +2136,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪方格",
       "currentUrl": "http://127.0.0.1:4173/games/cat-grid/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2054,6 +2157,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-color-connect/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2074,6 +2178,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4173/games/cat-milk-pipes/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2094,6 +2199,7 @@
       "loadedImageCount": 7,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4173/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2114,6 +2220,7 @@
       "loadedImageCount": 17,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4173/games/cat-triple-match/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2134,6 +2241,7 @@
       "loadedImageCount": 6,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4173/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2152,6 +2260,7 @@
       "loadedImageCount": 43,
       "documentTitle": "貓咪方格",
       "currentUrl": "http://127.0.0.1:4174/games/cat-grid/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2172,6 +2281,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪彩色連線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-color-connect/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2192,6 +2302,7 @@
       "loadedImageCount": 13,
       "documentTitle": "貓咪鮮奶管線",
       "currentUrl": "http://127.0.0.1:4174/games/cat-milk-pipes/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2212,6 +2323,7 @@
       "loadedImageCount": 7,
       "documentTitle": "貓咪收納大師",
       "currentUrl": "http://127.0.0.1:4174/games/cat-storage-master/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2232,6 +2344,7 @@
       "loadedImageCount": 17,
       "documentTitle": "貓咪三層配對",
       "currentUrl": "http://127.0.0.1:4174/games/cat-triple-match/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false
@@ -2252,6 +2365,7 @@
       "loadedImageCount": 6,
       "documentTitle": "貓咪快遞員",
       "currentUrl": "http://127.0.0.1:4174/games/cat-courier/index.html",
+      "boardTouchAction": null,
       "reducedMotion": true,
       "brokenImages": [],
       "horizontalOverflow": false

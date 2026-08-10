@@ -630,6 +630,7 @@ button:disabled {
   position: relative;
   z-index: 3;
   display: grid;
+  touch-action: none;
   width: min(100%, 620px);
   aspect-ratio: 1;
   margin: 0 auto;
