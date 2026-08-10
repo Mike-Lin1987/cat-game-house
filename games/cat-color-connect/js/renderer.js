@@ -38,13 +38,20 @@
           button.classList.add('endpoint');
           button.dataset.pairId = pair.id;
           button.style.setProperty('--pair-dark', color.dark);
+          const endpointIcon = config.endpointIcons[pair.colorIndex % config.endpointIcons.length];
+          const cat = document.createElement('img');
+          cat.className = 'endpoint-cat';
+          cat.src = endpointIcon.src;
+          cat.alt = '';
+          cat.setAttribute('aria-hidden', 'true');
+          cat.draggable = false;
           const symbol = document.createElement('span');
           symbol.className = 'endpoint-symbol';
           symbol.textContent = pair.symbol;
-          button.append(symbol);
+          button.append(cat, symbol);
           button.setAttribute(
             'aria-label',
-            `第 ${row + 1} 列，第 ${column + 1} 欄，${color.name}${pair.symbol}貓咪端點`,
+            `第 ${row + 1} 列，第 ${column + 1} 欄，${color.name}${pair.symbol}${endpointIcon.name}端點`,
           );
         }
         button.addEventListener('pointerdown', handlers.pointerdown);

@@ -8,7 +8,7 @@ importScripts(
 );
 
 const CACHE_PREFIX = 'game-house';
-const CACHE_VERSION = 'v37';
+const CACHE_VERSION = 'v38';
 const CACHE_NAME = `${CACHE_PREFIX}:${CACHE_VERSION}`;
 const PORTAL_ASSETS = [
   './',

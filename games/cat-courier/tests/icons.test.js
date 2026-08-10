@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const Icons = require('../js/icons.js');
 
-test('配送物品、地形與工具都有原創安全 inline SVG', () => {
+test('配送物品、地形與工具都有本機 GPT WebP 圖示', () => {
   const required = [
     'courier', 'milk', 'dried-fish', 'parcel', 'cat-food', 'yarn', 'mouse',
     'cat-grass', 'letter', 'flowers', 'paw-cookie', 'tree', 'crate', 'barrier',
@@ -14,9 +14,11 @@ test('配送物品、地形與工具都有原創安全 inline SVG', () => {
   ];
   for (const name of required) {
     const markup = Icons.get(name);
-    assert.match(markup, /^<svg /, name);
-    assert.match(markup, /aria-label="[^"]+"/, name);
+    assert.match(markup, /^<img /, name);
+    assert.match(markup, new RegExp(`src="\\./assets/icons/${name}\\.webp"`), name);
+    assert.match(markup, /alt="[^"]+"/, name);
     assert.doesNotMatch(markup, /<script|https?:|on\w+=/i, name);
+    assert.ok(fs.existsSync(path.resolve(__dirname, `../assets/icons/${name}.webp`)), name);
   }
   assert.equal(new Set(required.map((name) => Icons.get(name))).size, required.length);
 });
@@ -45,10 +47,8 @@ test('快遞員以灰貓、琥珀眼與深藍橘紋安全帽形成一致識別',
 
   assert.match(Icons.getLabel('courier'), /灰貓/);
   assert.match(Icons.getLabel('courier'), /安全帽/);
-  assert.match(courier, /data-part="helmet"/);
-  assert.match(courier, /#17324d/i);
-  assert.match(courier, /#f47a1f/i);
-  assert.match(courier, /#f6b93b/i);
+  assert.match(courier, /assets\/icons\/courier\.webp/);
+  assert.ok(fs.statSync(path.resolve(__dirname, '../assets/icons/courier.webp')).size > 1000);
   assert.match(cover, /深藍橘紋安全帽/);
   assert.match(cover, /#17324d/i);
   assert.match(cover, /#f47a1f/i);

@@ -12,6 +12,7 @@
   const Core = window.CatConnectCore;
   const Storage = window.CatConnectStorage;
   const Renderer = window.CatConnectRenderer;
+  const SHARED_ICON_BASE = '../cat-grid/assets/icons/';
   const levels = window.CAT_CONNECT_LEVELS || [];
   if (!Config || !Core || !Storage || !Renderer || levels.length === 0) {
     document.body.textContent = '關卡資料載入失敗，請確認所有離線檔案都在同一資料夾。';
@@ -38,6 +39,26 @@
   let openPackId = Config.packs[0].id;
   const chapterByPack = Object.fromEntries(Config.packs.map((pack) => [pack.id, 1]));
   let resetArmed = false;
+
+  function createClayIcon(name, className = 'clay-icon') {
+    const image = document.createElement('img');
+    image.className = className;
+    image.src = `${SHARED_ICON_BASE}${name}.webp`;
+    image.alt = '';
+    image.setAttribute('aria-hidden', 'true');
+    image.draggable = false;
+    return image;
+  }
+
+  function renderStars(container, earned, total = earned) {
+    container.replaceChildren(
+      ...Array.from({ length: total }, (_, index) => {
+        const star = createClayIcon('star', 'clay-star');
+        star.classList.toggle('earned', index < earned);
+        return star;
+      }),
+    );
+  }
 
   function announce(message) {
     liveRegion.textContent = '';
@@ -93,7 +114,7 @@
         const strong = document.createElement('strong');
         strong.textContent = `${pack.rows}×${pack.columns}`;
         const span = document.createElement('span');
-        span.textContent = `${completedCount(pack.id)}/${pack.levelCount} 完成 · ${starCount(pack.id)}★`;
+        span.textContent = `${completedCount(pack.id)}/${pack.levelCount} 完成 · ${starCount(pack.id)} 顆星`;
         article.append(strong, span);
         return article;
       }),
@@ -114,13 +135,17 @@
         : `${pack.rows}×${pack.columns} 第 ${level.ordinal} 關，尚未解鎖`,
     );
     const number = document.createElement('span');
-    number.textContent = unlocked ? level.ordinal : '🔒';
+    if (unlocked) {
+      number.textContent = level.ordinal;
+    } else {
+      number.append(createClayIcon('lock', 'level-lock-icon'));
+    }
     button.append(number);
     if (record) {
       button.classList.add('completed');
       const stars = document.createElement('span');
       stars.className = 'level-stars';
-      stars.textContent = '★'.repeat(record.stars);
+      renderStars(stars, record.stars);
       button.append(stars);
     }
     button.addEventListener('click', () => startLevel(level));
@@ -148,7 +173,7 @@
         (sum, level) => sum + (progress.records[level.id]?.stars || 0),
         0,
       );
-      tab.textContent = `章節 ${index} · ${chapterComplete}/${chapterLevels.length} · ${chapterStars}★`;
+      tab.textContent = `章節 ${index} · ${chapterComplete}/${chapterLevels.length} · ${chapterStars} 顆星`;
       tab.setAttribute('aria-selected', String(index === chapter));
       tab.addEventListener('click', () => {
         chapterByPack[pack.id] = index;
@@ -181,8 +206,8 @@
         const meta = document.createElement('small');
         meta.textContent = `${completedCount(pack.id)}/${pack.levelCount} 完成 · ${starCount(pack.id)}/${pack.levelCount * 3} 星`;
         label.append(title, meta);
-        const icon = document.createElement('span');
-        icon.textContent = openPackId === pack.id ? '−' : '+';
+        const icon = createClayIcon('chevron', 'pack-chevron');
+        icon.classList.toggle('open', openPackId === pack.id);
         toggle.append(label, icon);
         const body = document.createElement('div');
         body.className = 'pack-body';
@@ -471,8 +496,7 @@
     }, Config.packs);
     progress.session = null;
     progress = Storage.save(progress, Config.packs);
-    document.querySelector('[data-completion-stars]').textContent =
-      `${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}`;
+    renderStars(document.querySelector('[data-completion-stars]'), stars, 3);
     document.querySelector('[data-completion-time]').textContent = Core.formatElapsedTime(state.elapsed);
     document.querySelector('[data-completion-moves]').textContent = state.moves;
     document.querySelector('[data-completion-hints]').textContent = state.hintsUsed;

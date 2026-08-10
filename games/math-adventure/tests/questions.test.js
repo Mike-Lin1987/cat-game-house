@@ -4,6 +4,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 const Questions = require('../js/questions.js');
+const QuestionBankValidator = require('../scripts/validate-question-bank.js');
+
+test('題庫產生器驗證忽略跨平台換行但仍偵測內容差異', () => {
+  const lfSource = 'const question = 1;\nconst answer = 2;\n';
+  const crlfSource = lfSource.replace(/\n/g, '\r\n');
+  assert.equal(QuestionBankValidator.sourcesMatch(lfSource, crlfSource), true);
+  assert.equal(QuestionBankValidator.sourcesMatch(lfSource, crlfSource.replace('answer = 2', 'answer = 3')), false);
+});
 
 test('固定題庫完整提供 001～200 共 200 題', () => {
   assert.equal(Questions.QUESTIONS.length, 200);

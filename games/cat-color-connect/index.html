@@ -24,30 +24,19 @@
     <div class="app-shell">
       <header class="topbar">
         <a class="icon-button home-link" href="../../index.html" data-portal-home aria-label="返回遊戲小屋">
-          <svg class="home-cat-icon" viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M13 24 10 7l14 9a30 30 0 0 1 16 0l14-9-3 17c5 5 8 11 8 18 0 12-12 19-27 19S5 54 5 42c0-7 3-13 8-18Z" fill="#45322d"/>
-            <path d="m14 12 9 7-8 5Zm36 0-9 7 8 5Z" fill="#f69a88"/>
-            <path d="M32 18c8 0 15 3 19 8v17c0 9-9 14-19 14S13 52 13 43V26c4-5 11-8 19-8Z" fill="#fff8ee"/>
-            <path d="M13 26c4-5 11-8 19-8v19c-8 1-14-2-19-7Z" fill="#45322d"/>
-            <ellipse cx="24" cy="37" rx="3.5" ry="4.5" fill="#2e2421"/>
-            <ellipse cx="41" cy="37" rx="3.5" ry="4.5" fill="#2e2421"/>
-            <circle cx="25" cy="35.5" r="1" fill="#fff"/>
-            <circle cx="42" cy="35.5" r="1" fill="#fff"/>
-            <path d="m32 42-3 2 3 2 3-2Z" fill="#ef7d79"/>
-            <path d="M32 46c-2 3-5 3-7 1m7-1c2 3 5 3 7 1M22 44 8 41m14 7L7 49m35-5 14-3m-14 7 15 1" fill="none" stroke="#7c5048" stroke-linecap="round" stroke-width="1.5"/>
-          </svg>
+          <img class="home-cat-icon" src="../cat-grid/assets/icons/cat-tricolor.webp" alt="" aria-hidden="true" draggable="false">
         </a>
         <div class="brand">
-          <span class="brand-cat" aria-hidden="true">🐱</span>
+          <span class="brand-cat" aria-hidden="true"><img src="../cat-grid/assets/icons/cat-tricolor.webp" alt="" draggable="false"></span>
           <span><strong>貓咪彩色連線</strong><small>把每一格都變成彩色小路</small></span>
         </div>
-        <button class="icon-button" type="button" data-action="settings" aria-label="開啟設定">⚙</button>
+        <button class="icon-button" type="button" data-action="settings" aria-label="開啟設定"><img class="clay-icon" src="../cat-grid/assets/icons/gear.webp" alt="" aria-hidden="true" draggable="false"></button>
       </header>
 
       <main>
         <section class="screen home-screen" data-screen="home">
           <div class="hero-card">
-            <div class="hero-art" aria-hidden="true"><span>🐱</span><i></i><span>🐱</span></div>
+            <div class="hero-art" aria-hidden="true"><img src="../cat-grid/assets/icons/cat-tricolor.webp" alt=""><i></i><img src="./assets/icons/tuxedo.webp" alt=""></div>
             <p class="eyebrow">100 個彩色謎題</p>
             <h1>一起把貓咪<br>牽到好朋友身邊</h1>
             <p>連接相同符號的貓咪，路線不能交叉，並且要填滿每一格。</p>
@@ -66,7 +55,7 @@
 
         <section class="screen levels-screen" data-screen="levels" hidden>
           <div class="section-heading">
-            <button class="icon-button" type="button" data-action="home" aria-label="返回首頁">←</button>
+            <button class="icon-button" type="button" data-action="home" aria-label="返回首頁"><img class="clay-icon" src="../cat-grid/assets/icons/back.webp" alt="" aria-hidden="true" draggable="false"></button>
             <div><p class="eyebrow">挑戰地圖</p><h1>選擇關卡</h1></div>
           </div>
           <div class="pack-list" data-pack-list></div>
@@ -74,9 +63,9 @@
 
         <section class="screen game-screen" data-screen="game" hidden>
           <div class="game-heading">
-            <button class="icon-button" type="button" data-action="levels" aria-label="返回選關">←</button>
+            <button class="icon-button" type="button" data-action="levels" aria-label="返回選關"><img class="clay-icon" src="../cat-grid/assets/icons/back.webp" alt="" aria-hidden="true" draggable="false"></button>
             <div><p data-level-pack>6×6</p><h1 data-level-title>第 1 關</h1></div>
-            <button class="icon-button" type="button" data-action="restart" aria-label="重新開始">↻</button>
+            <button class="icon-button" type="button" data-action="restart" aria-label="重新開始"><img class="clay-icon" src="../cat-grid/assets/icons/replay.webp" alt="" aria-hidden="true" draggable="false"></button>
           </div>
           <div class="game-stats" aria-label="本局統計">
             <span>時間 <strong data-time>00:00</strong></span>
@@ -87,9 +76,9 @@
             <div class="connect-board" data-board aria-label="彩色連線棋盤"></div>
           </div>
           <div class="game-actions">
-            <button type="button" data-action="undo">↶<span>復原</span></button>
-            <button type="button" data-action="clear">⌫<span>清線</span></button>
-            <button type="button" data-action="hint">💡<span>提示</span></button>
+            <button type="button" data-action="undo"><img class="clay-icon" src="../cat-grid/assets/icons/undo.webp" alt="" aria-hidden="true" draggable="false"><span>復原</span></button>
+            <button type="button" data-action="clear"><img class="clay-icon" src="./assets/icons/eraser.webp" alt="" aria-hidden="true" draggable="false"><span>清線</span></button>
+            <button type="button" data-action="hint"><img class="clay-icon" src="../cat-grid/assets/icons/fish.webp" alt="" aria-hidden="true" draggable="false"><span>提示</span></button>
           </div>
           <details class="rules">
             <summary>玩法說明</summary>
@@ -101,7 +90,7 @@
 
     <dialog class="modal" data-settings-dialog>
       <form method="dialog">
-        <button class="dialog-close" value="close" aria-label="關閉設定">×</button>
+        <button class="dialog-close" value="close" aria-label="關閉設定"><img class="clay-icon" src="../cat-grid/assets/icons/close.webp" alt="" aria-hidden="true" draggable="false"></button>
         <p class="eyebrow">遊戲偏好</p>
         <h2>設定</h2>
         <label class="setting-row"><span>動畫效果</span><input type="checkbox" data-setting="animations"></label>
@@ -113,10 +102,10 @@
 
     <dialog class="modal completion-modal" data-completion-dialog>
       <div>
-        <div class="completion-cat" aria-hidden="true">😸</div>
+        <div class="completion-cat" aria-hidden="true"><img src="../cat-grid/assets/icons/cat-tricolor.webp" alt=""></div>
         <p class="eyebrow">路線全部接通</p>
         <h2>太厲害了！</h2>
-        <div class="stars" data-completion-stars>★★★</div>
+        <div class="stars" data-completion-stars></div>
         <dl>
           <div><dt>時間</dt><dd data-completion-time>00:00</dd></div>
           <div><dt>操作</dt><dd data-completion-moves>0</dd></div>

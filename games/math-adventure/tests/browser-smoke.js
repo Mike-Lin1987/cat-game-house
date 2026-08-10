@@ -21,11 +21,13 @@ function loadPlaywright() {
 }
 
 const { chromium } = loadPlaywright();
+let server;
+let browser;
 
 (async () => {
   const root = process.env.MATH_SMOKE_ROOT || path.resolve(__dirname, '../../../dist/client');
   const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-  const server = http.createServer((request, response) => {
+  server = http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     const filename = path.resolve(root, relative);
@@ -35,11 +37,18 @@ const { chromium } = loadPlaywright();
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({ headless: true });
+  const launchOptions = { headless: true };
+  if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE) launchOptions.executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
+  else if (process.platform === 'win32') launchOptions.channel = 'chrome';
+  browser = await chromium.launch(launchOptions);
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.setDefaultTimeout(20_000);
   const consoleErrors = [];
-  page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+  page.on('console', (message) => {
+    if (message.type() !== 'error') return;
+    const location = message.location();
+    consoleErrors.push(location.url ? `${message.text()} (${location.url})` : message.text());
+  });
   process.stdout.write('browser smoke: mobile gameplay\n');
   await page.goto(`${baseUrl}/games/math-adventure/index.html`, { waitUntil: 'domcontentloaded' });
   assert.match(await page.locator('h1').innerText(), /一年級數學冒險/);
@@ -60,12 +69,14 @@ const { chromium } = loadPlaywright();
   await page.getByRole('button', { name: /選擇單元/ }).first().click();
   assert.equal(await page.locator('[data-action="start-unit"]').count(), 9);
   await page.getByRole('button', { name: /練習單元 2/ }).click();
+  await page.locator('.measurement-bars--same-start').waitFor({ state: 'visible' });
   assert.equal(await page.locator('.measurement-bars--same-start').count(), 1);
   const lineStarts = await page.locator('.measurement-bars--same-start span').evaluateAll((items) => items.map((item) => Math.round(item.getBoundingClientRect().left)));
   assert.equal(new Set(lineStarts).size, 1);
   await page.getByRole('button', { name: /回首頁/ }).click();
   await page.getByRole('button', { name: /選擇單元/ }).first().click();
   await page.getByRole('button', { name: /練習單元 9/ }).click();
+  await page.locator('svg.clock').waitFor({ state: 'visible' });
   assert.equal(await page.locator('svg.clock').count(), 1);
   await page.keyboard.press('1');
   assert.equal(await page.locator('.feedback').count(), 1);
@@ -102,6 +113,7 @@ const { chromium } = loadPlaywright();
   await page.getByRole('button', { name: /開始冒險/ }).click();
   assert.match(await page.locator('.game-hud strong').innerText(), /第 101 \/ 200 題/);
   await new Promise((resolve) => server.close(resolve));
+  server = null;
   process.stdout.write('browser smoke: server stopped, offline reload\n');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /開始冒險/ }).click();
@@ -111,5 +123,11 @@ const { chromium } = loadPlaywright();
   assert.equal(await page.locator('.feedback').count(), 1);
   assert.deepEqual(consoleErrors, []);
   await browser.close();
+  browser = null;
   process.stdout.write('browser smoke passed: Sites build, portal, mobile/desktop, answer, keyboard, clock unit, reload resume, SW-controlled offline question 101, no overflow\n');
-})().catch((error) => { console.error(error); process.exitCode = 1; });
+})().catch(async (error) => {
+  console.error(error);
+  if (browser) await browser.close().catch(() => {});
+  if (server && server.listening) await new Promise((resolve) => server.close(resolve));
+  process.exitCode = 1;
+});

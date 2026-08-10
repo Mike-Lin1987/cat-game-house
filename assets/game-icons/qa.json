@@ -1,0 +1,1723 @@
+{
+  "version": 1,
+  "generatedBy": "scripts/audit-game-icons.py",
+  "records": [
+    {
+      "gameId": "cat-grid",
+      "iconId": "cat-tricolor",
+      "sha256": "4d465d3c3fb0e89953814b06d5ea88a57281a4947d83b2509c60488ad6700846",
+      "width": 512,
+      "height": 512,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.547256,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "cat-orange",
+      "sha256": "a7c44b42ab001e68164869a908c23ee4f2e2e4185ed20eb6d928179183f1f1cf",
+      "width": 512,
+      "height": 512,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.554604,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "cat-gray",
+      "sha256": "a47fdfd3361ae7d7af9fd442977e5032ca46657cab509843f815a28c9ab1f243",
+      "width": 512,
+      "height": 512,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.54549,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "paw",
+      "sha256": "017c364f60e15d5adf783313587f60d5f99eba4c2fbe12b0344cdf5b457e7dac",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.489853,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "fish",
+      "sha256": "2a9f5d60f4da701530394c12d7faa8b949b732b434d92e9b26347a543943708c",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.232452,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "yarn",
+      "sha256": "a32c172a2e35937a5146a504f279bd19360f507e111c859fed97a2f0a66b7a63",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.535736,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "undo",
+      "sha256": "47ed38a48ec9e2c6238133b480489c20701bf0d4e1f29f3f1bd7b45dc572de86",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.365601,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "replay",
+      "sha256": "e21e6ec2b8cd97b7036ea91bf57874a635ead21c41c8e976531c742c3dc98d43",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.395462,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "grid",
+      "sha256": "7421abe33a34596fede1a9d5cdb92372250ab09bcebc912cda47e94fcb885a84",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.698853,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "gear",
+      "sha256": "18352e9126752fb044ce727071ea62cb027da36b78a20b1852b67ff359f0dee2",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.450394,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "back",
+      "sha256": "5d6e09a263e8ecc39120cee60fc3363820093849721e001e2f07b7fcc47fd81a",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.379059,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "clock",
+      "sha256": "51e65f6d1107fea63b9bb7dddb109a4407e7b2d300bfff96d96a4d9813060b05",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.559219,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "book",
+      "sha256": "127d7817289cb320d4741e05016e61187d3082cef0568016cb4dc9a2b8c5b314",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.505875,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "close",
+      "sha256": "d32e8742bb442791e6d513091c54bf9d90fed7264bbfccaceef8873daf09f5e7",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.468094,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "chevron",
+      "sha256": "ba30fe8c2a2b2a0365287817bab2ca48d64aa1f1e40aff19dea173f72d60dbe5",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.256088,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "star",
+      "sha256": "a177fd84149628d51424b76b1aa090256e4f6ff8e48b802220670e361fcf7998",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.437164,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-grid",
+      "iconId": "lock",
+      "sha256": "3431b6bf31688487ada61d6f4e490995bc4ab63caa6f788d7b4624627a78d8e0",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.412918,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "endpoint-0",
+      "sha256": "4d465d3c3fb0e89953814b06d5ea88a57281a4947d83b2509c60488ad6700846",
+      "width": 512,
+      "height": 512,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.547256,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "endpoint-1",
+      "sha256": "a7c44b42ab001e68164869a908c23ee4f2e2e4185ed20eb6d928179183f1f1cf",
+      "width": 512,
+      "height": 512,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.554604,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "endpoint-2",
+      "sha256": "a47fdfd3361ae7d7af9fd442977e5032ca46657cab509843f815a28c9ab1f243",
+      "width": 512,
+      "height": 512,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.54549,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "endpoint-3",
+      "sha256": "328ca147d70f52a287f528d4167766a1115965638fec2a5b77599494885d7902",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.538193,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "endpoint-4",
+      "sha256": "439c9ac538dedd945b9e44e19be2f95cce3526dea046c39739a23b31d8acdf09",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.533569,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "endpoint-5",
+      "sha256": "dcafc4b40d946c3ca5655c25f3e59b99a1c4aa6349ab31a0c2f3bf8fde8020df",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.54451,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "endpoint-6",
+      "sha256": "1e8d01f73da1840010eba16fa99f293ed6071a829ab4df9e49a3c89c45c5f975",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.535034,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "endpoint-7",
+      "sha256": "4183340d2655b55982a8d3381680f558f70b83a4af3848cae94dfc1b0c5d57e2",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.5354,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "endpoint-8",
+      "sha256": "49399966c6e80a383a67e467e2c2aa3a8297b62021d987e47ba9eecca2beaa7b",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.490143,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "endpoint-9",
+      "sha256": "c5cb53e408345f1124df14ac46958566df2e3adf55a0adbb4d092991cc6dfa71",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.550385,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "ui-back",
+      "sha256": "5d6e09a263e8ecc39120cee60fc3363820093849721e001e2f07b7fcc47fd81a",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.379059,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "ui-gear",
+      "sha256": "18352e9126752fb044ce727071ea62cb027da36b78a20b1852b67ff359f0dee2",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.450394,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "ui-replay",
+      "sha256": "e21e6ec2b8cd97b7036ea91bf57874a635ead21c41c8e976531c742c3dc98d43",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.395462,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "ui-undo",
+      "sha256": "47ed38a48ec9e2c6238133b480489c20701bf0d4e1f29f3f1bd7b45dc572de86",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.365601,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "ui-clear",
+      "sha256": "9bf5d7a3b1071515364d961d9e3922b0d2681709ed6a1720a8f5e713b5590233",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.416885,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "ui-hint",
+      "sha256": "2a9f5d60f4da701530394c12d7faa8b949b732b434d92e9b26347a543943708c",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.232452,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "ui-lock",
+      "sha256": "3431b6bf31688487ada61d6f4e490995bc4ab63caa6f788d7b4624627a78d8e0",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.412918,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "ui-star",
+      "sha256": "a177fd84149628d51424b76b1aa090256e4f6ff8e48b802220670e361fcf7998",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.437164,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "ui-close",
+      "sha256": "d32e8742bb442791e6d513091c54bf9d90fed7264bbfccaceef8873daf09f5e7",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.468094,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-color-connect",
+      "iconId": "ui-chevron",
+      "sha256": "ba30fe8c2a2b2a0365287817bab2ca48d64aa1f1e40aff19dea173f72d60dbe5",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.256088,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-milk-pipes",
+      "iconId": "milk-source",
+      "sha256": "a72b5ea29fe75c4be998f431a9b1e25a6e307b23b6e55ffb07580c57a1884933",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.368973,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-milk-pipes",
+      "iconId": "bowl-tricolor",
+      "sha256": "d0d46a6db04217b9ba916e1a3bd3ac0cc2e8f1771eaaf8ceb54ad5b92d0ab716",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.552124,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-milk-pipes",
+      "iconId": "bowl-orange",
+      "sha256": "53d6eacf7439fc462b6e105f9c4f5f7ef177e23aa6eb0a499e28f257e7df683a",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.502609,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-milk-pipes",
+      "iconId": "bowl-gray",
+      "sha256": "ec71fdd74a8c0a00bee5f36e889cfe17cc1250cbc8dc4d2bb3d0be70e458e2a7",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.475922,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-milk-pipes",
+      "iconId": "bowl-siamese",
+      "sha256": "df56a62fb8db776ce78b558cf0ee5ba0792caa39a5acafa442391880b27b4911",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.514908,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-milk-pipes",
+      "iconId": "zoom",
+      "sha256": "8bbbb0fc7c09bfcea694bd3e4fd7ca17ceb805e1b53500d86ac493c89e8e4151",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.475037,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "dried-fish",
+      "sha256": "80243659bbdf4c637126680525bea2e9a5f13fbcda2aa703e5857690c1f9aef6",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.347931,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "cat-can",
+      "sha256": "e386c45e18552d9baae0138ecddd17c47ef6e8e7a8af4de8d8485b5b67ab7cf5",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.578033,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "yarn",
+      "sha256": "0ba34dcd3cfb53ab89f99f175ce5d5f27a252eef2a139150788ec078262b388f",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.564728,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "milk",
+      "sha256": "ab74311129b42da5eacbe1b85302d4b6cd41f8f7dd92ac53844fc8457d0da960",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.450317,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "paw-cookie",
+      "sha256": "6f34073c8a9f0c29f7ae4a80ce4ec6c0738aa13462096961933c35466a0ded00",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.546051,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "scratcher",
+      "sha256": "3920e9fdc8a30784dc9105d36a2de2122daf27ee931bd6a729ed8c72b7b7d13c",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.334412,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "sleep-mat",
+      "sha256": "e5c94cf23008f36c9722193e7cd7e8f64b6fd0cf17824d66245eb244f3f4182f",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.483597,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "fish-toy",
+      "sha256": "af7e83d4c0ea189fa8244f2a093c04f5c1baf2b1af321140b9c5e2e026d17e0c",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.337738,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "cardboard",
+      "sha256": "328cf31dd4257505e1e062d29fe7514edc14084cac8cbb87a602d815df74e5cf",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.451874,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "grass-mat",
+      "sha256": "3759cde93f57134ee9bfb921284ef2b9558c9110bca240dc0aeeb1e96cf376e0",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.46225,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "teaser",
+      "sha256": "7d699ff9a6184b53c1c8584781d30fabcee2de8599a90e3dbe3eaa5e23c4fadc",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.260086,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "cat-pillow",
+      "sha256": "2be3f4207bc67f49cdbef8f3826067416eb591a62d054715277e9c063ba3b21a",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.507019,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "rotate",
+      "sha256": "6045f5527ec8676946cfc5b0e2b47d0c2c74cf65dd72a01e1f7aeeb82940de43",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.373093,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "flip",
+      "sha256": "a87808c13bff1b705ac4800d59bb41e1d5d180a80b29f4d363a97d2ae6a590a8",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.384003,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "zoom",
+      "sha256": "982a33d2e5bb43c4881068abcf09c88d62e08809040b2dbadab919192ecc2a9f",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.340958,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
+      "iconId": "mascot",
+      "sha256": "993c212a17e96cfdbfb121771568831c4c2838ce824c47fed8ac2ca83b59aa69",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.572144,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "fishbone",
+      "sha256": "d0c3f188d4f0654787620fb55d7863fc3db309316712765d5af9dcc6212c1262",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.607529,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "milk",
+      "sha256": "7211906ef4b606b44d89988ee0e2bac4637d2f7e607628bcddf373cf3b283dee",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.411316,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "yarn",
+      "sha256": "3b107a1982079eb6fccd08bd65a8af3f415877b7136d4fde018ed14fb7a81f36",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.444107,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "can",
+      "sha256": "9f8ff22a9654143b1f9723c67a046eccce56e1288a601999039dad5e28cfe8da",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.521469,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "paw",
+      "sha256": "a79a9adcf2c793c9a782392364923065a179e7a68245b45ed4010a06cf484cbe",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.390106,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "box",
+      "sha256": "f7527ba411e7490e77c838f533a0dc666af87833970991b77ce9e06aa164e5ee",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.382248,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "mouse",
+      "sha256": "d94d6a957731accafb194b4ada372a1f4fc69100a8a6453d235ce33b564820a2",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.509354,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "bell",
+      "sha256": "af8b77463c6240e7001449ebd206837a8d46bf2a69020c0d061a9acd6102549d",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.394333,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "fish",
+      "sha256": "83c051675e07fb5d0c7d247c5c38874e08442b53756c218c8129b26f7d28365f",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.527359,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "scratcher",
+      "sha256": "a87b15a5edcc4b780fd4a4c7e59b9cf2799f1eef9c47a39dbe265c75882e292f",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.424469,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "cushion",
+      "sha256": "f0a9b0b82ded7a74548a74a1f0274883e8ee10851646501f681ba9ce0c3084bf",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.378372,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "blue-cushion",
+      "sha256": "badf61046d44bab2dd12faf0c3e4dfbdb0b7d127895b4d2a88a980ae98449b1c",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.447311,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "salmon",
+      "sha256": "1aef3c7f434b6dcccdb40ab0f20fd760e2e1c7756785bc60559e3a89d95a960f",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.538528,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "grass",
+      "sha256": "2d39976ce1f0b22576f8ab381ada4aeb372870d875a5bf9c660498dc99293410",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.489319,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "bowl",
+      "sha256": "e1b6072f25fc4ec099a9235294f5bb1929d6b4fda5b66ce26478baa7c797bdb8",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.55278,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "feather",
+      "sha256": "23d5e2c12ba44924bbdda15ab782ab9897e1ccf27e46e7b02a07b762606239db",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.572693,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-triple-match",
+      "iconId": "shuffle",
+      "sha256": "66308fa933a7bb45d0f74600fd9c1f489bab54982b857ba9e4cfee9df135e315",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.332367,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "courier",
+      "sha256": "814525ecefab8c85dcd1712a06fae6027057aa977ffaca6db037f5b50125b56e",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.470657,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "milk",
+      "sha256": "c704b7381e12e9f0e92ede76436d149bda08bb19cc422e9d19d7f4e0bd0eedf5",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.328171,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "dried-fish",
+      "sha256": "7d73939da792112eeb850a6fcdbefc31fe0fe2b18ecd57bc045e8952c1b8a9f6",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.344055,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "parcel",
+      "sha256": "4da5ce88bf9d7a08682abf9f5a4ab47cf006f5d14e78fbf6aa042bda8be0e541",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.45903,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "cat-food",
+      "sha256": "0f351399a59f7a16a34e8560900492c10e883ba8d0f4c9e8c938b617bccbdd88",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.405151,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "yarn",
+      "sha256": "0b8be0d24f6f0ac0d4563d7761b7e3fa5814a310c677ea4512b0c22983798974",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.349655,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "mouse",
+      "sha256": "2804c9786b1926697fb50889bcb3a1f248901f3af1696fc4aa5688d5f13c9529",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.300934,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "cat-grass",
+      "sha256": "0080b8120d51cf128280e9a876599532ad4e83066f7e76e8c276d2a4b7090f30",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.251755,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "letter",
+      "sha256": "840fb0ad379669f9adf424d730ba66b660b61a32fb164c13ce577918dc1a7ca7",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.376434,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "flowers",
+      "sha256": "457ff6c1a3e02104d6d22bbe020293966570ca7ba73cda7395800c04515c0621",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.376892,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "paw-cookie",
+      "sha256": "4cbd0c93c51602541d41a76412e168cd81ca0abbe1b41f93fecc9d9dab8228d7",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.37767,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "tree",
+      "sha256": "68dcaad9f163355025e675bfff64f5fe440d712c93a0c146a10db2c7d70a9457",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.361298,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "crate",
+      "sha256": "4530d58877e97e70d4c2d2e366c4e1263fcafdfa4193402a29f121474b62b254",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.502289,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "barrier",
+      "sha256": "f89c8978d06890bf644bfc17624ddc3d6d8f0570d17604edc41a6c8eb2b3f599",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.35762,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "fence",
+      "sha256": "21bdac1539f989c6212648bfe78bb24d168dc867de5cecd9309f7cc7537d02ce",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.3134,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "water",
+      "sha256": "a8cbec4430b137c2e0648db9157b4bd665463ab21f905ab5213b00412a766e2f",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.374527,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "bridge",
+      "sha256": "776d7a545f65f7abe7d8ebd3f7a48738f6db3681632a971d09c31ce9ab080597",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.317993,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "hint",
+      "sha256": "5ff3e8a8600d79690f2f2d5875745d02ea39e18b8886ba817e0f9512051e0a9e",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.225082,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "eraser",
+      "sha256": "20e762552675b2a19fc8467b69c4b41b52c5822411ff9ce2acf6cb006e6a7b9f",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.277191,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "restart",
+      "sha256": "a85cb063e3dbdc7688bf1796bee05e8b78351ffaaf1ac5b1a9ab2308bf0796cd",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.213699,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "depart",
+      "sha256": "c6f66dc9c6cdc29e14bb72c9eeb74c59e10b4635f9dc245fc853e27e88959bdc",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.441223,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "settings",
+      "sha256": "3b90422342802c740c749fbc5226b480607782fb0a2deae3c6c80b6ec1a70840",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.282608,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "star",
+      "sha256": "fc059f08faf24e2bba393ce84212bbcd2cee06cb93a715eb43fe52d5599d317a",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.28981,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "fuel",
+      "sha256": "e1af16d89a508bcaeb700376efb0a6649f3736ddb34b3048a27bb54dc7187a04",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.361084,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-courier",
+      "iconId": "map-pin",
+      "sha256": "a77eb11bc8d15c54c74921317a8e9c6b04095072622a009aa6eddae15300eced",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.295532,
+      "keyFringePixels": 0
+    }
+  ]
+}

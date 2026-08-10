@@ -71,11 +71,13 @@ test('響應式棋盤保留 CSS Grid、320px 與 reduced motion', () => {
   assert.match(styles, /body\s*\{[^}]*overflow-x:\s*hidden/s);
 });
 
-test('鮮奶槽與貓咪碗使用可縮放的原創 SVG 圖示', () => {
+test('鮮奶槽與貓咪碗使用可縮放的本機 GPT WebP 圖示', () => {
   const renderer = read('js/renderer.js');
   assert.match(renderer, /class="role-icon source-icon"/);
   assert.match(renderer, /class="role-icon bowl-icon\b/);
-  assert.match(renderer, /class="cat-whiskers"/);
+  assert.match(renderer, /milk-source\.webp/);
+  assert.match(renderer, /bowl-tricolor/);
+  assert.match(renderer, /bowl-siamese/);
   assert.doesNotMatch(renderer, /role-icon source"[^>]*>奶</);
 });
 

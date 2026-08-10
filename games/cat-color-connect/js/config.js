@@ -29,6 +29,18 @@
       Object.freeze({ name: '夜空藍', value: '#4455a8', dark: '#2c376f' }),
     ]),
     symbols: Object.freeze(['●', '★', '◆', '☾', '♥', '◈', '♟', '✿', '♣', '▲']),
+    endpointIcons: Object.freeze([
+      Object.freeze({ name: '三花貓', src: '../cat-grid/assets/icons/cat-tricolor.webp' }),
+      Object.freeze({ name: '橘色虎斑貓', src: '../cat-grid/assets/icons/cat-orange.webp' }),
+      Object.freeze({ name: '灰色虎斑貓', src: '../cat-grid/assets/icons/cat-gray.webp' }),
+      Object.freeze({ name: '燕尾服貓', src: './assets/icons/tuxedo.webp' }),
+      Object.freeze({ name: '暹羅貓', src: './assets/icons/siamese.webp' }),
+      Object.freeze({ name: '棕色虎斑貓', src: './assets/icons/brown-tabby.webp' }),
+      Object.freeze({ name: '白黑耳貓', src: './assets/icons/white-black.webp' }),
+      Object.freeze({ name: '玳瑁貓', src: './assets/icons/tortoiseshell.webp' }),
+      Object.freeze({ name: '米色摺耳貓', src: './assets/icons/fold.webp' }),
+      Object.freeze({ name: '藍灰貓', src: './assets/icons/blue-gray.webp' }),
+    ]),
     packs: Object.freeze([
       Object.freeze({
         id: '6x6',

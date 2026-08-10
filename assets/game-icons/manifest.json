@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "style": {
+    "id": "soft-3d-clay-family",
+    "label": "柔和 3D 黏土玩具",
+    "provider": "GPT Image built-in",
+    "chromaKey": "#00ff00"
+  },
+  "games": [
+    {
+      "id": "cat-grid",
+      "label": "貓咪方格",
+      "icons": [
+        { "id": "cat-tricolor", "label": "招牌三花貓", "role": "mascot", "width": 512, "height": 512, "path": "games/cat-grid/assets/icons/cat-tricolor.webp", "promptId": "cat-grid-cat-tricolor" },
+        { "id": "cat-orange", "label": "橘色虎斑貓", "role": "mascot", "width": 512, "height": 512, "path": "games/cat-grid/assets/icons/cat-orange.webp", "promptId": "cat-grid-cat-orange" },
+        { "id": "cat-gray", "label": "灰色虎斑貓", "role": "mascot", "width": 512, "height": 512, "path": "games/cat-grid/assets/icons/cat-gray.webp", "promptId": "cat-grid-cat-gray" },
+        { "id": "paw", "label": "貓掌", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/paw.webp", "promptId": "cat-grid-paw" },
+        { "id": "fish", "label": "魚骨提示", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/fish.webp", "promptId": "cat-grid-fish" },
+        { "id": "yarn", "label": "毛線球", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/yarn.webp", "promptId": "cat-grid-yarn" },
+        { "id": "undo", "label": "復原", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/undo.webp", "promptId": "cat-grid-undo" },
+        { "id": "replay", "label": "重新開始", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/replay.webp", "promptId": "cat-grid-replay" },
+        { "id": "grid", "label": "關卡格", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/grid.webp", "promptId": "cat-grid-grid" },
+        { "id": "gear", "label": "設定", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/gear.webp", "promptId": "cat-grid-gear" },
+        { "id": "back", "label": "返回", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/back.webp", "promptId": "cat-grid-back" },
+        { "id": "clock", "label": "計時", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/clock.webp", "promptId": "cat-grid-clock" },
+        { "id": "book", "label": "遊戲規則", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/book.webp", "promptId": "cat-grid-book" },
+        { "id": "close", "label": "關閉", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/close.webp", "promptId": "cat-grid-close" },
+        { "id": "chevron", "label": "展開收合", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/chevron.webp", "promptId": "cat-grid-chevron" },
+        { "id": "star", "label": "星星", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/star.webp", "promptId": "cat-grid-star" },
+        { "id": "lock", "label": "鎖定", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/lock.webp", "promptId": "cat-grid-lock" }
+      ]
+    },
+    {
+      "id": "cat-color-connect",
+      "label": "貓咪彩色連線",
+      "icons": [
+        { "id": "endpoint-0", "label": "三花貓端點", "role": "gameplay", "width": 512, "height": 512, "path": "games/cat-grid/assets/icons/cat-tricolor.webp", "promptId": "cat-grid-cat-tricolor" },
+        { "id": "endpoint-1", "label": "橘貓端點", "role": "gameplay", "width": 512, "height": 512, "path": "games/cat-grid/assets/icons/cat-orange.webp", "promptId": "cat-grid-cat-orange" },
+        { "id": "endpoint-2", "label": "灰貓端點", "role": "gameplay", "width": 512, "height": 512, "path": "games/cat-grid/assets/icons/cat-gray.webp", "promptId": "cat-grid-cat-gray" },
+        { "id": "endpoint-3", "label": "燕尾服貓端點", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-color-connect/assets/icons/tuxedo.webp", "promptId": "cat-connect-tuxedo" },
+        { "id": "endpoint-4", "label": "暹羅貓端點", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-color-connect/assets/icons/siamese.webp", "promptId": "cat-connect-siamese" },
+        { "id": "endpoint-5", "label": "棕虎斑貓端點", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-color-connect/assets/icons/brown-tabby.webp", "promptId": "cat-connect-brown-tabby" },
+        { "id": "endpoint-6", "label": "白黑耳貓端點", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-color-connect/assets/icons/white-black.webp", "promptId": "cat-connect-white-black" },
+        { "id": "endpoint-7", "label": "玳瑁貓端點", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-color-connect/assets/icons/tortoiseshell.webp", "promptId": "cat-connect-tortoiseshell" },
+        { "id": "endpoint-8", "label": "米色摺耳貓端點", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-color-connect/assets/icons/fold.webp", "promptId": "cat-connect-fold" },
+        { "id": "endpoint-9", "label": "藍灰貓端點", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-color-connect/assets/icons/blue-gray.webp", "promptId": "cat-connect-blue-gray" },
+        { "id": "ui-back", "label": "返回", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/back.webp", "promptId": "cat-grid-back" },
+        { "id": "ui-gear", "label": "設定", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/gear.webp", "promptId": "cat-grid-gear" },
+        { "id": "ui-replay", "label": "重新開始", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/replay.webp", "promptId": "cat-grid-replay" },
+        { "id": "ui-undo", "label": "復原", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/undo.webp", "promptId": "cat-grid-undo" },
+        { "id": "ui-clear", "label": "清除路線", "role": "ui", "width": 256, "height": 256, "path": "games/cat-color-connect/assets/icons/eraser.webp", "promptId": "cat-connect-eraser" },
+        { "id": "ui-hint", "label": "提示", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/fish.webp", "promptId": "cat-grid-fish" },
+        { "id": "ui-lock", "label": "鎖定", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/lock.webp", "promptId": "cat-grid-lock" },
+        { "id": "ui-star", "label": "星星", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/star.webp", "promptId": "cat-grid-star" },
+        { "id": "ui-close", "label": "關閉", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/close.webp", "promptId": "cat-grid-close" },
+        { "id": "ui-chevron", "label": "展開收合", "role": "ui", "width": 256, "height": 256, "path": "games/cat-grid/assets/icons/chevron.webp", "promptId": "cat-grid-chevron" }
+      ]
+    },
+    {
+      "id": "cat-milk-pipes", "label": "貓咪鮮奶管線", "icons": [
+        { "id": "milk-source", "label": "鮮奶來源", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-milk-pipes/assets/icons/milk-source.webp", "promptId": "milk-source" },
+        { "id": "bowl-tricolor", "label": "三花貓碗", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-milk-pipes/assets/icons/bowl-tricolor.webp", "promptId": "milk-bowl-tricolor" },
+        { "id": "bowl-orange", "label": "橘貓碗", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-milk-pipes/assets/icons/bowl-orange.webp", "promptId": "milk-bowl-orange" },
+        { "id": "bowl-gray", "label": "灰貓碗", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-milk-pipes/assets/icons/bowl-gray.webp", "promptId": "milk-bowl-gray", "chromaKey": "#ff00ff" },
+        { "id": "bowl-siamese", "label": "暹羅貓碗", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-milk-pipes/assets/icons/bowl-siamese.webp", "promptId": "milk-bowl-siamese" },
+        { "id": "zoom", "label": "放大棋盤", "role": "ui", "width": 256, "height": 256, "path": "games/cat-milk-pipes/assets/icons/zoom.webp", "promptId": "milk-zoom" }
+      ]
+    },
+    {
+      "id": "cat-storage-master", "label": "貓咪收納大師", "icons": [
+        { "id": "dried-fish", "label": "魚乾", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/dried-fish.webp", "promptId": "storage-sheet" },
+        { "id": "cat-can", "label": "貓罐頭", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/cat-can.webp", "promptId": "storage-sheet" },
+        { "id": "yarn", "label": "毛線球", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/yarn.webp", "promptId": "storage-sheet" },
+        { "id": "milk", "label": "鮮奶盒", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/milk.webp", "promptId": "storage-sheet" },
+        { "id": "paw-cookie", "label": "貓掌餅乾", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/paw-cookie.webp", "promptId": "storage-sheet" },
+        { "id": "scratcher", "label": "貓抓板", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/scratcher.webp", "promptId": "storage-sheet" },
+        { "id": "sleep-mat", "label": "睡墊", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/sleep-mat.webp", "promptId": "storage-sheet" },
+        { "id": "fish-toy", "label": "魚玩具", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/fish-toy.webp", "promptId": "storage-sheet" },
+        { "id": "cardboard", "label": "紙箱", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/cardboard.webp", "promptId": "storage-sheet" },
+        { "id": "grass-mat", "label": "貓草墊", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/grass-mat.webp", "promptId": "storage-sheet" },
+        { "id": "teaser", "label": "逗貓棒", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/teaser.webp", "promptId": "storage-sheet" },
+        { "id": "cat-pillow", "label": "貓枕頭", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/cat-pillow.webp", "promptId": "storage-sheet" },
+        { "id": "rotate", "label": "旋轉", "role": "ui", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/rotate.webp", "promptId": "storage-sheet" },
+        { "id": "flip", "label": "翻面", "role": "ui", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/flip.webp", "promptId": "storage-sheet" },
+        { "id": "zoom", "label": "放大", "role": "ui", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/zoom.webp", "promptId": "storage-sheet" },
+        { "id": "mascot", "label": "收納三花貓", "role": "mascot", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/mascot.webp", "promptId": "storage-sheet" }
+      ]
+    },
+    {
+      "id": "cat-triple-match", "label": "貓咪三層配對", "icons": [
+        { "id": "fishbone", "label": "灰貓", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/fishbone.webp", "promptId": "triple-animal-sheet" },
+        { "id": "milk", "label": "狗狗", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/milk.webp", "promptId": "triple-animal-sheet" },
+        { "id": "yarn", "label": "兔子", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/yarn.webp", "promptId": "triple-animal-sheet" },
+        { "id": "can", "label": "狐狸", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/can.webp", "promptId": "triple-animal-sheet" },
+        { "id": "paw", "label": "棕熊", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/paw.webp", "promptId": "triple-animal-sheet" },
+        { "id": "box", "label": "熊貓", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/box.webp", "promptId": "triple-animal-sheet" },
+        { "id": "mouse", "label": "獅子", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/mouse.webp", "promptId": "triple-animal-sheet" },
+        { "id": "bell", "label": "老虎", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/bell.webp", "promptId": "triple-animal-sheet" },
+        { "id": "fish", "label": "企鵝", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/fish.webp", "promptId": "triple-animal-sheet" },
+        { "id": "scratcher", "label": "貓頭鷹", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/scratcher.webp", "promptId": "triple-animal-sheet" },
+        { "id": "cushion", "label": "無尾熊", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/cushion.webp", "promptId": "triple-animal-sheet" },
+        { "id": "blue-cushion", "label": "梅花鹿", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/blue-cushion.webp", "promptId": "triple-animal-sheet" },
+        { "id": "salmon", "label": "浣熊", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/salmon.webp", "promptId": "triple-animal-sheet" },
+        { "id": "grass", "label": "水獺", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/grass.webp", "promptId": "triple-animal-sheet" },
+        { "id": "bowl", "label": "倉鼠", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/bowl.webp", "promptId": "triple-animal-sheet" },
+        { "id": "feather", "label": "羊駝", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/feather.webp", "promptId": "triple-animal-sheet" },
+        { "id": "shuffle", "label": "洗牌", "role": "ui", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/shuffle.webp", "promptId": "triple-shuffle" }
+      ]
+    },
+    {
+      "id": "cat-courier", "label": "貓咪快遞員", "icons": [
+        { "id": "courier", "label": "貓咪快遞員", "role": "mascot", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/courier.webp", "promptId": "courier-sheet" },
+        { "id": "milk", "label": "鮮奶", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/milk.webp", "promptId": "courier-sheet" },
+        { "id": "dried-fish", "label": "魚乾", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/dried-fish.webp", "promptId": "courier-sheet" },
+        { "id": "parcel", "label": "包裹", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/parcel.webp", "promptId": "courier-sheet" },
+        { "id": "cat-food", "label": "貓罐頭", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/cat-food.webp", "promptId": "courier-sheet" },
+        { "id": "yarn", "label": "毛線球", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/yarn.webp", "promptId": "courier-sheet" },
+        { "id": "mouse", "label": "玩具老鼠", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/mouse.webp", "promptId": "courier-sheet" },
+        { "id": "cat-grass", "label": "貓草", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/cat-grass.webp", "promptId": "courier-sheet" },
+        { "id": "letter", "label": "信件", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/letter.webp", "promptId": "courier-sheet" },
+        { "id": "flowers", "label": "花束", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/flowers.webp", "promptId": "courier-sheet" },
+        { "id": "paw-cookie", "label": "貓掌餅乾", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/paw-cookie.webp", "promptId": "courier-sheet" },
+        { "id": "tree", "label": "樹木", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/tree.webp", "promptId": "courier-sheet" },
+        { "id": "crate", "label": "木箱", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/crate.webp", "promptId": "courier-sheet" },
+        { "id": "barrier", "label": "施工路障", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/barrier.webp", "promptId": "courier-sheet" },
+        { "id": "fence", "label": "柵欄", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/fence.webp", "promptId": "courier-sheet" },
+        { "id": "water", "label": "水池", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/water.webp", "promptId": "courier-sheet" },
+        { "id": "bridge", "label": "木橋", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/bridge.webp", "promptId": "courier-sheet" },
+        { "id": "hint", "label": "提示", "role": "ui", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/hint.webp", "promptId": "courier-sheet" },
+        { "id": "eraser", "label": "清除路線", "role": "ui", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/eraser.webp", "promptId": "courier-sheet" },
+        { "id": "restart", "label": "重來", "role": "ui", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/restart.webp", "promptId": "courier-sheet" },
+        { "id": "depart", "label": "出發", "role": "ui", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/depart.webp", "promptId": "courier-sheet" },
+        { "id": "settings", "label": "設定", "role": "ui", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/settings.webp", "promptId": "courier-sheet" },
+        { "id": "star", "label": "星星", "role": "ui", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/star.webp", "promptId": "courier-sheet" },
+        { "id": "fuel", "label": "油量", "role": "ui", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/fuel.webp", "promptId": "courier-sheet" },
+        { "id": "map-pin", "label": "站點", "role": "ui", "width": 256, "height": 256, "path": "games/cat-courier/assets/icons/map-pin.webp", "promptId": "courier-sheet" }
+      ]
+    }
+  ]
+}

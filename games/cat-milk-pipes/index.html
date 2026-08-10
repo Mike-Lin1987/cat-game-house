@@ -11,13 +11,13 @@
   <div class="milk-mist" aria-hidden="true"></div>
   <header class="app-header">
     <a class="portal-link" href="../../index.html" data-portal-home aria-label="回到遊戲小屋">
-      <span aria-hidden="true">⌂</span><span>遊戲小屋</span>
+      <img class="inline-icon" src="../cat-grid/assets/icons/cat-tricolor.webp" alt="" aria-hidden="true"><span>遊戲小屋</span>
     </a>
     <div class="brand-lockup">
-      <span class="brand-drop" aria-hidden="true">●</span>
+      <img class="brand-drop" src="assets/icons/milk-source.webp" alt="" aria-hidden="true">
       <strong data-game-title>貓咪鮮奶管線</strong>
     </div>
-    <button class="icon-button" type="button" data-open-settings aria-label="開啟設定">⚙</button>
+    <button class="icon-button" type="button" data-open-settings aria-label="開啟設定"><img src="../cat-grid/assets/icons/gear.webp" alt=""></button>
   </header>
 
   <main class="app-shell">
@@ -38,8 +38,8 @@
           <path class="hero-pipe-shadow" d="M95 86H210V160H325V245H255"></path>
           <path class="hero-pipe-milk" d="M95 86H210V160H325V245H255"></path>
         </svg>
-        <div class="station-cat cat-one" aria-hidden="true">ᓚᘏᗢ<div class="station-bowl"></div></div>
-        <div class="station-cat cat-two" aria-hidden="true">ᓚᘏᗢ<div class="station-bowl"></div></div>
+        <img class="station-cat cat-one" src="assets/icons/bowl-tricolor.webp" alt="" aria-hidden="true">
+        <img class="station-cat cat-two" src="assets/icons/bowl-orange.webp" alt="" aria-hidden="true">
         <div class="station-label">
           <span>送奶進度</span>
           <strong data-home-progress>0 / 100</strong>
@@ -69,9 +69,9 @@
 
     <section class="screen game-screen" data-screen="game">
       <div class="game-heading">
-        <button class="back-button" type="button" data-back-levels>← 選關</button>
+        <button class="back-button" type="button" data-back-levels><img class="inline-icon" src="../cat-grid/assets/icons/back.webp" alt=""> 選關</button>
         <div><p class="eyebrow" data-chapter-name>送奶入門</p><h2 data-level-title>第一杯鮮奶</h2></div>
-        <div class="total-stars" aria-label="目前總星數">★ <span data-total-stars>0</span></div>
+        <div class="total-stars" aria-label="目前總星數"><img class="inline-icon" src="../cat-grid/assets/icons/star.webp" alt=""> <span data-total-stars>0</span></div>
       </div>
       <div class="status-rack">
         <div><span>關卡</span><strong data-level-number>L001</strong></div>
@@ -92,10 +92,10 @@
           <p class="status-message" data-status-message aria-live="polite">點一下管線，讓鮮奶流向貓咪碗。</p>
         </div>
         <aside class="tool-panel" aria-label="遊戲工具">
-          <button type="button" data-hint><span aria-hidden="true">✦</span><b>提示</b><small>指出方向錯誤的格子</small></button>
-          <button type="button" data-undo><span aria-hidden="true">↶</span><b>復原</b><small>復原也會計算一步</small></button>
-          <button type="button" data-restart><span aria-hidden="true">↻</span><b>重玩</b><small>重設本關管線方向</small></button>
-          <button type="button" data-large-board><span aria-hidden="true">⛶</span><b>放大棋盤</b><small>在面板內檢視與操作</small></button>
+          <button type="button" data-hint><img src="../cat-grid/assets/icons/fish.webp" alt="" aria-hidden="true"><b>提示</b><small>指出方向錯誤的格子</small></button>
+          <button type="button" data-undo><img src="../cat-grid/assets/icons/undo.webp" alt="" aria-hidden="true"><b>復原</b><small>復原也會計算一步</small></button>
+          <button type="button" data-restart><img src="../cat-grid/assets/icons/replay.webp" alt="" aria-hidden="true"><b>重玩</b><small>重設本關管線方向</small></button>
+          <button type="button" data-large-board><img src="assets/icons/zoom.webp" alt="" aria-hidden="true"><b>放大棋盤</b><small>在面板內檢視與操作</small></button>
         </aside>
       </div>
     </section>
@@ -103,10 +103,10 @@
 
   <dialog class="modal" data-result-dialog>
     <div class="modal-card">
-      <button class="modal-close" type="button" data-close-result aria-label="關閉">×</button>
+      <button class="modal-close" type="button" data-close-result aria-label="關閉"><img src="../cat-grid/assets/icons/close.webp" alt=""></button>
       <p class="eyebrow" data-result-eyebrow>送奶成功</p>
       <h2 data-result-title>關卡完成</h2>
-      <div class="result-stars" data-result-stars aria-label="獲得星級">★★★</div>
+      <div class="result-stars" data-result-stars aria-label="獲得星級"></div>
       <div class="result-grid" data-result-details></div>
       <div class="modal-actions">
         <button class="secondary-button" type="button" data-result-replay>再玩一次</button>
@@ -118,7 +118,7 @@
 
   <dialog class="modal" data-settings-dialog>
     <form class="modal-card settings-card" method="dialog">
-      <button class="modal-close" type="submit" aria-label="關閉">×</button>
+      <button class="modal-close" type="submit" aria-label="關閉"><img src="../cat-grid/assets/icons/close.webp" alt=""></button>
       <p class="eyebrow">遊戲設定</p>
       <h2>依你的步調送奶</h2>
       <label class="setting-row"><span><b>柔和動畫</b><small>鮮奶脈流與完成動態</small></span><input type="checkbox" data-setting-animations></label>

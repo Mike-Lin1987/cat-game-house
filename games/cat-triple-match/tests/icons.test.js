@@ -28,11 +28,12 @@ test('16 種穩定圖案 ID 依核准順序改為辨識度明顯的動物', () =
   );
 });
 
-test('每種動物提供安全且互不相同的原創 SVG markup', () => {
+test('每種動物提供安全且互不相同的本機 GPT WebP markup', () => {
   const markups = expectedAnimals.map(([id]) => Icons.markup(id));
   assert.equal(new Set(markups).size, expectedAnimals.length);
   for (const markup of markups) {
-    assert.match(markup, /^<svg class="tile-icon"/);
+    assert.match(markup, /^<img class="tile-icon"/);
+    assert.match(markup, /src="\.\/assets\/icons\/[a-z-]+\.webp"/);
     assert.match(markup, /aria-hidden="true"/);
     assert.doesNotMatch(markup, /<script|on\w+=|javascript:/i);
     assert.doesNotMatch(markup, /<defs|<filter|filter=|\sid=/i);

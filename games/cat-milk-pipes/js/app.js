@@ -33,6 +33,10 @@
     return Object.values(progress.records).filter((record) => record.completed).length;
   }
 
+  function starMarkup(earned) {
+    return Array.from({ length: 3 }, (_, index) => `<img class="star-icon${index < earned ? ' is-earned' : ''}" src="../cat-grid/assets/icons/star.webp" alt="">`).join('');
+  }
+
   function showScreen(name) {
     currentScreen = name;
     for (const [screenName, element] of Object.entries(screens)) {
@@ -78,7 +82,7 @@
       button.disabled = index > progress.unlockedLevel;
       button.innerHTML = `<span class="level-top"><span>${level.id}</span><span>${level.size}×${level.size}</span></span>
         <strong>${level.title}</strong>
-        <span class="stars" aria-label="${record?.stars || 0} 顆星">${'★'.repeat(record?.stars || 0)}${'☆'.repeat(3 - (record?.stars || 0))}</span>
+        <span class="stars" aria-label="${record?.stars || 0} 顆星">${starMarkup(record?.stars || 0)}</span>
         <span class="record">${button.disabled ? '尚未解鎖' : record ? `最佳 ${record.bestMoves} 步 · ${Core.formatElapsedTime(record.bestTime)}` : '等待送奶'}</span>`;
       return button;
     }));
@@ -149,7 +153,7 @@
     renderGame();
     query('[data-result-eyebrow]').textContent = currentLevel.id === 'L100' ? '全部送達' : '送奶成功';
     query('[data-result-title]').textContent = currentLevel.id === 'L100' ? '恭喜完成全部 100 關' : '關卡完成';
-    query('[data-result-stars]').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+    query('[data-result-stars]').innerHTML = starMarkup(stars);
     query('[data-result-details]').innerHTML = currentLevel.id === 'L100'
       ? `<div><span>完成總數</span><b>${completedCount()} / 100</b></div><div><span>總星數</span><b>${totalStars()} / 300</b></div><div><span>累計遊玩</span><b>${Core.formatElapsedTime(progress.stats.totalPlaySeconds)}</b></div><div><span>未滿三星</span><b>${Object.values(progress.records).filter((record) => record.stars < 3).length}</b></div>`
       : `<div><span>使用步數</span><b>${state.movesUsed}</b></div><div><span>最佳旋轉</span><b>${currentLevel.optimalMoves}</b></div><div><span>完成時間</span><b>${Core.formatElapsedTime(state.elapsed)}</b></div><div><span>提示次數</span><b>${state.hintsUsed}</b></div>`;
@@ -163,7 +167,7 @@
     persistSession();
     query('[data-result-eyebrow]').textContent = '步數用完';
     query('[data-result-title]').textContent = '這次還沒送到';
-    query('[data-result-stars]').textContent = '☆☆☆';
+    query('[data-result-stars]').innerHTML = starMarkup(0);
     query('[data-result-details]').innerHTML = '<div><span>建議</span><b>從貓咪碗反推方向</b></div><div><span>下一步</span><b>重新開始這一關</b></div>';
     query('[data-result-next]').hidden = true;
     resultDialog.showModal();
