@@ -17,7 +17,7 @@
   }
 
   function icon(name, className) {
-    const shared = { back: 'back', gear: 'gear', hint: 'fish', undo: 'undo', replay: 'replay', paw: 'paw', star: 'star', clock: 'clock' };
+    const shared = { back: 'back', gear: 'gear', hint: 'fish', undo: 'undo', paw: 'paw', star: 'star', clock: 'clock' };
     const source = shared[name]
       ? `../cat-grid/assets/icons/${shared[name]}.webp`
       : `./assets/icons/${name}.webp`;

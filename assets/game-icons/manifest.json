@@ -82,6 +82,7 @@
         { "id": "cat-pillow", "label": "貓枕頭", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/cat-pillow.webp", "promptId": "storage-sheet" },
         { "id": "rotate", "label": "旋轉", "role": "ui", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/rotate.webp", "promptId": "storage-sheet" },
         { "id": "flip", "label": "翻面", "role": "ui", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/flip.webp", "promptId": "storage-sheet" },
+        { "id": "replay", "label": "重玩整關", "role": "ui", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/replay.webp", "promptId": "storage-replay" },
         { "id": "zoom", "label": "放大", "role": "ui", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/zoom.webp", "promptId": "storage-sheet" },
         { "id": "mascot", "label": "收納三花貓", "role": "mascot", "width": 256, "height": 256, "path": "games/cat-storage-master/assets/icons/mascot.webp", "promptId": "storage-sheet" }
       ]
