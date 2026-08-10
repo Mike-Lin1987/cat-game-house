@@ -8,7 +8,7 @@ importScripts(
 );
 
 const CACHE_PREFIX = 'game-house';
-const CACHE_VERSION = 'v39';
+const CACHE_VERSION = 'v40';
 const CACHE_NAME = `${CACHE_PREFIX}:${CACHE_VERSION}`;
 const PORTAL_ASSETS = [
   './',
@@ -21,8 +21,8 @@ const PORTAL_ASSETS = [
   './js/portal.js',
   './js/pwa.js',
   './assets/icons/icon.svg',
-  './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png',
+  './assets/icons/app-icon-192-v2.png',
+  './assets/icons/app-icon-512-v2.png',
 ];
 const GAME_ASSETS = self.CAT_GAME_CATALOG.flatMap(
   (game) => game.offlineAssets,
