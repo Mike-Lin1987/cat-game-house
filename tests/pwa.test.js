@@ -14,6 +14,7 @@ function read(relativePath) {
 
 test('Web App Manifest 可由網站根目錄安裝並使用本機圖示', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
+  const portal = read('index.html');
 
   assert.equal(manifest.name, '遊戲小屋');
   assert.equal(manifest.short_name, '遊戲小屋');
@@ -34,6 +35,10 @@ test('Web App Manifest 可由網站根目錄安裝並使用本機圖示', () => 
     assert.doesNotMatch(icon.src, /^(?:https?:)?\/\//i);
     assert.equal(fs.existsSync(path.join(ROOT, icon.src)), true, `缺少 ${icon.src}`);
   }
+
+  assert.match(portal, /rel="icon" href="\.\/assets\/icons\/icon-192\.png" type="image\/png"/);
+  assert.match(portal, /class="portal-brand"[\s\S]*?src="\.\/assets\/icons\/icon-192\.png"/);
+  assert.match(portal, /id="install-dialog"[\s\S]*?src="\.\/assets\/icons\/icon-192\.png"/);
 });
 
 test('入口與遊戲頁共用 manifest 並以正確相對路徑註冊 Service Worker', () => {
@@ -169,6 +174,6 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
 
 test('功能更新會同步更新既有 PWA 離線快取', () => {
   const serviceWorker = read('service-worker.js');
-  assert.match(serviceWorker, /const CACHE_VERSION = 'v38';/);
+  assert.match(serviceWorker, /const CACHE_VERSION = 'v39';/);
   assert.match(serviceWorker, /cacheInChunks\(cache, OFFLINE_ASSETS\)/);
 });
