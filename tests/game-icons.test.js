@@ -116,13 +116,32 @@ test('彩色連線以十隻黏土端點貓取代 emoji，路線仍由 SVG polyli
   }
 });
 
-test('六款遊戲的 101 個 GPT 圖示全部列入各自離線資源', () => {
+test('收納大師使用自己的重玩圖示，避免與旋轉圖示混淆', () => {
+  const manifest = loadGameIconManifest(ROOT);
+  const storageIcons = manifest.games.find((game) => game.id === 'cat-storage-master').icons;
+  const catalogGame = CAT_GAME_CATALOG.find((game) => game.id === 'cat-storage-master');
+
+  assert.ok(storageIcons.some((icon) => (
+    icon.id === 'replay'
+    && icon.path === 'games/cat-storage-master/assets/icons/replay.webp'
+  )), '收納大師缺少獨立的重玩圖示');
+  assert.ok(
+    catalogGame.offlineAssets.includes('./games/cat-storage-master/assets/icons/replay.webp'),
+    '收納大師的重玩圖示未列入離線資源',
+  );
+  assert.ok(
+    !catalogGame.offlineAssets.includes('./games/cat-grid/assets/icons/replay.webp'),
+    '收納大師不應再共用貓咪方格的圓形重玩箭頭',
+  );
+});
+
+test('六款遊戲的 102 個 GPT 圖示全部列入各自離線資源', () => {
   const manifest = loadGameIconManifest(ROOT);
   assert.deepEqual(
     manifest.games.map((game) => game.id),
     ['cat-grid', 'cat-color-connect', 'cat-milk-pipes', 'cat-storage-master', 'cat-triple-match', 'cat-courier'],
   );
-  assert.equal(manifest.games.flatMap((game) => game.icons).length, 101);
+  assert.equal(manifest.games.flatMap((game) => game.icons).length, 102);
 
   for (const game of manifest.games) {
     const catalogGame = CAT_GAME_CATALOG.find((item) => item.id === game.id);

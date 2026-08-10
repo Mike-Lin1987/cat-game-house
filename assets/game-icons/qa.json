@@ -973,6 +973,23 @@
     },
     {
       "gameId": "cat-storage-master",
+      "iconId": "replay",
+      "sha256": "15e315ba35cb413bfae03f57c57da98754e78ecb36e5352e73c27db48cc86211",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.460922,
+      "keyFringePixels": 0
+    },
+    {
+      "gameId": "cat-storage-master",
       "iconId": "zoom",
       "sha256": "982a33d2e5bb43c4881068abcf09c88d62e08809040b2dbadab919192ecc2a9f",
       "width": 256,
