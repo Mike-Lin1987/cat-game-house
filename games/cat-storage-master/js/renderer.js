@@ -17,20 +17,15 @@
   }
 
   function icon(name, className) {
-    const paths = {
-      back: '<path d="M30 10 14 24l16 14"/><path d="M15 24h25"/>',
-      gear: '<path d="m24 8 3 5 6-1 2 6 5 3-3 6 3 5-5 4-2 6-6-2-3 5-5-5-6 2-2-6-5-3 3-6-3-5 5-4 2-6 6 2Z"/><circle cx="24" cy="24" r="7"/>',
-      hint: '<path d="M16 22a10 10 0 1 1 16 8c-3 2-3 4-3 6H19c0-2 0-4-3-6a10 10 0 0 1 0-8Z"/><path d="M20 41h8"/>',
-      undo: '<path d="m19 13-9 8 9 8"/><path d="M11 21h18a10 10 0 0 1 0 20h-6"/>',
-      rotate: '<path d="M38 18a15 15 0 1 0 1 14"/><path d="m37 8 1 10-10-1"/>',
-      flip: '<path d="M24 6v36"/><path d="m19 11-11 8 11 8Zm10 0 11 8-11 8Z"/>',
-      replay: '<path d="M38 18a15 15 0 1 0 1 14"/><path d="m37 8 1 10-10-1"/>',
-      zoom: '<circle cx="21" cy="21" r="12"/><path d="m30 30 10 10M21 14v14M14 21h14"/>',
-      paw: '<ellipse cx="24" cy="31" rx="10" ry="8"/><circle cx="12" cy="22" r="4"/><circle cx="20" cy="14" r="4"/><circle cx="28" cy="14" r="4"/><circle cx="36" cy="22" r="4"/>',
-      star: '<path d="m24 5 6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2Z"/>',
-      clock: '<circle cx="24" cy="24" r="17"/><path d="M24 13v12l8 5"/>',
-    };
-    return `<svg class="${className || 'icon'}" viewBox="0 0 48 48" aria-hidden="true">${paths[name] || paths.paw}</svg>`;
+    const shared = { back: 'back', gear: 'gear', hint: 'fish', undo: 'undo', replay: 'replay', paw: 'paw', star: 'star', clock: 'clock' };
+    const source = shared[name]
+      ? `../cat-grid/assets/icons/${shared[name]}.webp`
+      : `./assets/icons/${name}.webp`;
+    return `<img class="${className || 'icon'}" src="${source}" alt="" aria-hidden="true">`;
+  }
+
+  function starMarkup(count) {
+    return Array.from({ length: 3 }, (_, index) => `<span class="${index < count ? 'is-earned' : ''}">${icon('star')}</span>`).join('');
   }
 
   function themeArt(theme) {
@@ -48,19 +43,12 @@
       teaser: '<path d="M10 38 34 12"/><path d="M34 12c5-5 10 1 6 6-4 4-10 1-8-4"/><circle cx="9" cy="39" r="3"/>',
       'cat-pillow': '<rect x="7" y="11" width="34" height="28" rx="9"/><path d="m15 22 3-7 5 6 7-6 3 7"/><path d="M17 29c4 5 10 5 14 0"/><circle cx="18" cy="27" r="1.5"/><circle cx="30" cy="27" r="1.5"/>',
     };
-    return `<svg viewBox="0 0 48 48" aria-hidden="true">${art[theme] || art['paw-cookie']}</svg>`;
+    const safeTheme = Object.prototype.hasOwnProperty.call(art, theme) ? theme : 'paw-cookie';
+    return `<img src="./assets/icons/${safeTheme}.webp" alt="" aria-hidden="true">`;
   }
 
   function catDecoration() {
-    return `<svg viewBox="0 0 180 130" aria-hidden="true">
-      <path class="cat-tail" d="M137 89c27 1 31 22 12 30"/>
-      <path class="cat-body" d="M54 59c-1-27 13-43 36-43s39 17 37 44c24 8 33 32 22 53H42C28 91 35 68 54 59Z"/>
-      <path class="cat-ear" d="m58 35 2-27 22 18m39 9-2-27-22 18"/>
-      <ellipse class="cat-muzzle" cx="90" cy="62" rx="29" ry="25"/>
-      <circle cx="78" cy="57" r="5"/><circle cx="103" cy="57" r="5"/>
-      <path class="cat-nose" d="m90 65-4 4h8Z"/><path d="M90 70c-2 6-8 7-12 4m12-4c2 6 8 7 12 4"/>
-      <ellipse class="cat-paw" cx="50" cy="105" rx="20" ry="13"/><ellipse class="cat-paw" cx="130" cy="105" rx="20" ry="13"/>
-    </svg>`;
+    return '<img src="./assets/icons/mascot.webp" alt="" aria-hidden="true">';
   }
 
   function pieceDimensions(cells) {
@@ -130,7 +118,7 @@
           <button class="text-button" type="button" data-action="rules">遊戲規則</button>
         </div>
       </section>
-      <div class="home-props" aria-hidden="true"><span class="yarn-ball"></span><span class="cardboard-box"></span></div>
+      <div class="home-props" aria-hidden="true"><img src="./assets/icons/yarn.webp" alt=""><img src="./assets/icons/cardboard.webp" alt=""></div>
     </main>`;
   }
 
@@ -146,7 +134,7 @@
         data-level-id="${id}" ${locked ? 'disabled aria-disabled="true"' : ''}>
         <span class="level-number">${number}</span>
         <span class="level-size">${escapeHtml(levels.find((level) => level.id === id)?.rows || '')}×${escapeHtml(levels.find((level) => level.id === id)?.columns || '')}</span>
-        <span class="level-stars" aria-label="${record?.stars || 0} 顆星">${'★'.repeat(record?.stars || 0)}${'☆'.repeat(3 - (record?.stars || 0))}</span>
+        <span class="level-stars" aria-label="${record?.stars || 0} 顆星">${starMarkup(record?.stars || 0)}</span>
         <span class="level-record">${record ? `${record.bestMoves} 步 · ${core.formatElapsedTime(record.bestTime)}` : locked ? '尚未解鎖' : '等待收納'}</span>
       </button>`;
     }).join('');
@@ -261,6 +249,7 @@
     CHAPTERS,
     escapeHtml,
     icon,
+    starMarkup,
     themeArt,
     catDecoration,
     pieceMarkup,

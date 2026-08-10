@@ -29,15 +29,15 @@
 
   function starsMarkup(count, label = '星級') {
     return `<span class="stars" aria-label="${label} ${count} 顆">${[1, 2, 3].map((star) => (
-      `<span class="${star <= count ? 'is-earned' : ''}" aria-hidden="true">★</span>`
+      `<span class="${star <= count ? 'is-earned' : ''}" aria-hidden="true">${Icons.get('star')}</span>`
     )).join('')}</span>`;
   }
 
   function topNav(title, subtitle = '') {
     return `<header class="page-topbar">
-      <a class="round-button back-house" href="../../index.html" data-portal-home aria-label="回到遊戲小屋">←</a>
+      <a class="round-button back-house" href="../../index.html" data-portal-home aria-label="回到遊戲小屋"><img src="../cat-grid/assets/icons/back.webp" alt=""></a>
       <div class="page-title">
-        <span class="paw-kicker">🐾 ${escapeHtml(subtitle || '離線路線益智')}</span>
+        <span class="paw-kicker">${Icons.get('map-pin')} ${escapeHtml(subtitle || '離線路線益智')}</span>
         <h1>${escapeHtml(title)}</h1>
       </div>
       <button class="round-button" type="button" data-action="settings" aria-label="開啟設定">
@@ -116,12 +116,12 @@
 
   function taskPanel(level, stopProgress) {
     return `<section class="task-panel" aria-label="配送順序">
-      <div class="task-heading"><span>🐾</span><strong>配送順序</strong></div>
+      <div class="task-heading"><span>${Icons.get('map-pin')}</span><strong>配送順序</strong></div>
       <div class="task-scroll">
         ${level.stops.map((stop, index) => `<div class="task-step ${index < stopProgress ? 'is-done' : ''} ${index === stopProgress ? 'is-next' : ''}">
           <div class="task-icon">${Icons.get(stop.item)}</div>
           <span>${escapeHtml(stop.label)}</span>
-          ${index < stopProgress ? '<b aria-label="已送達">✓</b>' : ''}
+          ${index < stopProgress ? `<b aria-label="已送達">${Icons.get('star')}</b>` : ''}
         </div>${index < level.stops.length - 1 ? '<span class="task-arrow" aria-hidden="true">→</span>' : ''}`).join('')}
       </div>
     </section>`;
@@ -131,7 +131,7 @@
     if (['tree', 'crate', 'barrier', 'fence', 'water', 'bridge'].includes(terrain)) {
       return Icons.get(terrain, 'terrain-icon');
     }
-    if (terrain === 'grass') return '<span class="grass-detail" aria-hidden="true">✦</span>';
+    if (terrain === 'grass') return Icons.get('cat-grass', 'terrain-icon');
     return '';
   }
 
@@ -187,7 +187,7 @@
   function statusCards(level, state, view) {
     return `<aside class="status-panel" aria-label="配送狀態">
       <div class="status-card fuel-card">${Icons.get('fuel')}<span>剩餘油量</span><strong>${view.fuelRemaining}</strong></div>
-      <div class="status-card delivered-card"><span class="status-paw">🐾</span><span>已送達</span><strong>${view.stopProgress}/${level.stops.length}</strong></div>
+      <div class="status-card delivered-card"><span class="status-paw">${Icons.get('map-pin')}</span><span>已送達</span><strong>${view.stopProgress}/${level.stops.length}</strong></div>
       <div class="status-card rating-card"><span>預估評分</span>${starsMarkup(view.projectedStars)}</div>
     </aside>`;
   }
@@ -214,7 +214,7 @@
       .reduce((sum, record) => sum + (record.stars || 0), 0);
     return `<section class="screen game-screen ${view.largeMap ? 'large-map-mode' : ''}">
       <header class="game-hud">
-        <button class="hud-back" type="button" data-action="levels" aria-label="返回選關">←</button>
+        <button class="hud-back" type="button" data-action="levels" aria-label="返回選關"><img src="../cat-grid/assets/icons/back.webp" alt=""></button>
         <div class="hud-stat">${Icons.get('star')}<strong>${totalStars}</strong><span>/ 300</span></div>
         <div class="hud-level"><small>配送任務</small><strong>第 ${Number(level.id.slice(1))} 關</strong></div>
         <div class="hud-stat">${Icons.get('fuel')}<strong>${view.fuelRemaining}</strong></div>
@@ -232,7 +232,7 @@
       </div>
       ${toolbar(state, view)}
       <div class="instruction-bar" role="status">
-        <span aria-hidden="true">🐟</span>
+        <span aria-hidden="true">${Icons.get('dried-fish')}</span>
         <strong>${escapeHtml(view.message)}</strong>
         ${view.animating ? '<button type="button" data-action="skip-animation">略過動畫</button>' : ''}
       </div>
@@ -242,7 +242,7 @@
   function modalMarkup(type, data = {}) {
     if (type === 'rules') {
       return `<div class="modal-backdrop" data-modal="rules"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
-        <button class="modal-close" type="button" data-action="close-modal" aria-label="關閉">×</button>
+        <button class="modal-close" type="button" data-action="close-modal" aria-label="關閉"><img src="../cat-grid/assets/icons/close.webp" alt=""></button>
         <h2 id="modal-title">配送規則</h2>
         <ol>
           <li>從貓咪快遞員起點開始，只能沿道路、廣場或橋梁上下左右移動。</li>
@@ -256,7 +256,7 @@
     }
     if (type === 'settings') {
       return `<div class="modal-backdrop" data-modal="settings"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
-        <button class="modal-close" type="button" data-action="close-modal" aria-label="關閉">×</button>
+        <button class="modal-close" type="button" data-action="close-modal" aria-label="關閉"><img src="../cat-grid/assets/icons/close.webp" alt=""></button>
         <h2 id="modal-title">遊戲設定</h2>
         <label class="setting-row"><span>播放配送動畫</span><input type="checkbox" data-setting="animations" ${data.animations ? 'checked' : ''}></label>
         <label class="setting-row"><span>預設放大地圖</span><input type="checkbox" data-setting="largeMap" ${data.largeMap ? 'checked' : ''}></label>

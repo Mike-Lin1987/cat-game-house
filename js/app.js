@@ -22,11 +22,8 @@
     '#b8ccef',
     '#e3c3ed',
   ];
-  const CAT_STYLES = [
-    { fur: '#45322d', face: '#fff8ee', patch: '#45322d', ear: '#f69a88' },
-    { fur: '#e68c3e', face: '#fff8ee', patch: '#e68c3e', ear: '#f78d82' },
-    { fur: '#80716c', face: '#fffaf2', patch: '#80716c', ear: '#ef9b9a' },
-  ];
+  const ICON_BASE = './assets/icons/';
+  const CAT_ICON_IDS = ['cat-tricolor', 'cat-orange', 'cat-gray'];
   const app = document.querySelector('#app');
   const liveStatus = document.querySelector('#live-status');
   const settingsDialog = document.querySelector('#settings-dialog');
@@ -136,20 +133,17 @@
   }
 
   function icon(name, className = '') {
-    const symbol = document.querySelector(`#icon-${name}`);
-    return `<svg class="ui-icon ${className}" viewBox="${symbol.getAttribute('viewBox')}" aria-hidden="true">${symbol.innerHTML}</svg>`;
+    return `<img class="ui-icon ${className}" src="${ICON_BASE}${name}.webp" alt="" aria-hidden="true" draggable="false">`;
   }
 
   function catIcon(row = 0, column = 0, className = '') {
-    const style = CAT_STYLES[(row * 3 + column) % CAT_STYLES.length];
-    const symbol = document.querySelector('#icon-cat');
-    return `<svg class="cat-icon ${className}" viewBox="${symbol.getAttribute('viewBox')}" style="--cat-fur:${style.fur};--cat-face:${style.face};--cat-patch:${style.patch};--cat-ear:${style.ear}" aria-hidden="true">${symbol.innerHTML}</svg>`;
+    const catId = CAT_ICON_IDS[(row * 3 + column) % CAT_ICON_IDS.length];
+    return `<img class="cat-icon ${className}" src="${ICON_BASE}${catId}.webp" alt="" aria-hidden="true" draggable="false">`;
   }
 
   function starsMarkup(stars, compact = false) {
-    const starSymbol = document.querySelector('#icon-star');
     return Array.from({ length: 3 }, (_, index) =>
-      `<svg class="star ${index < stars ? 'is-earned' : ''} ${compact ? 'is-compact' : ''}" viewBox="${starSymbol.getAttribute('viewBox')}" aria-hidden="true">${starSymbol.innerHTML}</svg>`,
+      `<img class="star ${index < stars ? 'is-earned' : ''} ${compact ? 'is-compact' : ''}" src="${ICON_BASE}star.webp" alt="" aria-hidden="true" draggable="false">`,
     ).join('');
   }
 
@@ -473,7 +467,7 @@
             ${icon('undo')}<span>復原</span>
           </button>
           <button data-action="replay" class="action-button replay-button">
-            ${icon('yarn')}<span>重玩</span>
+            ${icon('replay')}<span>重玩</span>
           </button>
           <button data-action="back-select" class="action-button select-button">
             ${icon('grid')}<span>返回選關</span>

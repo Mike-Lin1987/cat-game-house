@@ -30,6 +30,7 @@
     settings: '設定齒輪',
     star: '星星',
     fuel: '油量',
+    'map-pin': '配送站點',
   });
 
   const ART = Object.freeze({
@@ -83,9 +84,9 @@
   });
 
   function get(name, className = '') {
-    const safeName = Object.prototype.hasOwnProperty.call(ART, name) ? name : 'parcel';
+    const safeName = Object.prototype.hasOwnProperty.call(LABELS, name) ? name : 'parcel';
     const label = LABELS[safeName] || '配送圖示';
-    return `<svg class="courier-icon ${className}" viewBox="0 0 70 70" role="img" aria-label="${label}" focusable="false">${ART[safeName]}</svg>`;
+    return `<img class="courier-icon ${className}" src="./assets/icons/${safeName}.webp" alt="${label}">`;
   }
 
   function getLabel(name) {

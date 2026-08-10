@@ -42,12 +42,15 @@
   function totalStars() {
     return Object.values(progress.records).reduce((sum, record) => sum + record.stars, 0);
   }
+  function starMarkup(count) {
+    return Array.from({ length: 3 }, (_, index) => `<img class="mini-star${index < count ? ' is-earned' : ''}" src="../cat-grid/assets/icons/star.webp" alt="">`).join('');
+  }
   function renderLevels() {
     elements.levelGrid.innerHTML = levels.map((item) => {
       const locked = item.number > progress.unlockedLevel;
       const record = progress.records[item.id];
       return `<button class="level-card" data-level="${item.number}" ${locked ? 'disabled' : ''}>`
-        + `<span>${locked ? '🔒' : `第 ${item.number} 關`}</span><small>${record ? '★'.repeat(record.stars) : `${item.tiles.length} 張`}</small></button>`;
+        + `<span>${locked ? '<img class="level-lock-icon" src="../cat-grid/assets/icons/lock.webp" alt="">' : `第 ${item.number} 關`}</span><small>${record ? starMarkup(record.stars) : `${item.tiles.length} 張`}</small></button>`;
     }).join('');
   }
   function startTimer() {
@@ -104,11 +107,12 @@
       ? `　總遊玩時間 ${Core.formatElapsedTime(progress.totalPlaySeconds)}`
       : '';
     openResult(level.number === 100 ? '星夜貓屋全數完成！' : '配對完成！',
-      `${'★'.repeat(stars)}　用時 ${Core.formatElapsedTime(state.elapsed)}${totalMessage}`, false);
+      `${starMarkup(stars)}<span>用時 ${Core.formatElapsedTime(state.elapsed)}${totalMessage}</span>`, false, true);
   }
-  function openResult(title, body, failed) {
+  function openResult(title, body, failed, html = false) {
     elements.modalTitle.textContent = title;
-    elements.modalBody.textContent = body;
+    if (html) elements.modalBody.innerHTML = body;
+    else elements.modalBody.textContent = body;
     document.querySelector('#modal-undo').hidden = !failed || !state.history.length || state.toolRemaining.undo <= 0;
     document.querySelector('#next-level').hidden = failed;
     elements.modal.showModal();

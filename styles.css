@@ -68,19 +68,14 @@ button:disabled {
   opacity: 0.52;
 }
 
-.svg-sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
 .ui-icon,
 .cat-icon {
   width: 1.5em;
   height: 1.5em;
   flex: none;
   display: inline-block;
+  object-fit: contain;
+  user-select: none;
   vertical-align: middle;
 }
 
@@ -318,12 +313,14 @@ button:disabled {
 .star {
   width: 38px;
   height: 38px;
-  color: #ded7cc;
-  filter: drop-shadow(0 2px 2px rgb(94 61 36 / 10%));
+  object-fit: contain;
+  opacity: 0.24;
+  filter: grayscale(1) drop-shadow(0 2px 2px rgb(94 61 36 / 10%));
 }
 
 .star.is-earned {
-  color: var(--gold);
+  opacity: 1;
+  filter: drop-shadow(0 2px 2px rgb(94 61 36 / 14%));
 }
 
 .star.is-compact {

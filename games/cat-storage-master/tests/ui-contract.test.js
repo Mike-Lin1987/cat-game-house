@@ -46,7 +46,7 @@ test('木製 CSS Grid、連續拼塊、320px 與 reduced motion 規格存在', (
   assert.match(renderer, /role="grid"/);
   assert.match(renderer, /role="gridcell"/);
   assert.match(renderer, /themeArt/);
-  assert.match(renderer, /<svg/);
+  assert.match(renderer, /<img src="\.\/assets\/icons\/\$\{safeTheme\}\.webp"/);
 });
 
 test('review 頁可直接載入、搜尋、篩選、切換答案與前後關', () => {

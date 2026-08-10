@@ -145,7 +145,7 @@
     const underThree = Object.values(progress.records).filter((record) => record.stars < 3).length;
     openDialog(`<div class="dialog-cat">${renderer.catDecoration()}</div>
       <h2 class="dialog-title">${isLast ? '恭喜完成全部 100 關！' : '收納完成！'}</h2>
-      <div class="dialog-stars" aria-label="${stars} 顆星">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+      <div class="dialog-stars" aria-label="${stars} 顆星">${renderer.starMarkup(stars)}</div>
       <div class="dialog-stats">
         <span>使用步數<strong>${gameState.movesUsed}</strong></span>
         <span>標準步數<strong>${currentLevel.parMoves}</strong></span>

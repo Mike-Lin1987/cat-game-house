@@ -175,10 +175,7 @@
   function markup(id) {
     const icon = icons.find((item) => item.id === id) || icons[0];
     const safeId = escape(icon.id);
-    return `<svg class="tile-icon" data-animal="${safeId}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">`
-      + `<rect x="3" y="3" width="58" height="58" rx="14" fill="#fffdf6" stroke="${escape(icon.color)}" stroke-opacity=".48" stroke-width="1.5"/>`
-      + `<rect x="5" y="5" width="54" height="54" rx="12" fill="${escape(icon.accent)}" fill-opacity=".16"/>`
-      + `<g>${portraits[icon.id]}</g></svg>`;
+    return `<img class="tile-icon" data-animal="${safeId}" src="./assets/icons/${safeId}.webp" alt="" aria-hidden="true">`;
   }
 
   function label(id) {
