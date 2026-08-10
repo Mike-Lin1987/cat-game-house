@@ -1,0 +1,1784 @@
+{
+  "generatedBy": "scripts/mobile-browser-qa.js",
+  "browserErrors": [],
+  "results": [
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-grid",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-grid",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-color-connect",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-color-connect",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen levels-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-color-connect",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-milk-pipes",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen home-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-milk-pipes",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen levels-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-milk-pipes",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen game-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-storage-master",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "home-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-storage-master",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "level-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-storage-master",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "game-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-triple-match",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-triple-match",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-triple-match",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-courier",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-courier",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "320x800",
+      "game": "cat-courier",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen game-screen "
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-grid",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-grid",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen levels-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen home-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen levels-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen game-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "home-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "level-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "game-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen game-screen "
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-grid",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-grid",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-color-connect",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-color-connect",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen levels-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-color-connect",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-milk-pipes",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen home-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-milk-pipes",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen levels-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-milk-pipes",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen game-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-storage-master",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "home-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-storage-master",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "level-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-storage-master",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "game-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-triple-match",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-triple-match",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-triple-match",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-courier",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-courier",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "320x800",
+      "game": "cat-courier",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen game-screen "
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-grid",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-grid",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen levels-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen home-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen levels-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen game-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "home-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "level-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "game-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen game-screen "
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-grid",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-grid",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-color-connect",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-color-connect",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen levels-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-color-connect",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-milk-pipes",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen home-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-milk-pipes",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen levels-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-milk-pipes",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen game-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-storage-master",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "home-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-storage-master",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "level-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-storage-master",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "game-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-triple-match",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-triple-match",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-triple-match",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-courier",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-courier",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "320x800",
+      "game": "cat-courier",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 320,
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "visibleScreens": [
+        "screen game-screen "
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-grid",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-grid",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen levels-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen home-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen levels-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen game-screen is-active"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "home-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "level-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "game-screen screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "game-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "home",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen home-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "levels",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen level-screen"
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/gpt-game-icons",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "game",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [
+        "screen game-screen "
+      ],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    }
+  ],
+  "offlineResults": [
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-grid",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4173",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-grid",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-color-connect",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-milk-pipes",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-storage-master",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-triple-match",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    },
+    {
+      "origin": "http://127.0.0.1:4174",
+      "viewport": "390x844",
+      "game": "cat-courier",
+      "screen": "offline-reload",
+      "interactionFound": true,
+      "innerWidth": 390,
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "visibleScreens": [],
+      "reducedMotion": true,
+      "brokenImages": [],
+      "horizontalOverflow": false
+    }
+  ]
+}

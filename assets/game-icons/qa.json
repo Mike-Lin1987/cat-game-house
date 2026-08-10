@@ -1278,6 +1278,23 @@
       "keyFringePixels": 0
     },
     {
+      "gameId": "cat-triple-match",
+      "iconId": "shuffle",
+      "sha256": "66308fa933a7bb45d0f74600fd9c1f489bab54982b857ba9e4cfee9df135e315",
+      "width": 256,
+      "height": 256,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "transparentCorners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "coverage": 0.332367,
+      "keyFringePixels": 0
+    },
+    {
       "gameId": "cat-courier",
       "iconId": "courier",
       "sha256": "814525ecefab8c85dcd1712a06fae6027057aa977ffaca6db037f5b50125b56e",

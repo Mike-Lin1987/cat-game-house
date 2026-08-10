@@ -26,8 +26,9 @@
     "validate-cat-courier-levels": "node games/cat-courier/scripts/validate-levels.js",
     "report-cat-courier-levels": "node games/cat-courier/scripts/generate-report.js",
     "validate-game-icons": "node scripts/validate-game-icons.js",
+    "validate-icon-browser-qa": "node scripts/mobile-browser-qa.js --self-check",
     "validate-levels": "node --test tests/levels.test.js tests/packs.test.js",
     "validate-offline": "node scripts/validate-offline.js",
-    "verify": "npm run validate-cat-connect-levels && npm run validate-cat-word-levels && npm run validate-cat-milk-pipe-levels && npm run validate-cat-storage-levels && npm run validate-cat-triple-levels && npm run validate-cat-courier-levels && npm run validate-game-icons && npm run validate-offline && npm test && npm run build"
+    "verify": "npm run validate-cat-connect-levels && npm run validate-cat-word-levels && npm run validate-cat-milk-pipe-levels && npm run validate-cat-storage-levels && npm run validate-cat-triple-levels && npm run validate-cat-courier-levels && npm run validate-game-icons && npm run validate-icon-browser-qa && npm run validate-offline && npm test && npm run build"
   }
 }

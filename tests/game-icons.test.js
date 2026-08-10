@@ -116,13 +116,13 @@ test('彩色連線以十隻黏土端點貓取代 emoji，路線仍由 SVG polyli
   }
 });
 
-test('六款遊戲的 100 個 GPT 圖示全部列入各自離線資源', () => {
+test('六款遊戲的 101 個 GPT 圖示全部列入各自離線資源', () => {
   const manifest = loadGameIconManifest(ROOT);
   assert.deepEqual(
     manifest.games.map((game) => game.id),
     ['cat-grid', 'cat-color-connect', 'cat-milk-pipes', 'cat-storage-master', 'cat-triple-match', 'cat-courier'],
   );
-  assert.equal(manifest.games.flatMap((game) => game.icons).length, 100);
+  assert.equal(manifest.games.flatMap((game) => game.icons).length, 101);
 
   for (const game of manifest.games) {
     const catalogGame = CAT_GAME_CATALOG.find((item) => item.id === game.id);

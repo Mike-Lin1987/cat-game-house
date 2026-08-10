@@ -103,7 +103,8 @@
         { "id": "salmon", "label": "浣熊", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/salmon.webp", "promptId": "triple-animal-sheet" },
         { "id": "grass", "label": "水獺", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/grass.webp", "promptId": "triple-animal-sheet" },
         { "id": "bowl", "label": "倉鼠", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/bowl.webp", "promptId": "triple-animal-sheet" },
-        { "id": "feather", "label": "羊駝", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/feather.webp", "promptId": "triple-animal-sheet" }
+        { "id": "feather", "label": "羊駝", "role": "gameplay", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/feather.webp", "promptId": "triple-animal-sheet" },
+        { "id": "shuffle", "label": "洗牌", "role": "ui", "width": 256, "height": 256, "path": "games/cat-triple-match/assets/icons/shuffle.webp", "promptId": "triple-shuffle" }
       ]
     },
     {
