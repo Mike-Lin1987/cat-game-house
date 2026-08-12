@@ -38,6 +38,9 @@
 - **字母挑戰（letter challenge）**：《ABC 發音小冒險》中隱藏答案文字，只以圖片、單字語音及兩張字母卡進行的二選一作答步驟。
 - **字母圖鑑（alphabet collection）**：《ABC 發音小冒險》中永久保存已完成字母、允許重播語音的複習集合；重新作答不清除圖鑑。
 - **字母題庫驗證（alphabet validation）**：ABC 題目是固定 A～Z 對應與單一正解的二選一辨識資料，不含可搜尋的棋盤狀態，因此不適用 Puzzle Solver；由公開 validator 驗證連續 ID、唯一字母／單字、圖片、三種語音欄位及不同干擾字母。
+- **落子預覽（move preview）**：《貓咪五子棋》中玩家點選交叉點後顯示的半透明棋子；只有按下確認才加入正式走棋。
+- **五連線（five in a row）**：《貓咪五子棋》中同色棋子沿水平、垂直或任一斜線連續五顆以上的勝利條件，不使用禁手規則。
+- **AI 落子期限（AI move deadline）**：電腦每手從排程開始計算的最多 1000ms 時間；搜尋截止時提交目前最佳合法落子，玩家沒有思考倒數。
 
 ## Public seams
 
@@ -45,3 +48,7 @@
 2. `CatPuzzleCore`／CommonJS public API：所有純規則、驗證、求解與格式化。
 3. `manifest.webmanifest` 與 `service-worker.js`：安裝及同來源離線快取 contract。
 4. 真實瀏覽器 UI：入口、畫面、互動、localStorage、響應式、無障礙與離線重載。
+5. `CatGomokuCore`／CommonJS：15×15 棋盤、預覽、落子、勝負、序列化與嚴格恢復。
+6. `CatGomokuAI`／CommonJS：四難度合法落子、戰術搜尋、deadline、取消與可注入 RNG。
+7. `CatGomokuStorage`／CommonJS：`cat-gomoku:v1` 安全保存、分難度戰績、去重結算與備份驗證。
+8. `CatGomokuRenderer`／CommonJS：設定、棋局、225 個可存取交叉點與勝敗結果標記。

@@ -1757,6 +1757,165 @@
     drawFooter('#f4776f', time / DURATION);
   }
 
+  function drawGomokuStone(x, y, radius, color, alpha = 1) {
+    context.save();
+    context.globalAlpha = alpha;
+    const light = color === 'black' ? '#69645f' : '#ffffff';
+    const dark = color === 'black' ? '#161310' : '#cfc9bf';
+    const gradient = context.createRadialGradient(
+      x - radius * .35,
+      y - radius * .4,
+      radius * .12,
+      x,
+      y,
+      radius,
+    );
+    gradient.addColorStop(0, light);
+    gradient.addColorStop(1, dark);
+    context.fillStyle = gradient;
+    context.shadowColor = 'rgba(50,35,24,.35)';
+    context.shadowBlur = 7;
+    context.shadowOffsetY = 4;
+    context.beginPath();
+    context.arc(x, y, radius, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+  }
+
+  function drawGomokuPaw(x, y) {
+    context.save();
+    context.fillStyle = '#ff9a57';
+    context.beginPath();
+    context.ellipse(x, y + 3, 6, 5, 0, 0, Math.PI * 2);
+    context.ellipse(x - 5, y - 5, 2.5, 3, -.35, 0, Math.PI * 2);
+    context.ellipse(x, y - 7, 2.5, 3, 0, 0, Math.PI * 2);
+    context.ellipse(x + 5, y - 5, 2.5, 3, .35, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+  }
+
+  function drawGomokuBoard(step, time) {
+    const x = 88;
+    const y = 145;
+    const size = 468;
+    const inset = 28;
+    const spacing = (size - inset * 2) / 14;
+    roundedRect(x, y, size, size, 28, '#c98c50', '#76502f', 5);
+
+    const wood = context.createLinearGradient(x, y, x + size, y + size);
+    wood.addColorStop(0, 'rgba(255,226,166,.55)');
+    wood.addColorStop(.5, 'rgba(180,112,55,.08)');
+    wood.addColorStop(1, 'rgba(100,56,27,.16)');
+    roundedRect(x + 8, y + 8, size - 16, size - 16, 22, wood);
+
+    context.strokeStyle = 'rgba(74,46,25,.78)';
+    context.lineWidth = 1.5;
+    for (let index = 0; index < 15; index += 1) {
+      const offset = inset + spacing * index;
+      context.beginPath();
+      context.moveTo(x + inset, y + offset);
+      context.lineTo(x + size - inset, y + offset);
+      context.stroke();
+      context.beginPath();
+      context.moveTo(x + offset, y + inset);
+      context.lineTo(x + offset, y + size - inset);
+      context.stroke();
+    }
+
+    for (const [row, column] of [[3, 3], [3, 11], [7, 7], [11, 3], [11, 11]]) {
+      context.fillStyle = '#704224';
+      context.beginPath();
+      context.arc(x + inset + column * spacing, y + inset + row * spacing, 4, 0, Math.PI * 2);
+      context.fill();
+    }
+
+    const point = (row, column) => ({
+      x: x + inset + column * spacing,
+      y: y + inset + row * spacing,
+    });
+    const stones = step === 4
+      ? [
+        ['black', 7, 4], ['white', 6, 4], ['black', 7, 5], ['white', 6, 5],
+        ['black', 7, 6], ['white', 8, 5], ['black', 7, 7], ['white', 8, 6],
+        ['black', 7, 8],
+      ]
+      : [
+        ['black', 7, 7], ['white', 6, 7], ['black', 8, 7], ['white', 6, 8],
+      ];
+    if (step > 1) {
+      for (const [color, row, column] of stones) {
+        const location = point(row, column);
+        drawGomokuStone(location.x, location.y, 12, color);
+      }
+    }
+
+    if (step === 1) {
+      roundedRect(x + 62, y + 105, 344, 220, 30, 'rgba(255,250,239,.94)', '#8c5b34', 3);
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillStyle = '#503523';
+      context.font = `900 28px ${FONT}`;
+      context.fillText('選擇難度與棋色', x + 234, y + 150);
+      roundedRect(x + 92, y + 190, 128, 66, 20, '#c76c42');
+      roundedRect(x + 248, y + 190, 128, 66, 20, '#f5e7d2', '#b1825e', 2);
+      drawGomokuStone(x + 123, y + 223, 15, 'black');
+      drawGomokuStone(x + 279, y + 223, 15, 'white');
+      context.fillStyle = '#fff';
+      context.font = `800 22px ${FONT}`;
+      context.fillText('黑棋', x + 174, y + 223);
+      context.fillStyle = '#5a4233';
+      context.fillText('白棋', x + 330, y + 223);
+      context.font = `800 18px ${FONT}`;
+      context.fillText('挑戰難度', x + 234, y + 292);
+    } else if (step === 2) {
+      const preview = point(9, 8);
+      drawGomokuStone(preview.x, preview.y, 12, 'black', .48 + Math.sin(time * 4) * .08);
+      drawPointer(preview.x + 7, preview.y + 6, (time * .7) % 1);
+    } else if (step === 3) {
+      const confirmed = point(9, 8);
+      const response = point(5, 8);
+      drawGomokuStone(confirmed.x, confirmed.y, 12, 'black');
+      drawGomokuStone(response.x, response.y, 12, 'white');
+      drawGomokuPaw(response.x, response.y);
+    } else {
+      const first = point(7, 4);
+      const last = point(7, 8);
+      context.strokeStyle = '#ff7853';
+      context.lineWidth = 7;
+      context.lineCap = 'round';
+      context.beginPath();
+      context.moveTo(first.x, first.y);
+      context.lineTo(last.x, last.y);
+      context.stroke();
+      for (let column = 4; column <= 8; column += 1) {
+        const location = point(7, column);
+        drawGomokuStone(location.x, location.y, 12, 'black');
+      }
+      drawGomokuPaw(last.x, last.y);
+    }
+  }
+
+  function drawGomokuTutorial(time) {
+    const step = Math.max(1, Math.min(4, Math.floor(time / 6.125) + 1));
+    const titles = [
+      '選擇難度與棋色',
+      '點一下先預覽',
+      '確認後等待 AI',
+      '先連成五子獲勝',
+    ];
+    const descriptions = [
+      '四種難度都能選黑棋或白棋。黑棋先下；若選白棋，AI 會從中央開始。',
+      '預覽棋是半透明的，尚未正式落子。可以改選交叉點，或取消這次預覽。',
+      '按下確認落子後，貓咪 AI 會在約一秒內回應；玩家沒有任何倒數限制。',
+      '橫向、直向或斜向連成五顆以上即獲勝，勝敗與連勝會依難度保存。',
+    ];
+    drawBackground('#c76c42', time);
+    drawTopBar('貓咪五子棋', '#8b4d32', step, 'gomoku');
+    drawGomokuBoard(step, time);
+    drawCaption(String(step), titles[step - 1], descriptions[step - 1], '#c76c42');
+    drawFooter('#c76c42', time / DURATION);
+  }
+
   function drawFrame(kind, time) {
     if (kind === 'cat-grid') {
       if (time < 2.5) drawGridIntro(time);
@@ -1781,6 +1940,8 @@
       drawCourierIntro(time);
     } else if (kind === 'cat-courier') {
       drawCourierTutorial(time);
+    } else if (kind === 'cat-gomoku') {
+      drawGomokuTutorial(time);
     } else if (kind === 'cat-zhuyin-treasure') {
       drawZhuyinTutorial(time);
     } else if (kind === 'abc-sound') {
@@ -1825,7 +1986,7 @@
 
     await new Promise((resolve) => {
       function tick(now) {
-        const elapsed = Math.min(DURATION, (now - startedAt) / 1000);
+        const elapsed = Math.max(0, Math.min(DURATION, (now - startedAt) / 1000));
         drawFrame(kind, elapsed);
         output.value = `正在錄製 ${elapsed.toFixed(1)}／${DURATION.toFixed(1)} 秒`;
         if (elapsed >= DURATION) {

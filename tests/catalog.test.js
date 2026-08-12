@@ -44,7 +44,7 @@ test('注音備份拒絕重排或重複的里程碑佇列', () => {
 
 test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () => {
   assert.equal(Array.isArray(CAT_GAME_CATALOG), true);
-  assert.equal(CAT_GAME_CATALOG.length, 10);
+  assert.equal(CAT_GAME_CATALOG.length, 11);
 
   const [game, secondGame, thirdGame] = CAT_GAME_CATALOG;
   assert.deepEqual(
@@ -161,57 +161,16 @@ test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () =>
       offline: true,
     },
   );
-  const ninthGame = CAT_GAME_CATALOG[8];
+  const zhuyinGame = CAT_GAME_CATALOG[8];
   assert.deepEqual(
     {
-      id: ninthGame.id,
-      title: ninthGame.title,
-      href: ninthGame.href,
-      tutorialHref: ninthGame.tutorialHref,
-      storageKey: ninthGame.storageKey,
-      levelCount: ninthGame.levelCount,
-      offline: ninthGame.offline,
-    },
-    {
-      id: 'abc-sound-adventure',
-      title: 'ABC 發音小冒險',
-      href: './games/abc-sound/index.html',
-      tutorialHref: './tutorials/abc-sound/index.html',
-      storageKey: 'abc-sound-adventure:v1',
-      levelCount: 26,
-      offline: true,
-    },
-  );
-  assert.equal(typeof ninthGame.validateBackup, 'function');
-  const validAbcBackup = AbcSoundCore.createDefaultProgress();
-  assert.equal(ninthGame.validateBackup(validAbcBackup), true);
-  assert.equal(ninthGame.validateBackup({ ...validAbcBackup, currentLevel: 27 }), false);
-  assert.equal(ninthGame.validateBackup({
-    ...validAbcBackup,
-    totalWrongAnswers: 1,
-    wrongAnswerCountByLetter: {},
-  }), false);
-  assert.equal(ninthGame.validateBackup({
-    ...validAbcBackup,
-    completedLetters: ['Z'],
-    highestUnlockedLevel: 26,
-  }), false);
-  assert.equal(ninthGame.validateBackup({
-    ...validAbcBackup,
-    currentLevel: 2,
-    currentRunCompletedLetters: ['A'],
-    completedLetters: [],
-  }), false);
-  const eighthGame = CAT_GAME_CATALOG[7];
-  assert.deepEqual(
-    {
-      id: eighthGame.id,
-      title: eighthGame.title,
-      href: eighthGame.href,
-      tutorialHref: eighthGame.tutorialHref,
-      storageKey: eighthGame.storageKey,
-      levelCount: eighthGame.levelCount,
-      offline: eighthGame.offline,
+      id: zhuyinGame.id,
+      title: zhuyinGame.title,
+      href: zhuyinGame.href,
+      tutorialHref: zhuyinGame.tutorialHref,
+      storageKey: zhuyinGame.storageKey,
+      levelCount: zhuyinGame.levelCount,
+      offline: zhuyinGame.offline,
     },
     {
       id: 'cat-zhuyin-treasure',
@@ -223,6 +182,47 @@ test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () =>
       offline: true,
     },
   );
+  const abcGame = CAT_GAME_CATALOG[9];
+  assert.deepEqual(
+    {
+      id: abcGame.id,
+      title: abcGame.title,
+      href: abcGame.href,
+      tutorialHref: abcGame.tutorialHref,
+      storageKey: abcGame.storageKey,
+      levelCount: abcGame.levelCount,
+      offline: abcGame.offline,
+    },
+    {
+      id: 'abc-sound-adventure',
+      title: 'ABC 發音小冒險',
+      href: './games/abc-sound/index.html',
+      tutorialHref: './tutorials/abc-sound/index.html',
+      storageKey: 'abc-sound-adventure:v1',
+      levelCount: 26,
+      offline: true,
+    },
+  );
+  assert.equal(typeof abcGame.validateBackup, 'function');
+  const validAbcBackup = AbcSoundCore.createDefaultProgress();
+  assert.equal(abcGame.validateBackup(validAbcBackup), true);
+  assert.equal(abcGame.validateBackup({ ...validAbcBackup, currentLevel: 27 }), false);
+  assert.equal(abcGame.validateBackup({
+    ...validAbcBackup,
+    totalWrongAnswers: 1,
+    wrongAnswerCountByLetter: {},
+  }), false);
+  assert.equal(abcGame.validateBackup({
+    ...validAbcBackup,
+    completedLetters: ['Z'],
+    highestUnlockedLevel: 26,
+  }), false);
+  assert.equal(abcGame.validateBackup({
+    ...validAbcBackup,
+    currentLevel: 2,
+    currentRunCompletedLetters: ['A'],
+    completedLetters: [],
+  }), false);
   assert.deepEqual(
     {
       id: thirdGame.id,
@@ -336,13 +336,13 @@ test('注音遊戲 catalog 可驗證 v2 並將舊 100 關全破進度遷移到�
   assert.equal(zhuyin.validateBackup(migrated), true);
 });
 
-test('首頁九款非注音遊戲使用本機 Image Gen WebP 封面', () => {
+test('首頁十款非注音遊戲使用本機 Image Gen WebP 封面', () => {
   const homepage = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const generatedCoverGames = CAT_GAME_CATALOG.filter(
     (game) => game.id !== 'cat-zhuyin-treasure',
   );
 
-  assert.equal(generatedCoverGames.length, 9);
+  assert.equal(generatedCoverGames.length, 10);
   for (const game of generatedCoverGames) {
     assert.equal(
       game.cover,
@@ -380,4 +380,66 @@ test('catalog 驗證器會拒絕重複 id 與不安全的遠端路徑', () => {
   assert.equal(errors.some((message) => message.includes('重複')), true);
   assert.equal(errors.some((message) => message.includes('本機相對路徑')), true);
   assert.equal(normalizeLocalAssetPath('./../outside/index.html'), null);
+});
+
+test('貓咪五子棋位於快遞員之後並公開四種難度 metadata', () => {
+  const courierIndex = CAT_GAME_CATALOG.findIndex((game) => game.id === 'cat-courier');
+  const gomokuIndex = CAT_GAME_CATALOG.findIndex((game) => game.id === 'cat-gomoku');
+  const zhuyinIndex = CAT_GAME_CATALOG.findIndex(
+    (game) => game.id === 'cat-zhuyin-treasure',
+  );
+
+  assert.equal(gomokuIndex, courierIndex + 1);
+  assert.equal(zhuyinIndex, gomokuIndex + 1);
+  assert.deepEqual(
+    {
+      title: CAT_GAME_CATALOG[gomokuIndex].title,
+      href: CAT_GAME_CATALOG[gomokuIndex].href,
+      tutorialHref: CAT_GAME_CATALOG[gomokuIndex].tutorialHref,
+      storageKey: CAT_GAME_CATALOG[gomokuIndex].storageKey,
+      storageLockName: CAT_GAME_CATALOG[gomokuIndex].storageLockName,
+      levelCount: CAT_GAME_CATALOG[gomokuIndex].levelCount,
+      metaLabel: CAT_GAME_CATALOG[gomokuIndex].metaLabel,
+      offline: CAT_GAME_CATALOG[gomokuIndex].offline,
+    },
+    {
+      title: '貓咪五子棋',
+      href: './games/cat-gomoku/index.html',
+      tutorialHref: './tutorials/cat-gomoku/index.html',
+      storageKey: 'cat-gomoku:v1',
+      storageLockName: 'cat-gomoku:v1:write',
+      levelCount: 0,
+      metaLabel: '4 種難度',
+      offline: true,
+    },
+  );
+  assert.equal(typeof CAT_GAME_CATALOG[gomokuIndex].validateBackup, 'function');
+  assert.equal(typeof CAT_GAME_CATALOG[gomokuIndex].readBackup, 'function');
+  assert.deepEqual(CAT_GAME_CATALOG[gomokuIndex].auxiliaryStoragePrefixes, [
+    'cat-gomoku:v1:settlement:',
+    'cat-gomoku:v1:session:',
+  ]);
+  assert.equal(
+    CAT_GAME_CATALOG[gomokuIndex].restoreEpochKey,
+    'cat-gomoku:v1:restore-epoch',
+  );
+  assert.equal(
+    CAT_GAME_CATALOG[gomokuIndex].validateBackup({
+      version: 1,
+      lastDifficulty: 'challenge',
+      playerColor: 'black',
+      stats: Object.fromEntries(['novice', 'easy', 'challenge', 'master'].map((difficulty) => [
+        difficulty,
+        { wins: 0, losses: 0, draws: 0, currentStreak: 0, bestStreak: 0 },
+      ])),
+      session: null,
+      settledSessionIds: [],
+    }),
+    true,
+  );
+});
+
+test('入口優先顯示遊戲自訂 metadata，既有關卡顯示維持不變', () => {
+  const portalSource = fs.readFileSync(path.join(ROOT, 'js', 'portal.js'), 'utf8');
+  assert.match(portalSource, /game\.metaLabel\s*\|\|\s*`\$\{game\.levelCount\} 關`/);
 });

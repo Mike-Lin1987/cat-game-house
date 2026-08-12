@@ -24,7 +24,7 @@
     list.className = 'game-meta';
 
     const levelItem = document.createElement('li');
-    levelItem.textContent = `${game.levelCount} 關`;
+    levelItem.textContent = game.metaLabel || `${game.levelCount} 關`;
     list.append(levelItem);
 
     if (game.offline) {

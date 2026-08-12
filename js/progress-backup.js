@@ -1,14 +1,14 @@
 (function initializeProgressBackup(root, factory) {
   'use strict';
 
-  const api = factory();
+  const api = factory(root);
   if (typeof module === 'object' && module.exports) {
     module.exports = api;
   }
   if (root) {
     root.CatGameProgressBackup = api;
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function createApi() {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function createApi(root) {
   'use strict';
 
   const BACKUP_FORMAT = 'cat-game-house-progress';
@@ -55,19 +55,23 @@
 
     for (const game of catalog) {
       let sourceStorageKey = game.storageKey;
-      let rawProgress = null;
-      for (const storageKey of gameStorageKeys(game)) {
-        rawProgress = storage.getItem(storageKey);
-        if (rawProgress !== null) {
-          sourceStorageKey = storageKey;
-          break;
+      let rawProgress = storage.getItem(game.storageKey);
+      if (rawProgress === null && typeof game.readBackup !== 'function') {
+        for (const storageKey of gameStorageKeys(game).slice(1)) {
+          rawProgress = storage.getItem(storageKey);
+          if (rawProgress !== null) {
+            sourceStorageKey = storageKey;
+            break;
+          }
         }
       }
-      if (rawProgress === null) {
+      if (rawProgress === null && typeof game.readBackup !== 'function') {
         continue;
       }
 
-      const data = JSON.parse(rawProgress);
+      const data = typeof game.readBackup === 'function'
+        ? game.readBackup(storage)
+        : JSON.parse(rawProgress);
       if (!isDataObject(data)) {
         throw new TypeError(`${game.title} 的進度格式無效`);
       }
@@ -85,6 +89,22 @@
       exportedAt,
       games,
     };
+  }
+
+  function auxiliaryKeys(storage, game) {
+    if (!Array.isArray(game.auxiliaryStoragePrefixes)) return [];
+    const prefixes = game.auxiliaryStoragePrefixes.filter(
+      (prefix) => typeof prefix === 'string' && prefix.length > 0,
+    );
+    if (prefixes.length === 0) return [];
+    const keys = [];
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
+      if (typeof key === 'string' && prefixes.some((prefix) => key.startsWith(prefix))) {
+        keys.push(key);
+      }
+    }
+    return keys;
   }
 
   function parseBackup(input, catalog) {
@@ -154,19 +174,40 @@
         if (!entry) {
           continue;
         }
-        previousValues.set(game.id, storage.getItem(game.storageKey));
-        storage.setItem(game.storageKey, JSON.stringify(entry.data));
+        const auxiliary = auxiliaryKeys(storage, game);
+        previousValues.set(game.id, {
+          canonical: storage.getItem(game.storageKey),
+          auxiliary: auxiliary.map((key) => [key, storage.getItem(key)]),
+          restoreEpoch: game.restoreEpochKey
+            ? storage.getItem(game.restoreEpochKey)
+            : null,
+        });
         updatedGames.push(game);
+        storage.setItem(game.storageKey, JSON.stringify(entry.data));
+        for (const key of auxiliary) storage.removeItem(key);
+        if (game.restoreEpochKey) {
+          const previousEpoch = Number.parseInt(previousValues.get(game.id).restoreEpoch, 10);
+          const nextEpoch = Number.isInteger(previousEpoch) && previousEpoch >= 0
+            ? previousEpoch + 1 : 1;
+          storage.setItem(game.restoreEpochKey, JSON.stringify(nextEpoch));
+        }
         restoredGameIds.push(game.id);
       }
     } catch {
       for (const game of updatedGames.reverse()) {
         try {
           const previousValue = previousValues.get(game.id);
-          if (previousValue === null) {
+          if (previousValue.canonical === null) {
             storage.removeItem(game.storageKey);
           } else {
-            storage.setItem(game.storageKey, previousValue);
+            storage.setItem(game.storageKey, previousValue.canonical);
+          }
+          for (const [key, value] of previousValue.auxiliary) {
+            storage.setItem(key, value);
+          }
+          if (game.restoreEpochKey) {
+            if (previousValue.restoreEpoch === null) storage.removeItem(game.restoreEpochKey);
+            else storage.setItem(game.restoreEpochKey, previousValue.restoreEpoch);
           }
         } catch {
           // Continue attempting to restore the remaining original values.
@@ -176,6 +217,50 @@
     }
 
     return restoredGameIds;
+  }
+
+  function resolveLockManager(lockManager) {
+    if (lockManager) return lockManager;
+    try {
+      return root?.navigator?.locks || null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function restoreBackupLocked(storage, catalog, input, lockManager) {
+    const backup = parseBackup(input, catalog);
+    const lockNames = [...new Set(catalog
+      .filter((game) => backup.games[game.id]
+        && typeof game.storageLockName === 'string'
+        && game.storageLockName.length > 0)
+      .map((game) => game.storageLockName))]
+      .sort((left, right) => left.localeCompare(right));
+    const manager = resolveLockManager(lockManager);
+    if (!manager || typeof manager.request !== 'function' || lockNames.length === 0) {
+      return restoreBackup(storage, catalog, backup);
+    }
+
+    let work = async () => {
+      try {
+        return { ok: true, value: restoreBackup(storage, catalog, backup) };
+      } catch (error) {
+        return { ok: false, error };
+      }
+    };
+    for (const lockName of lockNames.reverse()) {
+      const next = work;
+      work = async () => {
+        try {
+          return await manager.request(lockName, next);
+        } catch (error) {
+          return { ok: false, error };
+        }
+      };
+    }
+    const result = await work();
+    if (!result.ok) throw result.error;
+    return result.value;
   }
 
   async function requestPersistentStorage(storageManager) {
@@ -217,5 +302,6 @@
     parseBackup,
     requestPersistentStorage,
     restoreBackup,
+    restoreBackupLocked,
   });
 });

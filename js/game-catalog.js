@@ -10,14 +10,22 @@
   const zhuyinConfig = commonJs
     ? require('../games/cat-zhuyin-treasure/js/config.js')
     : root.CAT_ZHUYIN_CONFIG;
-  const api = factory(packs, tripleConfig, zhuyinConfig);
+  const gomokuStorage = commonJs
+    ? require('../games/cat-gomoku/js/storage.js')
+    : root.CatGomokuStorage;
+  const api = factory(packs, tripleConfig, zhuyinConfig, gomokuStorage);
   if (commonJs) {
     module.exports = api;
   } else {
     root.CAT_GAME_CATALOG = api.CAT_GAME_CATALOG;
     root.CatGameCatalog = api;
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (packs, tripleConfig, zhuyinConfig) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (
+  packs,
+  tripleConfig,
+  zhuyinConfig,
+  gomokuStorage,
+) {
   'use strict';
 
   if (!Array.isArray(packs)) {
@@ -31,6 +39,9 @@
     || !Array.isArray(zhuyinConfig.QUESTION_ASSETS)
     || !Array.isArray(zhuyinConfig.CAT_STYLES)) {
     throw new Error('貓咪注音尋寶隊設定尚未載入');
+  }
+  if (!gomokuStorage || typeof gomokuStorage.validateBackup !== 'function') {
+    throw new Error('貓咪五子棋存檔驗證器尚未載入');
   }
 
   const catGridLevelCount = packs.reduce(
@@ -593,6 +604,45 @@
         './games/cat-grid/assets/icons/back.webp',
         './games/cat-grid/assets/icons/close.webp',
         './assets/game-covers/cat-courier.webp',
+      ]),
+    }),
+    Object.freeze({
+      id: 'cat-gomoku',
+      title: '貓咪五子棋',
+      eyebrow: '策略對弈・四種難度',
+      description: '先預覽再確認落子，和貓咪 AI 在 15×15 木質棋盤上連成五子。',
+      href: './games/cat-gomoku/index.html',
+      tutorialHref: './tutorials/cat-gomoku/index.html',
+      storageKey: 'cat-gomoku:v1',
+      validateBackup: gomokuStorage.validateBackup,
+      readBackup: gomokuStorage.load,
+      auxiliaryStoragePrefixes: Object.freeze([
+        'cat-gomoku:v1:settlement:',
+        'cat-gomoku:v1:session:',
+      ]),
+      restoreEpochKey: 'cat-gomoku:v1:restore-epoch',
+      storageLockName: 'cat-gomoku:v1:write',
+      cover: './assets/game-covers/cat-gomoku.webp',
+      levelCount: 0,
+      metaLabel: '4 種難度',
+      offline: true,
+      accent: '#c76c42',
+      offlineAssets: Object.freeze([
+        './games/cat-gomoku/index.html',
+        './games/cat-gomoku/css/app.css',
+        './games/cat-gomoku/js/config.js',
+        './games/cat-gomoku/js/core.js',
+        './games/cat-gomoku/js/ai.js',
+        './games/cat-gomoku/js/storage.js',
+        './games/cat-gomoku/js/renderer.js',
+        './games/cat-gomoku/js/app.js',
+        './assets/game-covers/cat-gomoku.webp',
+        './games/cat-gomoku/assets/victory.webp',
+        './games/cat-gomoku/assets/defeat.webp',
+        './games/cat-gomoku/tutorial.webm',
+        './tutorials/cat-gomoku/index.html',
+        './assets/tutorials/tutorial.css',
+        './js/tutorial-page.js',
       ]),
     }),
     Object.freeze({

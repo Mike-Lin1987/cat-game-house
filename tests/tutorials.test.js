@@ -24,7 +24,7 @@ test('入口依 catalog 在遊戲名稱旁建立操作教學連結', () => {
   assert.match(tutorialScript, /window\.location\.protocol\s*===\s*['"]file:['"]/);
 });
 
-test('十款遊戲各有可離線使用的教學頁，既有遊戲保留 WebM', () => {
+test('十一款遊戲各有可離線使用的教學頁，十款遊戲保留 WebM', () => {
   assert.deepEqual(
     CAT_GAME_CATALOG.map((game) => game.tutorialHref),
     [
@@ -35,6 +35,7 @@ test('十款遊戲各有可離線使用的教學頁，既有遊戲保留 WebM', 
       './tutorials/cat-storage-master/index.html',
       './tutorials/cat-triple-match/index.html',
       './tutorials/cat-courier/index.html',
+      './tutorials/cat-gomoku/index.html',
       './tutorials/cat-zhuyin-treasure/index.html',
       './tutorials/abc-sound/index.html',
       './tutorials/math-adventure/index.html',

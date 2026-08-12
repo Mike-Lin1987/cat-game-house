@@ -4,11 +4,14 @@ importScripts(
   './js/packs.js',
   './games/cat-triple-match/js/config.js',
   './games/cat-zhuyin-treasure/js/config.js',
+  './games/cat-gomoku/js/config.js',
+  './games/cat-gomoku/js/core.js',
+  './games/cat-gomoku/js/storage.js',
   './js/game-catalog.js',
 );
 
 const CACHE_PREFIX = 'game-house';
-const CACHE_VERSION = 'v41';
+const CACHE_VERSION = 'v42';
 const CACHE_NAME = `${CACHE_PREFIX}:${CACHE_VERSION}`;
 const PORTAL_ASSETS = [
   './',
@@ -74,6 +77,11 @@ self.addEventListener('fetch', (event) => {
     caches.match(request).then((cachedResponse) => {
       if (cachedResponse) {
         return cachedResponse;
+      }
+
+      if (request.mode === 'navigate' && url.pathname.endsWith('/')) {
+        const indexUrl = new URL('index.html', url).toString();
+        return caches.match(indexUrl).then((indexResponse) => indexResponse || fetch(request));
       }
 
       return fetch(request).then((networkResponse) => {

@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
+const vm = require('node:vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const { CAT_GAME_CATALOG } = require('../js/game-catalog.js');
@@ -68,7 +69,7 @@ test('Service Worker 從 catalog 衍生遊戲快取且只代理同來源 GET', (
 
   assert.match(
     serviceWorker,
-    /['"]\.\/games\/cat-zhuyin-treasure\/js\/config\.js['"]/,
+    /importScripts\([\s\S]*?\.\/js\/packs\.js[\s\S]*?\.\/games\/cat-triple-match\/js\/config\.js[\s\S]*?\.\/games\/cat-zhuyin-treasure\/js\/config\.js[\s\S]*?\.\/games\/cat-gomoku\/js\/config\.js[\s\S]*?\.\/games\/cat-gomoku\/js\/core\.js[\s\S]*?\.\/games\/cat-gomoku\/js\/storage\.js[\s\S]*?\.\/js\/game-catalog\.js[\s\S]*?\)/,
   );
   assert.match(serviceWorker, /CAT_GAME_CATALOG/);
   assert.match(serviceWorker, /request\.method\s*!==\s*['"]GET['"]/);
@@ -83,6 +84,89 @@ test('Service Worker 從 catalog 衍生遊戲快取且只代理同來源 GET', (
       );
     }
   }
+});
+
+test('入口與 Service Worker 依序執行五子棋 Config、Core、Storage 後可建立 catalog', () => {
+  const portalScripts = Array.from(read('index.html').matchAll(/<script src="([^"]+)"/g))
+    .map((match) => match[1]);
+  const catalogIndex = portalScripts.indexOf('./js/game-catalog.js');
+  const portalDependencies = portalScripts.slice(0, catalogIndex + 1);
+  const serviceWorkerDependencies = Array.from(
+    read('service-worker.js').matchAll(/['"](\.\/[^'"]+\.js)['"]/g),
+    (match) => match[1],
+  ).slice(0, 7);
+  const expected = [
+    './js/packs.js',
+    './games/cat-triple-match/js/config.js',
+    './games/cat-zhuyin-treasure/js/config.js',
+    './games/cat-gomoku/js/config.js',
+    './games/cat-gomoku/js/core.js',
+    './games/cat-gomoku/js/storage.js',
+    './js/game-catalog.js',
+  ];
+
+  assert.deepEqual(portalDependencies, expected);
+  assert.deepEqual(serviceWorkerDependencies, expected);
+  for (const dependencies of [portalDependencies, serviceWorkerDependencies]) {
+    const context = vm.createContext({});
+    for (const sourcePath of dependencies) {
+      vm.runInContext(read(sourcePath.slice(2)), context, { filename: sourcePath });
+    }
+    assert.equal(context.CAT_GAME_CATALOG.length, 11);
+    assert.equal(typeof context.CatGomokuStorage.validateBackup, 'function');
+  }
+});
+
+test('Service Worker 冷啟動離線時會把尾斜線導覽對應到已快取的 index.html', async () => {
+  const serviceWorker = read('service-worker.js');
+  const listeners = {};
+  const matched = [];
+  const fallbackUrl = 'https://game.example/games/cat-gomoku/index.html';
+  const fallbackResponse = { source: 'precache' };
+  let networkRequests = 0;
+  const context = {
+    URL,
+    importScripts() {},
+    self: {
+      CAT_GAME_CATALOG: [],
+      location: { origin: 'https://game.example' },
+      addEventListener(type, listener) { listeners[type] = listener; },
+      skipWaiting() {},
+      clients: { claim() {} },
+    },
+    caches: {
+      match(request) {
+        const url = typeof request === 'string' ? request : request.url;
+        matched.push(url);
+        return Promise.resolve(url === fallbackUrl ? fallbackResponse : null);
+      },
+      open() { return Promise.resolve({ addAll() {}, put() {} }); },
+      keys() { return Promise.resolve([]); },
+      delete() { return Promise.resolve(true); },
+    },
+    fetch() {
+      networkRequests += 1;
+      return Promise.reject(new Error('offline'));
+    },
+  };
+  vm.runInNewContext(serviceWorker, context);
+  let responsePromise;
+
+  listeners.fetch({
+    request: {
+      method: 'GET',
+      mode: 'navigate',
+      url: 'https://game.example/games/cat-gomoku/',
+    },
+    respondWith(value) { responsePromise = value; },
+  });
+
+  assert.equal(await responsePromise, fallbackResponse);
+  assert.deepEqual(matched, [
+    'https://game.example/games/cat-gomoku/',
+    fallbackUrl,
+  ]);
+  assert.equal(networkRequests, 0);
 });
 
 test('PWA 腳本在 file 協定不註冊，並支援原生安裝提示', () => {
@@ -148,6 +232,8 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
   const courierPage = read('games/cat-courier/index.html');
   const courierRenderer = read('games/cat-courier/js/renderer.js');
   const courierScript = read('games/cat-courier/js/app.js');
+  const gomokuPage = read('games/cat-gomoku/index.html');
+  const gomokuScript = read('games/cat-gomoku/js/app.js');
   const zhuyinPage = read('games/cat-zhuyin-treasure/index.html');
   const zhuyinScript = read('games/cat-zhuyin-treasure/js/app.js');
   const mathScript = read('games/math-adventure/js/app.js');
@@ -171,6 +257,10 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
   assert.match(courierRenderer, /href="\.\.\/\.\.\/index\.html"[^>]*data-portal-home[^>]*aria-label="回到遊戲小屋"/);
   assert.match(courierScript, /root\.location\.protocol\s*===\s*['"]file:['"]/);
   assert.match(courierScript, /const PORTAL_HREF/);
+  assert.match(gomokuPage, /href="\.\.\/\.\.\/manifest\.webmanifest"/);
+  assert.match(gomokuPage, /data-service-worker="\.\.\/\.\.\/service-worker\.js"/);
+  assert.match(gomokuScript, /root\.location\.protocol\s*===\s*['"]file:['"]/);
+  assert.match(gomokuScript, /const PORTAL_HREF/);
   assert.match(zhuyinScript, /href="\$\{PORTAL_HREF\}"[^>]*data-portal-home/);
   assert.match(zhuyinScript, /window\.location\.protocol\s*===\s*['"]file:['"]/);
   assert.match(zhuyinScript, /const PORTAL_HREF/);
@@ -181,6 +271,6 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
 
 test('功能更新會同步更新既有 PWA 離線快取', () => {
   const serviceWorker = read('service-worker.js');
-  assert.match(serviceWorker, /const CACHE_VERSION = 'v41';/);
+  assert.match(serviceWorker, /const CACHE_VERSION = 'v42';/);
   assert.match(serviceWorker, /cacheInChunks\(cache, OFFLINE_ASSETS\)/);
 });

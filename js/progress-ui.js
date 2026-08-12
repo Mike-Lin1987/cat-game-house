@@ -110,10 +110,9 @@
     }
 
     try {
-      const restoredGameIds = ProgressBackup.restoreBackup(
-        window.localStorage,
-        catalog,
-        pendingBackup,
+      const restore = ProgressBackup.restoreBackupLocked || ProgressBackup.restoreBackup;
+      const restoredGameIds = await Promise.resolve(
+        restore(window.localStorage, catalog, pendingBackup),
       );
       await protectStorage();
       restoreDialog.close();

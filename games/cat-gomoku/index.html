@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b96f3f">
+  <meta name="description" content="可離線遊玩的貓咪五子棋，提供四種電腦難度。">
+  <title>貓咪五子棋｜遊戲小屋</title>
+  <link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main id="gomoku-app" class="gomoku-app" aria-busy="false">
+    <noscript>請開啟 JavaScript 來遊玩貓咪五子棋。</noscript>
+  </main>
+  <p id="gomoku-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+  <dialog class="confirm-dialog" data-resign-dialog aria-labelledby="resign-title" aria-describedby="resign-message">
+    <form method="dialog" class="confirm-card">
+      <div class="confirm-cat" aria-hidden="true">🐱</div>
+      <h2 id="resign-title" data-resign-title>確定要認輸嗎？</h2>
+      <p id="resign-message" data-resign-message>這一局會記為失敗，之後仍可再次挑戰。</p>
+      <div class="confirm-actions">
+        <button class="secondary-button" value="cancel" data-action="cancel-resign">繼續下棋</button>
+        <button class="danger-button" value="confirm" data-action="confirm-resign">確認認輸</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script defer src="js/config.js"></script>
+  <script defer src="js/core.js"></script>
+  <script defer src="js/ai.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="../../js/pwa.js" data-service-worker="../../service-worker.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 遊戲小屋
 
-一個可安裝、可離線、可持續增加新遊戲的純 HTML／CSS／JavaScript 單機遊戲入口。目前收錄十款遊戲，包含適合 6～7 歲初學者的「ABC 發音小冒險」與 200 題「一年級數學冒險」；不載入 CDN、外部字型或第三方套件。
+一個可安裝、可離線、可持續增加新遊戲的純 HTML／CSS／JavaScript 單機遊戲入口。目前收錄十一款遊戲，包含四種難度的「貓咪五子棋」、適合 6～7 歲初學者的「ABC 發音小冒險」與 200 題「一年級數學冒險」；不載入 CDN、外部字型或第三方套件。
 
 ## 開始遊玩
 
@@ -21,7 +21,7 @@
 
 ## 目前遊戲
 
-入口網站的每款遊戲名稱旁都有「操作教學」連結。既有九款遊戲提供繁體中文字幕、無旁白的離線影片；「一年級數學冒險」提供圖文操作指南，並與遊戲一起加入離線快取。
+入口網站的每款遊戲名稱旁都有「操作教學」連結。十款遊戲提供繁體中文字幕、無旁白的離線影片；「一年級數學冒險」提供圖文操作指南，並與遊戲一起加入離線快取。
 
 ### 貓咪方格
 
@@ -131,6 +131,16 @@
 
 內建 L001～L100，共五章、每章 20 關，尺寸依序為 6×6、7×7、8×8、9×9、10×10。全部關卡由不讀 `solutionPath` 的 BigInt visited-mask Solver 重算並證明唯一最短路線；100 個 D4 canonical signature 全部不同。
 
+### 貓咪五子棋
+
+規則：
+
+- 使用完整 15×15 棋盤，可選新手、簡單、挑戰或大師四種 AI 難度，也可選擇執黑棋或白棋；黑棋先下。
+- 點選交叉點只會顯示半透明預覽，按「確認落子」後才正式下棋；也可取消預覽或認輸，不提供悔棋。
+- AI 每手在玩家確認後 400～1000ms 內落子；玩家沒有思考倒數或時間限制。
+- 橫向、直向或斜向先連成五顆以上即獲勝，採自由五子棋規則，不使用禁手。
+- 各難度分別保存勝、敗、和、目前連勝與最佳連勝；未完成棋局可從入口繼續。
+
 ### 貓咪注音尋寶隊
 
 規則：
@@ -141,7 +151,7 @@
 - 每五條小魚解鎖一件不重複的貓咪裝飾，每十關顯示章節成果。
 - 支援鍵盤選項、`zh-TW` 語音朗讀與柔和提示音；關閉音效時會一併停用朗讀。
 
-內建 L001～L100，共五個學習階段、每階段 20 關；每 10 關另顯示一次進度成果。題庫包含 53 個本機 WebP 插圖詞彙，其餘複習題重用圖片或清楚圖示；所有資產均隨網站離線快取，不呼叫外部圖片或付費 API。
+內建 L001～L500；前 100 關完整保留，L101～L500 新增 400 個詞彙與一題一張的本機圖片。每 10 關顯示一次進度成果、每 100 關解鎖一種貓咪造型；舊版 100 關全破進度會安全遷移並從第 101 關繼續。所有資產均隨網站離線快取，不呼叫外部圖片或付費 API。
 
 ### ABC 發音小冒險
 
@@ -185,7 +195,7 @@ ABC 題庫位於 `games/abc-sound/js/levels.js`，26 張不含答案文字的原
 `js/game-catalog.js` 是入口卡片、路由與離線資源的單一資料來源。標準流程：
 
 1. 在 `games/<game-id>/` 放入可直接執行的遊戲頁與資源。
-2. 在 `assets/game-covers/` 加入 960×540 WebP 入口卡片封面。現有八款非注音遊戲封面由 ChatGPT／Codex 內建 Image Gen 產生並存為本機檔案；執行遊戲時不會呼叫圖像 API，也不需要 API Key。
+2. 在 `assets/game-covers/` 加入 960×540 WebP 入口卡片封面。現有十款非注音遊戲封面由 ChatGPT／Codex 內建 Image Gen 產生並存為本機檔案；執行遊戲時不會呼叫圖像 API，也不需要 API Key。
 3. 在 `CAT_GAME_CATALOG` 新增一筆資料，包含穩定 `id`、標題、卡片眉題 `eyebrow`、說明、明確 HTML 入口 `href`、教學頁 `tutorialHref`、進度用 `storageKey`、封面與 `offlineAssets`。
 4. 執行 `npm run verify`。
 
@@ -249,7 +259,7 @@ npm run build
 
 `npm run build` 是 GPT Sites 專用的零依賴靜態複製步驟，輸出至忽略版控的 `dist/`；直接雙擊 source `index.html` 不需要先建置。
 
-教學影片的可重現 Canvas 場景位於 `scripts/tutorial-videos/` 與各遊戲的產生腳本。分別產生九支 WebM 後放回各遊戲目錄，再執行：
+教學影片的可重現 Canvas 場景位於 `scripts/tutorial-videos/` 與各遊戲的產生腳本。分別產生十支 WebM 後放回各遊戲目錄，再執行：
 
 ```powershell
 npm run fix-tutorial-video-duration
@@ -270,7 +280,8 @@ npm run generate-levels
 - 喵語分類接龍進度使用 `localStorage` key `cat-word-solitaire:v2`，包含章節解鎖、最佳紀錄、設定與五欄未完成 session；舊四欄 session 會安全清除。
 - 貓咪鮮奶管線進度使用 `localStorage` key `cat-milk-pipes:v1`，包含逐關解鎖、最佳星級／步數／時間、設定、累計時間與未完成 rotation session。
 - 貓咪收納大師進度使用 `localStorage` key `cat-storage-master:v1`，包含逐關解鎖、最佳星級／步數／時間、設定、累計時間與未完成 placements session。
-- 貓咪注音尋寶隊進度使用 `localStorage` key `cat-zhuyin-treasure:v1`，包含目前關卡、小魚、裝飾、答題統計及待顯示里程碑。
+- 貓咪五子棋進度使用 `localStorage` key `cat-gomoku:v1`，包含最近難度、玩家棋色、四難度戰績／連勝與未完成棋局；落子預覽及 AI 搜尋狀態不會寫入。
+- 貓咪注音尋寶隊進度使用 `localStorage` key `cat-zhuyin-treasure:v2`，包含目前關卡、小魚、裝飾、貓咪造型、答題統計及待顯示里程碑；舊 `cat-zhuyin-treasure:v1` 會在載入或備份還原時遷移。
 - ABC 發音小冒險進度使用 `localStorage` key `abc-sound-adventure:v1`，包含 `currentLevel`、`highestUnlockedLevel`、永久 `completedLetters`、本輪 `currentRunCompletedLetters`、`totalStars`、`totalWrongAnswers`、逐字母錯答統計、`soundEnabled`、完成狀態及待顯示里程碑；損壞欄位會由公開核心安全修復。
 - 入口會在 HTTPS 環境自動向瀏覽器申請 persistent storage，降低系統因容量壓力自動清除進度的機率。
 - 「備份進度」會將 catalog 宣告的全部遊戲進度匯出成單一 JSON；「還原進度」只接受目前 catalog 中 storage key 相符的遊戲，寫入失敗時會回復原值。
@@ -290,7 +301,8 @@ npm run generate-levels
 - `games/cat-milk-pipes/`：貓咪鮮奶管線獨立 runtime、固定樹狀關卡、rotation Solver、generator 與 review 頁。
 - `games/cat-storage-master/`：貓咪收納大師獨立 runtime、100 關固定 Exact Cover 關卡、Solver、generator 與 review 頁。
 - `games/cat-triple-match/`：貓咪三層配對獨立 runtime、120 關固定三層配對關卡、Solver、generator 與 review 頁。
-- `games/cat-zhuyin-treasure/`：貓咪注音尋寶隊獨立 runtime、100 關固定題庫、本機插圖與進度狀態機。
+- `games/cat-gomoku/`：貓咪五子棋獨立 runtime、15×15 自由五子棋核心、四難度限時 AI、存檔戰績與本機勝敗圖片。
+- `games/cat-zhuyin-treasure/`：貓咪注音尋寶隊獨立 runtime、500 關固定題庫、本機插圖與版本化進度狀態機。
 - `games/abc-sound/`：ABC 發音小冒險獨立 runtime、A～Z 固定題庫、英文語音控制器、本機 GPT 生成 WebP、圖鑑與版本化進度。
 - `tutorials/*/index.html`、`games/*/tutorial.webm`：各遊戲的離線教學頁與影片。
 - `assets/tutorials/`、`scripts/tutorial-videos/`：共用教學頁樣式及可重現影片產製工具。
