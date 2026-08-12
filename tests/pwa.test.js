@@ -117,12 +117,65 @@ test('入口與 Service Worker 依序執行五子棋 Config、Core、Storage 後
   }
 });
 
-test('Service Worker 冷啟動離線時會把尾斜線導覽對應到已快取的 index.html', async () => {
+test('Service Worker 預先快取目錄網址，避免 Sites 的 index.html 重新導向污染快取', async () => {
+  const serviceWorker = read('service-worker.js');
+  const listeners = {};
+  const precached = [];
+  const context = {
+    URL,
+    importScripts() {},
+    self: {
+      CAT_GAME_CATALOG: [
+        {
+          offlineAssets: [
+            './games/cat-grid/index.html',
+            './tutorials/cat-grid/index.html',
+          ],
+        },
+      ],
+      location: { origin: 'https://game.example' },
+      addEventListener(type, listener) { listeners[type] = listener; },
+      skipWaiting() {},
+      clients: { claim() {} },
+    },
+    caches: {
+      open() {
+        return Promise.resolve({
+          addAll(assets) { precached.push(...assets); },
+          put() {},
+        });
+      },
+      keys() { return Promise.resolve([]); },
+      delete() { return Promise.resolve(true); },
+      match() { return Promise.resolve(null); },
+    },
+    fetch() { return Promise.reject(new Error('not used')); },
+  };
+  vm.runInNewContext(serviceWorker, context);
+  let installPromise;
+
+  listeners.install({
+    waitUntil(value) { installPromise = value; },
+  });
+  await installPromise;
+
+  assert.equal(precached.includes('./games/cat-grid/'), true);
+  assert.equal(precached.includes('./tutorials/cat-grid/'), true);
+  assert.equal(precached.some((asset) => asset.endsWith('/index.html')), false);
+});
+
+test('Service Worker 不會把帶重新導向歷史的 index.html 快取回覆給 Safari 導覽', async () => {
   const serviceWorker = read('service-worker.js');
   const listeners = {};
   const matched = [];
   const fallbackUrl = 'https://game.example/games/cat-gomoku/index.html';
-  const fallbackResponse = { source: 'precache' };
+  const fallbackResponse = { source: 'legacy-precache', redirected: true };
+  const networkResponse = {
+    source: 'network-directory',
+    redirected: false,
+    status: 200,
+    clone() { return this; },
+  };
   let networkRequests = 0;
   const context = {
     URL,
@@ -144,9 +197,10 @@ test('Service Worker 冷啟動離線時會把尾斜線導覽對應到已快取�
       keys() { return Promise.resolve([]); },
       delete() { return Promise.resolve(true); },
     },
-    fetch() {
+    fetch(request) {
       networkRequests += 1;
-      return Promise.reject(new Error('offline'));
+      assert.equal(request.url, 'https://game.example/games/cat-gomoku/');
+      return Promise.resolve(networkResponse);
     },
   };
   vm.runInNewContext(serviceWorker, context);
@@ -161,12 +215,11 @@ test('Service Worker 冷啟動離線時會把尾斜線導覽對應到已快取�
     respondWith(value) { responsePromise = value; },
   });
 
-  assert.equal(await responsePromise, fallbackResponse);
+  assert.equal(await responsePromise, networkResponse);
   assert.deepEqual(matched, [
     'https://game.example/games/cat-gomoku/',
-    fallbackUrl,
   ]);
-  assert.equal(networkRequests, 0);
+  assert.equal(networkRequests, 1);
 });
 
 test('PWA 腳本在 file 協定不註冊，並支援原生安裝提示', () => {
@@ -271,6 +324,6 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
 
 test('功能更新會同步更新既有 PWA 離線快取', () => {
   const serviceWorker = read('service-worker.js');
-  assert.match(serviceWorker, /const CACHE_VERSION = 'v42';/);
+  assert.match(serviceWorker, /const CACHE_VERSION = 'v43';/);
   assert.match(serviceWorker, /cacheInChunks\(cache, OFFLINE_ASSETS\)/);
 });

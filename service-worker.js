@@ -11,7 +11,7 @@ importScripts(
 );
 
 const CACHE_PREFIX = 'game-house';
-const CACHE_VERSION = 'v42';
+const CACHE_VERSION = 'v43';
 const CACHE_NAME = `${CACHE_PREFIX}:${CACHE_VERSION}`;
 const PORTAL_ASSETS = [
   './',
@@ -30,7 +30,13 @@ const PORTAL_ASSETS = [
 const GAME_ASSETS = self.CAT_GAME_CATALOG.flatMap(
   (game) => game.offlineAssets,
 );
-const OFFLINE_ASSETS = [...new Set([...PORTAL_ASSETS, ...GAME_ASSETS])];
+function canonicalizeIndexAsset(asset) {
+  return asset.replace(/\/index\.html(?=$|[?#])/, '/');
+}
+
+const OFFLINE_ASSETS = [
+  ...new Set([...PORTAL_ASSETS, ...GAME_ASSETS].map(canonicalizeIndexAsset)),
+];
 const PRECACHE_CHUNK_SIZE = 40;
 
 async function cacheInChunks(cache, assets) {
@@ -77,11 +83,6 @@ self.addEventListener('fetch', (event) => {
     caches.match(request).then((cachedResponse) => {
       if (cachedResponse) {
         return cachedResponse;
-      }
-
-      if (request.mode === 'navigate' && url.pathname.endsWith('/')) {
-        const indexUrl = new URL('index.html', url).toString();
-        return caches.match(indexUrl).then((indexResponse) => indexResponse || fetch(request));
       }
 
       return fetch(request).then((networkResponse) => {
