@@ -36,23 +36,48 @@
   function startSession(mode, options = {}) {
     const ids = Core.createQuestionSequence(mode, progress, options);
     if (!ids.length) { screen = mode === 'wrong' ? 'progress' : 'home'; render(); announcer.textContent = '目前沒有可練習的題目'; return; }
-    session = { mode, ids, index: 0, selected: null, locked: false, advanceReady: false, correctCount: 0, unitId: options.unitId || null };
+    const sessionSeed = Number.isInteger(options.seed) ? options.seed : Date.now();
+    const answerOptionsById = Object.fromEntries(ids.map((id, index) => {
+      const question = questionById(id);
+      const answerOptions = mode === 'adventure'
+        ? Core.getAdventureAnswerOptions(progress, question)
+        : Core.createAnswerOptions(question, { seed: sessionSeed + index });
+      return [id, answerOptions];
+    }));
+    session = {
+      mode,
+      ids,
+      index: 0,
+      selected: null,
+      locked: false,
+      advanceReady: false,
+      correctCount: 0,
+      unitId: options.unitId || null,
+      adventureStartIndex: mode === 'adventure' ? progress.adventureIndex : 0,
+      answerOptionsById,
+      milestoneUnitId: null,
+      resumeAfterMilestone: 'next',
+    };
     screen = 'game'; render(); requestAnimationFrame(() => readCurrentQuestion());
   }
 
   function currentQuestion() { return session ? questionById(session.ids[session.index]) : null; }
+  function currentAnswerOptions() { return session?.answerOptionsById[currentQuestion()?.id] || []; }
 
   function renderGame() {
     const question = currentQuestion();
     const feedback = session.selected === null ? '' : `<section class="feedback ${session.selected === question.correctAnswer ? 'feedback--correct' : 'feedback--wrong'}" role="status"><img src="./assets/icons/star.webp" alt="" aria-hidden="true"><div><h3>${session.selected === question.correctAnswer ? '答對了！你好棒！' : '沒關係，我們一起看看。'}</h3><p>${escape(question.explanation)}</p></div></section>`;
-    const label = session.mode === 'adventure' ? `第 ${Number(question.id)} / 200 題` : `第 ${session.index + 1} / ${session.ids.length} 題`;
-    app.innerHTML = `<div class="game-shell">${header(question.unitName)}<section class="game-hud"><div class="progress-track"><i style="width:${percent((session.index + 1) / session.ids.length * 100)}"></i></div><strong>${label}</strong><span>⭐ ${progress.totalStars}</span></section><div class="game-layout"><section class="question-card"><div class="question-title"><span>單元 ${question.unitId}</span><button class="round-button" data-action="speak-question" aria-label="朗讀題目">🔊</button></div><h2>${escape(question.prompt)}</h2><div class="visual-stage">${Visual.render(question.visual)}</div>${feedback}<div class="answer-grid">${question.options.map((option, index) => `<button class="answer-button ${session.selected === option ? 'answer-button--selected' : ''} ${session.locked && option === question.correctAnswer ? 'answer-button--correct' : ''}" data-action="answer" data-answer="${escape(option)}" ${session.locked ? 'disabled' : ''}><span>${index + 1}</span>${escape(option)}</button>`).join('')}</div><div class="question-actions"><button class="button button--soft" data-action="go-home">⌂ 回首頁</button><button class="button button--soft" data-action="retry-question" ${session.selected === null ? 'disabled' : ''}>↻ 重新作答</button><button class="button button--primary" data-action="next-question" ${session.locked && session.advanceReady ? '' : 'disabled'}>${session.index + 1 === session.ids.length ? '看結果' : '下一題 →'}</button></div></section>${mascot(session.selected === null ? 'idle' : session.selected === question.correctAnswer ? 'happy' : 'encourage', session.selected === null ? '仔細看圖，再選答案喔！' : session.selected === question.correctAnswer ? '算得真準確！' : '記住方法，下次一定會答對！')}</div></div>`;
+    const label = session.mode === 'adventure'
+      ? `本輪 ${session.adventureStartIndex + session.index + 1} / 200`
+      : `本輪 ${session.index + 1} / ${session.ids.length}`;
+    app.innerHTML = `<div class="game-shell">${header(question.unitName)}<section class="game-hud"><div class="progress-track"><i style="width:${percent((session.index + 1) / session.ids.length * 100)}"></i></div><strong>${label}</strong><span>⭐ ${progress.totalStars}</span></section><div class="game-layout"><section class="question-card"><div class="question-title"><span>單元 ${question.unitId}</span><button class="round-button" data-action="speak-question" aria-label="朗讀題目">🔊</button></div><h2>${escape(question.prompt)}</h2><div class="visual-stage">${Visual.render(question.visual)}</div>${feedback}<div class="answer-grid">${currentAnswerOptions().map((option, index) => `<button class="answer-button ${session.selected === option ? 'answer-button--selected' : ''} ${session.locked && option === question.correctAnswer ? 'answer-button--correct' : ''}" data-action="answer" data-answer="${escape(option)}" ${session.locked ? 'disabled' : ''}><span>${index + 1}</span>${escape(option)}</button>`).join('')}</div><div class="question-actions"><button class="button button--soft" data-action="go-home">⌂ 回首頁</button><button class="button button--soft" data-action="retry-question" ${session.selected === null ? 'disabled' : ''}>↻ 重新作答</button><button class="button button--primary" data-action="next-question" ${session.locked && session.advanceReady ? '' : 'disabled'}>${session.index + 1 === session.ids.length ? '看結果' : '下一題 →'}</button></div></section>${mascot(session.selected === null ? 'idle' : session.selected === question.correctAnswer ? 'happy' : 'encourage', session.selected === null ? '仔細看圖，再選答案喔！' : session.selected === question.correctAnswer ? '算得真準確！' : '記住方法，下次一定會答對！')}</div></div>`;
   }
 
   function answer(value) {
     if (!session || session.locked) return;
     const question = currentQuestion();
     const correct = value === question.correctAnswer;
+    const previousBadges = progress.badges;
     const nextProgress = Core.recordAnswer(progress, question.id, correct, session.mode);
     if (!Storage.saveProgress(window.localStorage, nextProgress)) {
       announcer.dataset.state = 'unable-to-save';
@@ -60,6 +85,7 @@
       return;
     }
     progress = nextProgress;
+    session.milestoneUnitId = Core.findNewBadges(previousBadges, progress.badges)[0] || null;
     session.selected = value; session.locked = true; session.advanceReady = false;
     if (correct) session.correctCount += 1;
     const message = correct ? '答對了！你好棒！' : `正確答案是 ${question.correctAnswer}。${question.explanation}`;
@@ -74,10 +100,13 @@
 
   function nextQuestion() {
     if (!session || !session.locked || !session.advanceReady) return;
-    const question = currentQuestion();
+    if (session.milestoneUnitId) {
+      session.resumeAfterMilestone = session.index + 1 >= session.ids.length ? 'result' : 'next';
+      screen = 'unit-milestone';
+      render();
+      return;
+    }
     if (session.index + 1 >= session.ids.length) { screen = 'result'; render(); return; }
-    const unit = UNITS.find((item) => item.id === question.unitId);
-    if (session.mode === 'adventure' && Number(question.id) === unit.end) { screen = 'unit-milestone'; render(); return; }
     advanceQuestion();
   }
 
@@ -86,7 +115,7 @@
   }
 
   function renderUnitMilestone() {
-    const unit = UNITS.find((item) => item.id === currentQuestion().unitId);
+    const unit = UNITS.find((item) => item.id === session.milestoneUnitId);
     app.innerHTML = `<div class="page result-page">${header('單元完成')}<section class="result-card" data-screen="unit-milestone"><img class="trophy" src="./assets/rewards/unit-badge.webp" alt="單元完成徽章"><h2>完成單元 ${unit.id}！</h2><p>${escape(unit.name)}的 ${unit.count} 題都走過一次了。</p><div class="result-stars">⭐ ${progress.totalStars}</div><div class="hero-actions"><button class="button button--primary" data-action="continue-adventure">繼續下一單元 →</button><button class="button button--soft" data-action="go-home">先回首頁</button></div></section>${mascot('happy', '得到新的單元徽章，繼續前進！')}</div>`;
   }
 
@@ -106,7 +135,7 @@
 
   function readCurrentQuestion() {
     const question = currentQuestion();
-    if (question) Speech.speak(`${question.prompt}。選項：${question.options.join('、')}`, progress.soundEnabled);
+    if (question) Speech.speak(`${question.prompt}。選項：${currentAnswerOptions().join('、')}`, progress.soundEnabled);
   }
 
   function render() {
@@ -128,7 +157,12 @@
     else if (action === 'answer') answer(button.dataset.answer);
     else if (action === 'next-question') nextQuestion();
     else if (action === 'retry-question') { clearTimeout(advanceTimer); session.selected = null; session.locked = false; session.advanceReady = false; renderGame(); }
-    else if (action === 'continue-adventure') { screen = 'game'; advanceQuestion(); }
+    else if (action === 'continue-adventure') {
+      const destination = session.resumeAfterMilestone;
+      session.milestoneUnitId = null;
+      if (destination === 'result') { screen = 'result'; render(); }
+      else { screen = 'game'; advanceQuestion(); }
+    }
     else if (action === 'repeat-session') startSession(session.mode, { unitId: session.unitId, seed: Date.now() });
     else if (action === 'speak-question') readCurrentQuestion();
     else if (action === 'toggle-sound') { progress = { ...progress, soundEnabled: !progress.soundEnabled }; Storage.saveProgress(window.localStorage, progress); Speech.stop(); render(); }
@@ -138,7 +172,7 @@
 
   document.addEventListener('keydown', (event) => {
     if (screen !== 'game') return;
-    if (/^[123]$/.test(event.key) && !session.locked) answer(currentQuestion().options[Number(event.key) - 1]);
+    if (/^[123]$/.test(event.key) && !session.locked) answer(currentAnswerOptions()[Number(event.key) - 1]);
     else if (event.key === 'Enter' && session.locked) nextQuestion();
     else if (event.key === 'Escape') { screen = 'home'; session = null; render(); }
   });

@@ -19,6 +19,7 @@ test('沒有資料、損壞 JSON 與越界欄位都安全回到有效進度', ()
 
   const damaged = memoryStorage({
     'abc-sound-adventure:v1': JSON.stringify({
+      version: 1,
       currentLevel: 99,
       highestUnlockedLevel: -2,
       completedLetters: ['A', 'A', '!', 'Z'],
@@ -43,6 +44,7 @@ test('沒有資料、損壞 JSON 與越界欄位都安全回到有效進度', ()
 test('永久圖鑑保持連續並包含目前輪次，不可能由損壞資料跳關', () => {
   const store = memoryStorage({
     'abc-sound-adventure:v1': JSON.stringify({
+      version: 1,
       completedLetters: ['Z'],
       currentRunCompletedLetters: ['A', 'B'],
       totalStars: 0,

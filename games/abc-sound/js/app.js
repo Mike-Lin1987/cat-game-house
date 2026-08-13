@@ -36,7 +36,7 @@
   });
 
   function levelNow() {
-    return levels[progress.currentLevel - 1];
+    return levels.find((level) => level.letter === progress.currentLetter);
   }
 
   function clearTimers() {
@@ -215,7 +215,7 @@
     answerLocked = true;
     root.querySelectorAll('.answer-card').forEach((button) => { button.disabled = true; });
     root.querySelector(`[data-option="${index}"]`)?.classList.add('is-correct');
-    commit(core.completeCurrentLevel(progress, lastLevel.id));
+    commit(core.completeCurrentLetter(progress, lastLevel.letter));
     playTone(true);
     requestSpeak('feedback', lastLevel);
     announce(`答對了！${lastLevel.letter} ${lastLevel.lowercase}，${lastLevel.word}，${lastLevel.meaningZh}`);

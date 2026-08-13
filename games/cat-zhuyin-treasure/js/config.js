@@ -11,8 +11,10 @@
   'use strict';
 
   const TOTAL_LEVELS = 500;
-  const LEGACY_STORAGE_KEY = 'cat-zhuyin-treasure:v1';
-  const STORAGE_KEY = 'cat-zhuyin-treasure:v2';
+  const ORIGINAL_STORAGE_KEY = 'cat-zhuyin-treasure:v1';
+  const LEGACY_STORAGE_KEY = 'cat-zhuyin-treasure:v2';
+  const LEGACY_STORAGE_KEYS = Object.freeze([LEGACY_STORAGE_KEY, ORIGINAL_STORAGE_KEY]);
+  const STORAGE_KEY = 'cat-zhuyin-treasure:v3';
 
   const ACCESSORIES = Object.freeze([
     ['hat', '探險帽'], ['scarf', '紅領巾'], ['backpack', '探險書包'], ['glasses', '圓眼鏡'], ['bow', '蝴蝶結'],
@@ -110,6 +112,8 @@
     ACCESSORIES,
     CAT_STYLES,
     LEGACY_STORAGE_KEY,
+    LEGACY_STORAGE_KEYS,
+    ORIGINAL_STORAGE_KEY,
     ORIGINAL_QUESTION_SLUGS,
     QUESTION_ASSETS,
     STORAGE_KEY,

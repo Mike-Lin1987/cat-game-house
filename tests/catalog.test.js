@@ -21,12 +21,12 @@ test('注音備份拒絕重排或重複的里程碑佇列', () => {
   const zhuyin = CAT_GAME_CATALOG.find((game) => game.id === 'cat-zhuyin-treasure');
   const completedLevelIds = Array.from({ length: 500 }, (_, index) => index + 1);
   const valid = ZhuyinCore.sanitizeProgress({
-    version: 2,
+    version: 3,
+    totalCorrectAnswers: 500,
     completedLevelIds,
     levelStars: Object.fromEntries(completedLevelIds.map((id) => [String(id), 3])),
     pendingMilestones: [
-      { type: 'cat', catStyleId: 'star-mage', level: 500 },
-      { type: 'chapter', chapter: 50, stars: 30 },
+      { type: 'cat', catStyleId: 'star-mage', learnedCount: 500 },
       { type: 'complete' },
     ],
   });
@@ -177,7 +177,7 @@ test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () =>
       title: '貓咪注音尋寶隊',
       href: './games/cat-zhuyin-treasure/index.html',
       tutorialHref: './tutorials/cat-zhuyin-treasure/index.html',
-      storageKey: 'cat-zhuyin-treasure:v2',
+      storageKey: 'cat-zhuyin-treasure:v3',
       levelCount: 500,
       offline: true,
     },
@@ -198,7 +198,7 @@ test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () =>
       title: 'ABC 發音小冒險',
       href: './games/abc-sound/index.html',
       tutorialHref: './tutorials/abc-sound/index.html',
-      storageKey: 'abc-sound-adventure:v1',
+      storageKey: 'abc-sound-adventure:v2',
       levelCount: 26,
       offline: true,
     },
@@ -273,7 +273,7 @@ test('一年級數學冒險提供 200 題、備份驗證與完整本機資產', 
   assert.ok(game);
   assert.equal(game.levelCount, 200);
   assert.equal(game.href, './games/math-adventure/index.html');
-  assert.equal(game.storageKey, 'math-adventure:v1');
+  assert.equal(game.storageKey, 'math-adventure:v2');
   assert.equal(typeof game.validateBackup, 'function');
   assert.equal(game.offlineAssets.includes('./games/math-adventure/js/questions.js'), true);
   assert.equal(game.offlineAssets.includes('./games/math-adventure/assets/mascot/bunny-idle.webp'), true);
@@ -297,7 +297,7 @@ test('catalog 的頁面、封面與離線資源全部位於專案內', () => {
 
   const zhuyin = CAT_GAME_CATALOG.find((game) => game.id === 'cat-zhuyin-treasure');
   assert.equal(typeof zhuyin.validateBackup, 'function');
-  assert.deepEqual(zhuyin.legacyStorageKeys, ['cat-zhuyin-treasure:v1']);
+  assert.deepEqual(zhuyin.legacyStorageKeys, ['cat-zhuyin-treasure:v2', 'cat-zhuyin-treasure:v1']);
   assert.equal(typeof zhuyin.migrateBackupData, 'function');
   for (const dependency of [
     './assets/tutorials/tutorial.css',
@@ -307,7 +307,7 @@ test('catalog 的頁面、封面與離線資源全部位於專案內', () => {
   }
 });
 
-test('注音遊戲 catalog 可驗證 v2 並將舊 100 關全破進度遷移到第 101 關', () => {
+test('注音遊戲 catalog 可驗證 v3 並將舊 100 題進度遷移到隨機輪次', () => {
   const zhuyin = CAT_GAME_CATALOG.find((game) => game.id === 'cat-zhuyin-treasure');
   const legacy = {
     version: 1,
@@ -328,8 +328,9 @@ test('注音遊戲 catalog 可驗證 v2 並將舊 100 關全破進度遷移到�
 
   assert.equal(zhuyin.validateBackup(legacy), true);
   const migrated = zhuyin.migrateBackupData('cat-zhuyin-treasure:v1', legacy);
-  assert.equal(migrated.version, 2);
-  assert.equal(migrated.currentLevelId, 101);
+  assert.equal(migrated.version, 3);
+  assert.equal(migrated.deckIndex, 100);
+  assert.equal(migrated.completedLevelIds.includes(migrated.currentLevelId), false);
   assert.equal(migrated.gameComplete, false);
   assert.deepEqual(migrated.unlockedCatStyles, ['calico-explorer', 'forest-scholar']);
   assert.deepEqual(migrated.pendingMilestones, []);

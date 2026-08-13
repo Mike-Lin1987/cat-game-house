@@ -13,7 +13,7 @@ function loadPlaywright() {
       path.join(process.env.USERPROFILE || '', '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules'),
     ].filter(Boolean);
     for (const modulesPath of candidates) {
-      const packageFile = path.join(modulesPath, 'package.json');
+      const packageFile = path.join(modulesPath, 'playwright', 'package.json');
       if (fs.existsSync(packageFile)) return createRequire(packageFile)('playwright');
     }
     throw new Error('找不到 Playwright。請在 Codex Desktop 執行，或將 PLAYWRIGHT_NODE_MODULES 指向含 playwright 的 node_modules。');
@@ -30,7 +30,10 @@ let browser;
   server = http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
-    const filename = path.resolve(root, relative);
+    let filename = path.resolve(root, relative);
+    if (filename.startsWith(`${root}${path.sep}`) && fs.existsSync(filename) && fs.statSync(filename).isDirectory()) {
+      filename = path.join(filename, 'index.html');
+    }
     if (!filename.startsWith(`${root}${path.sep}`) || !fs.existsSync(filename) || !fs.statSync(filename).isFile()) { response.writeHead(404).end('not found'); return; }
     response.writeHead(200, { 'Content-Type': types[path.extname(filename)] || 'application/octet-stream' });
     fs.createReadStream(filename).pipe(response);
@@ -59,10 +62,10 @@ let browser;
   assert.deepEqual(await page.evaluate(() => [...document.images].filter((image) => !image.complete || image.naturalWidth === 0).map((image) => image.src)), []);
   await page.locator('.answer-button').nth(1).click();
   await page.getByRole('button', { name: /下一題/ }).click();
-  assert.match(await page.locator('.game-hud strong').innerText(), /第 2 \/ 200 題/);
+  assert.match(await page.locator('.game-hud strong').innerText(), /本輪 2 \/ 200/);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /開始冒險/ }).click();
-  assert.match(await page.locator('.game-hud strong').innerText(), /第 2 \/ 200 題/);
+  assert.match(await page.locator('.game-hud strong').innerText(), /本輪 2 \/ 200/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
   await page.screenshot({ path: path.resolve(__dirname, '../../../.scratch/math-adventure/mobile-game.png'), fullPage: true });
   await page.getByRole('button', { name: /回首頁/ }).click();
@@ -76,19 +79,28 @@ let browser;
   await page.getByRole('button', { name: /回首頁/ }).click();
   await page.getByRole('button', { name: /選擇單元/ }).first().click();
   await page.getByRole('button', { name: /練習單元 9/ }).click();
-  await page.locator('svg.clock').waitFor({ state: 'visible' });
-  assert.equal(await page.locator('svg.clock').count(), 1);
+  await page.locator('svg.clock').first().waitFor({ state: 'visible' });
+  assert.equal(await page.locator('svg.clock').count() >= 1, true);
   await page.keyboard.press('1');
   assert.equal(await page.locator('.feedback').count(), 1);
   await page.waitForTimeout(950);
   await page.keyboard.press('Enter');
-  assert.match(await page.locator('.game-hud strong').innerText(), /第 2 \/ 15 題/);
+  assert.match(await page.locator('.game-hud strong').innerText(), /本輪 2 \/ 15/);
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.getByRole('button', { name: /回首頁/ }).click();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
   await page.screenshot({ path: path.resolve(__dirname, '../../../.scratch/math-adventure/desktop-home.png'), fullPage: true });
   process.stdout.write('browser smoke: unit milestone\n');
-  await page.evaluate(() => localStorage.setItem('math-adventure:v1', JSON.stringify({ ...window.MathAdventureCore.createDefaultProgress(), currentQuestionId: '025' })));
+  await page.evaluate(() => {
+    const progress = window.MathAdventureCore.createDefaultProgress({ seed: 25 });
+    const unitOneIds = window.MathAdventureQuestions.QUESTIONS.filter((question) => question.unitId === 1).map((question) => question.id);
+    const lastId = unitOneIds.at(-1);
+    const completedQuestionIds = unitOneIds.slice(0, -1);
+    const attemptsById = Object.fromEntries(completedQuestionIds.map((id) => [id, { attempts: 1, correctAttempts: 1, firstTryCorrect: true }]));
+    const remaining = progress.adventureDeck.filter((id) => !completedQuestionIds.includes(id) && id !== lastId);
+    const migrated = window.MathAdventureCore.sanitizeProgress({ ...progress, completedQuestionIds, correctQuestionIds: completedQuestionIds, attemptsById, adventureDeck: [...completedQuestionIds, lastId, ...remaining], adventureIndex: completedQuestionIds.length });
+    localStorage.setItem('math-adventure:v2', JSON.stringify(migrated));
+  });
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /開始冒險/ }).click();
   await page.locator('.answer-button').first().click();
@@ -100,24 +112,26 @@ let browser;
   assert.equal(await page.getByText('一年級數學冒險', { exact: true }).count() > 0, true);
   assert.equal(await page.locator('img[src="./assets/game-covers/math-adventure.webp"]').evaluate((image) => image.naturalWidth > 0), true);
   await page.evaluate(async () => Promise.race([
-    navigator.serviceWorker.ready.then(async () => {
-      if (navigator.serviceWorker.controller) return;
-      await new Promise((resolve) => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }));
-    }),
+    navigator.serviceWorker.ready,
     new Promise((_, reject) => setTimeout(() => reject(new Error('Service Worker 在 120 秒內未接管頁面')), 120_000)),
   ]));
+  if (!await page.evaluate(() => Boolean(navigator.serviceWorker.controller))) {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+  }
+  assert.equal(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)), true);
   process.stdout.write('browser smoke: service worker controlled, preparing question 101\n');
   await page.goto(`${baseUrl}/games/math-adventure/index.html`, { waitUntil: 'domcontentloaded' });
-  await page.evaluate(() => localStorage.setItem('math-adventure:v1', JSON.stringify({ ...window.MathAdventureCore.createDefaultProgress(), currentQuestionId: '101' })));
+  await page.evaluate(() => localStorage.setItem('math-adventure:v2', JSON.stringify(window.MathAdventureCore.createDefaultProgress({ seed: 101 }))));
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /開始冒險/ }).click();
-  assert.match(await page.locator('.game-hud strong').innerText(), /第 101 \/ 200 題/);
+  const offlineQuestion = await page.locator('.game-hud strong').innerText();
+  assert.match(offlineQuestion, /本輪 1 \/ 200/);
   await new Promise((resolve) => server.close(resolve));
   server = null;
   process.stdout.write('browser smoke: server stopped, offline reload\n');
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /開始冒險/ }).click();
-  assert.match(await page.locator('.game-hud strong').innerText(), /第 101 \/ 200 題/);
+  assert.equal(await page.locator('.game-hud strong').innerText(), offlineQuestion);
   assert.deepEqual(await page.evaluate(() => [...document.images].filter((image) => !image.complete || image.naturalWidth === 0).map((image) => image.src)), []);
   await page.locator('.answer-button').first().click();
   assert.equal(await page.locator('.feedback').count(), 1);
