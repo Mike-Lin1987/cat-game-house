@@ -13,7 +13,10 @@
   const gomokuStorage = commonJs
     ? require('../games/cat-gomoku/js/storage.js')
     : root.CatGomokuStorage;
-  const api = factory(packs, tripleConfig, zhuyinConfig, gomokuStorage);
+  const randomSequence = commonJs
+    ? require('./random-sequence.js')
+    : root.CatRandomSequence;
+  const api = factory(packs, tripleConfig, zhuyinConfig, gomokuStorage, randomSequence);
   if (commonJs) {
     module.exports = api;
   } else {
@@ -25,6 +28,7 @@
   tripleConfig,
   zhuyinConfig,
   gomokuStorage,
+  randomSequence,
 ) {
   'use strict';
 
@@ -42,6 +46,9 @@
   }
   if (!gomokuStorage || typeof gomokuStorage.validateBackup !== 'function') {
     throw new Error('貓咪五子棋存檔驗證器尚未載入');
+  }
+  if (!randomSequence || typeof randomSequence.shuffle !== 'function') {
+    throw new Error('共用隨機順序工具尚未載入');
   }
 
   const catGridLevelCount = packs.reduce(
@@ -64,7 +71,66 @@
 
   function validateZhuyinBackup(data) {
     if (!data || typeof data !== 'object' || Array.isArray(data)
-      || ![1, 2].includes(data.version)) return false;
+      || ![1, 2, 3].includes(data.version)) return false;
+    if (data.version === 3) {
+      const validIds = (value, length) => Array.isArray(value)
+        && value.length === length
+        && value.every((id) => Number.isInteger(id) && id >= 1 && id <= zhuyinConfig.TOTAL_LEVELS)
+        && new Set(value).size === value.length;
+      if (!validIds(data.questionDeck, zhuyinConfig.TOTAL_LEVELS)
+        || !validIds(data.completedLevelIds, data.completedLevelIds?.length || 0)
+        || !Number.isInteger(data.deckIndex) || data.deckIndex < 0 || data.deckIndex >= zhuyinConfig.TOTAL_LEVELS
+        || data.currentLevelId !== data.questionDeck[data.deckIndex]
+        || !Number.isInteger(data.totalCorrectAnswers) || data.totalCorrectAnswers < data.completedLevelIds.length
+        || data.totalFish !== data.completedLevelIds.length
+        || data.gameComplete !== (data.completedLevelIds.length === zhuyinConfig.TOTAL_LEVELS)
+        || typeof data.soundEnabled !== 'boolean') return false;
+      const completedIds = new Set(data.completedLevelIds);
+      if (data.completedLevelIds.length < zhuyinConfig.TOTAL_LEVELS
+        && (data.deckIndex !== data.completedLevelIds.length
+          || data.questionDeck.slice(0, data.deckIndex).some((id) => !completedIds.has(id))
+          || data.questionDeck.slice(data.deckIndex).some((id) => completedIds.has(id)))) return false;
+      const expectedAccessories = zhuyinAccessoryIds.slice(
+        0,
+        Math.min(zhuyinAccessoryIds.length, Math.floor(data.totalCorrectAnswers / 5)),
+      );
+      const expectedCats = zhuyinConfig.CAT_STYLES
+        .filter((style) => style.unlockLevel <= data.totalFish)
+        .map((style) => style.id);
+      return Array.isArray(data.unlockedAccessories)
+        && data.unlockedAccessories.every((id, index) => id === expectedAccessories[index])
+        && data.unlockedAccessories.length === expectedAccessories.length
+        && (data.equippedAccessory === null || expectedAccessories.includes(data.equippedAccessory))
+        && Array.isArray(data.unlockedCatStyles)
+        && data.unlockedCatStyles.every((id, index) => id === expectedCats[index])
+        && data.unlockedCatStyles.length === expectedCats.length
+        && expectedCats.includes(data.equippedCatStyle)
+        && data.levelStars && typeof data.levelStars === 'object' && !Array.isArray(data.levelStars)
+        && data.completedLevelIds.every((id) => Number.isInteger(data.levelStars[String(id)])
+          && data.levelStars[String(id)] >= 1 && data.levelStars[String(id)] <= 3)
+        && Array.isArray(data.pendingMilestones)
+        && data.pendingMilestones.length <= 3
+        && new Set(data.pendingMilestones.map((item) => item?.type)).size === data.pendingMilestones.length
+        && data.pendingMilestones.every((item, index, items) => {
+          if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
+          const order = { reward: 0, group: 0, cat: 1, complete: 2 };
+          if (!(item.type in order) || (index > 0 && order[item.type] <= order[items[index - 1].type])) return false;
+          const expectedGroupNumber = Math.floor(data.totalCorrectAnswers / 5);
+          if (item.type === 'reward') {
+            return item.groupNumber === expectedGroupNumber
+              && expectedGroupNumber >= 1
+              && expectedGroupNumber <= zhuyinAccessoryIds.length
+              && item.accessoryId === zhuyinAccessoryIds[expectedGroupNumber - 1];
+          }
+          if (item.type === 'group') {
+            return item.collectionComplete === true
+              && item.groupNumber === expectedGroupNumber
+              && expectedGroupNumber > zhuyinAccessoryIds.length;
+          }
+          if (item.type === 'cat') return expectedCats.includes(item.catStyleId) && item.learnedCount === data.totalFish;
+          return item.type === 'complete' && data.gameComplete;
+        });
+    }
     const maxLevels = data.version === 1 ? 100 : zhuyinConfig.TOTAL_LEVELS;
     if (!Array.isArray(data.completedLevelIds) || data.completedLevelIds.length > maxLevels) return false;
     if (data.completedLevelIds.some((id, index) => id !== index + 1)) return false;
@@ -135,15 +201,16 @@
   }
 
   function validateZhuyinBackupForStorageKey(storageKey, data) {
-    if (storageKey === zhuyinConfig.STORAGE_KEY) return data?.version === 2;
-    if (storageKey === zhuyinConfig.LEGACY_STORAGE_KEY) return data?.version === 1;
+    if (storageKey === zhuyinConfig.STORAGE_KEY) return data?.version === 3;
+    if (storageKey === zhuyinConfig.LEGACY_STORAGE_KEY) return data?.version === 2;
+    if (storageKey === zhuyinConfig.ORIGINAL_STORAGE_KEY) return data?.version === 1;
     return false;
   }
 
   function migrateZhuyinBackupData(storageKey, data) {
-    if (storageKey === zhuyinConfig.STORAGE_KEY && data.version === 2) return data;
-    if (storageKey !== zhuyinConfig.LEGACY_STORAGE_KEY
-      || data.version !== 1
+    if (storageKey === zhuyinConfig.STORAGE_KEY && data.version === 3) return data;
+    if (![zhuyinConfig.LEGACY_STORAGE_KEY, zhuyinConfig.ORIGINAL_STORAGE_KEY].includes(storageKey)
+      || ![1, 2].includes(data.version)
       || !validateZhuyinBackup(data)) {
       throw new TypeError('舊版注音進度格式無效');
     }
@@ -151,22 +218,75 @@
     const unlockedCatStyles = zhuyinConfig.CAT_STYLES
       .filter((style) => style.unlockLevel <= totalFish)
       .map((style) => style.id);
+    const completed = new Set(data.completedLevelIds);
+    const remaining = Array.from({ length: zhuyinConfig.TOTAL_LEVELS }, (_, index) => index + 1)
+      .filter((id) => !completed.has(id));
+    const questionDeck = totalFish >= zhuyinConfig.TOTAL_LEVELS
+      ? randomSequence.shuffle(Array.from({ length: zhuyinConfig.TOTAL_LEVELS }, (_, index) => index + 1))
+      : [...data.completedLevelIds, ...randomSequence.shuffle(remaining)];
     return {
       ...data,
-      version: 2,
-      currentLevelId: totalFish >= zhuyinConfig.TOTAL_LEVELS
-        ? zhuyinConfig.TOTAL_LEVELS
-        : totalFish + 1,
+      version: 3,
+      currentLevelId: questionDeck[totalFish >= zhuyinConfig.TOTAL_LEVELS ? 0 : totalFish],
+      totalCorrectAnswers: totalFish,
+      questionDeck,
+      deckIndex: totalFish >= zhuyinConfig.TOTAL_LEVELS ? 0 : totalFish,
       unlockedCatStyles,
-      equippedCatStyle: zhuyinCatStyleIds[0],
+      equippedCatStyle: unlockedCatStyles.includes(data.equippedCatStyle)
+        ? data.equippedCatStyle
+        : zhuyinCatStyleIds[0],
       gameComplete: totalFish === zhuyinConfig.TOTAL_LEVELS,
-      pendingMilestones: data.pendingMilestones.filter((item) => item.type !== 'complete'),
+      pendingMilestones: [],
     };
   }
 
   const alphabetLetters = Object.freeze('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
 
   function validateAbcBackup(data) {
+    if (data?.version === 2) {
+      const deck = data.letterDeck;
+      const completedLetters = data.completedLetters;
+      const run = data.currentRunCompletedLetters;
+      const milestoneCount = data.deckIndex;
+      const milestoneSize = milestoneCount === 26 ? 6 : 5;
+      const expectedMilestoneLetters = Array.isArray(run)
+        ? run.slice(Math.max(0, milestoneCount - milestoneSize))
+        : [];
+      const milestoneValid = data.pendingMilestone === null
+        || (data.pendingMilestone
+          && typeof data.pendingMilestone === 'object'
+          && !Array.isArray(data.pendingMilestone)
+          && [5, 10, 15, 20, 26].includes(milestoneCount)
+          && data.pendingMilestone.learnedCount === milestoneCount
+          && Array.isArray(data.pendingMilestone.letters)
+          && data.pendingMilestone.letters.length === expectedMilestoneLetters.length
+          && data.pendingMilestone.letters.every(
+            (letter, index) => letter === expectedMilestoneLetters[index],
+          ));
+      return Array.isArray(deck) && deck.length === 26 && new Set(deck).size === 26
+        && deck.every((letter) => alphabetLetters.includes(letter))
+        && Number.isInteger(data.deckIndex) && data.deckIndex >= 0 && data.deckIndex <= 26
+        && Array.isArray(run)
+        && run.length === data.deckIndex
+        && run.every((letter, index) => letter === deck[index])
+        && data.completedGame === (data.deckIndex === 26)
+        && (data.completedGame ? data.currentLetter === null : data.currentLetter === deck[data.deckIndex])
+        && data.currentLevel === (data.completedGame ? 26 : data.deckIndex + 1)
+        && Array.isArray(completedLetters)
+        && completedLetters.every((letter) => alphabetLetters.includes(letter))
+        && new Set(completedLetters).size === completedLetters.length
+        && run.every((letter) => completedLetters.includes(letter))
+        && data.highestUnlockedLevel === Math.min(26, Math.max(1, completedLetters.length + 1))
+        && Number.isInteger(data.totalStars) && data.totalStars >= completedLetters.length
+        && Number.isInteger(data.totalWrongAnswers) && data.totalWrongAnswers >= 0
+        && data.wrongAnswerCountByLetter && typeof data.wrongAnswerCountByLetter === 'object'
+        && !Array.isArray(data.wrongAnswerCountByLetter)
+        && Object.entries(data.wrongAnswerCountByLetter).every(([letter, count]) => alphabetLetters.includes(letter)
+          && Number.isInteger(count) && count > 0)
+        && Object.values(data.wrongAnswerCountByLetter).reduce((sum, count) => sum + count, 0) === data.totalWrongAnswers
+        && typeof data.soundEnabled === 'boolean'
+        && milestoneValid;
+    }
     if (!data || typeof data !== 'object' || Array.isArray(data) || data.version !== 1) return false;
     if (!Array.isArray(data.completedLetters) || !Array.isArray(data.currentRunCompletedLetters)) return false;
     const completedLetters = data.completedLetters;
@@ -200,12 +320,23 @@
   }
 
   function validateMathBackup(data) {
-    if (!data || typeof data !== 'object' || Array.isArray(data) || data.version !== 1) return false;
+    if (!data || typeof data !== 'object' || Array.isArray(data) || ![1, 2].includes(data.version)) return false;
     const validId = (id) => typeof id === 'string' && /^(?:00[1-9]|0[1-9]\d|1\d\d|200)$/.test(id);
     const orderedUniqueIds = (value) => Array.isArray(value)
       && value.every(validId)
       && new Set(value).size === value.length
       && value.every((id, index) => index === 0 || Number(value[index - 1]) < Number(id));
+    if (data.version === 2 && (!Array.isArray(data.adventureDeck)
+      || data.adventureDeck.length !== 200
+      || data.adventureDeck.some((id) => !validId(id))
+      || new Set(data.adventureDeck).size !== 200
+      || !Number.isInteger(data.adventureIndex)
+      || data.adventureIndex < 0
+      || data.adventureIndex >= 200
+      || data.currentQuestionId !== data.adventureDeck[data.adventureIndex]
+      || !Number.isInteger(data.adventureAnswerSeed)
+      || data.adventureAnswerSeed < 0
+      || data.adventureAnswerSeed > 0xFFFFFFFF)) return false;
     if (!validId(data.currentQuestionId)
       || !orderedUniqueIds(data.completedQuestionIds)
       || !orderedUniqueIds(data.correctQuestionIds)
@@ -226,7 +357,7 @@
       && Number.isInteger(data.streak) && data.streak >= 0
       && Array.isArray(data.badges) && data.badges.every((id) => Number.isInteger(id) && id >= 1 && id <= 9)
       && new Set(data.badges).size === data.badges.length
-      && typeof data.hasTrophy === 'boolean'
+      && data.hasTrophy === (data.completedQuestionIds.length === 200)
       && typeof data.soundEnabled === 'boolean'
       && (data.lastPlayedAt === null || typeof data.lastPlayedAt === 'string');
   }
@@ -649,11 +780,11 @@
       id: 'cat-zhuyin-treasure',
       title: '貓咪注音尋寶隊',
       eyebrow: '注音學習 · 單人',
-      description: '挑戰 500 關圖片詞彙，聽名稱並從兩張大字卡找出正確注音',
+      description: '500 題隨機注音練習，每五題完成一組並收集貓咪裝飾',
       href: './games/cat-zhuyin-treasure/index.html',
       tutorialHref: './tutorials/cat-zhuyin-treasure/index.html',
       storageKey: zhuyinConfig.STORAGE_KEY,
-      legacyStorageKeys: Object.freeze([zhuyinConfig.LEGACY_STORAGE_KEY]),
+      legacyStorageKeys: zhuyinConfig.LEGACY_STORAGE_KEYS,
       validateBackup: validateZhuyinBackup,
       validateBackupForStorageKey: validateZhuyinBackupForStorageKey,
       migrateBackupData: migrateZhuyinBackupData,
@@ -691,11 +822,35 @@
       id: 'abc-sound-adventure',
       title: 'ABC 發音小冒險',
       eyebrow: '英文字母 · 單人',
-      description: '看圖片、聽單字，找出正確的英文字母',
+      description: '每輪隨機練習 A～Z，看圖片、聽單字並找出正確字母',
       href: './games/abc-sound/index.html',
       tutorialHref: './tutorials/abc-sound/index.html',
-      storageKey: 'abc-sound-adventure:v1',
+      storageKey: 'abc-sound-adventure:v2',
+      legacyStorageKeys: Object.freeze(['abc-sound-adventure:v1']),
       validateBackup: validateAbcBackup,
+      validateBackupForStorageKey(storageKey, data) {
+        return storageKey === 'abc-sound-adventure:v2' ? data?.version === 2 : data?.version === 1;
+      },
+      migrateBackupData(storageKey, data) {
+        if (storageKey === 'abc-sound-adventure:v2' && data.version === 2) return data;
+        if (storageKey !== 'abc-sound-adventure:v1' || !validateAbcBackup(data)) throw new TypeError('舊版英文進度格式無效');
+        const run = data.currentRunCompletedLetters;
+        const remaining = randomSequence.shuffle(
+          alphabetLetters.filter((letter) => !run.includes(letter)),
+        );
+        const letterDeck = run.length === 26 ? [...run] : [...run, ...remaining];
+        return {
+          ...data,
+          version: 2,
+          currentLetter: run.length === 26 ? null : letterDeck[run.length],
+          letterDeck,
+          deckIndex: run.length,
+          pendingMilestone: data.pendingMilestone ? {
+            letters: run.slice(run.length - (run.length === 26 ? 6 : 5)),
+            learnedCount: run.length,
+          } : null,
+        };
+      },
       cover: './assets/game-covers/abc-sound-adventure.webp',
       levelCount: 26,
       offline: true,
@@ -727,8 +882,35 @@
       description: '跟小兔子老師完成 200 題數數、比較、加減法與整點挑戰',
       href: './games/math-adventure/index.html',
       tutorialHref: './tutorials/math-adventure/index.html',
-      storageKey: 'math-adventure:v1',
+      storageKey: 'math-adventure:v2',
+      legacyStorageKeys: Object.freeze(['math-adventure:v1']),
       validateBackup: validateMathBackup,
+      validateBackupForStorageKey(storageKey, data) {
+        return storageKey === 'math-adventure:v2' ? data?.version === 2 : data?.version === 1;
+      },
+      migrateBackupData(storageKey, data) {
+        if (storageKey === 'math-adventure:v2' && data.version === 2) return data;
+        if (storageKey !== 'math-adventure:v1' || !validateMathBackup(data)) throw new TypeError('舊版數學進度格式無效');
+        const allIds = Array.from({ length: 200 }, (_, index) => String(index + 1).padStart(3, '0'));
+        const completed = new Set(data.completedQuestionIds);
+        const adventureDeck = data.completedQuestionIds.length >= 200
+          ? randomSequence.shuffle(allIds)
+          : [
+            ...data.completedQuestionIds,
+            ...randomSequence.shuffle(allIds.filter((id) => !completed.has(id))),
+          ];
+        const adventureIndex = data.completedQuestionIds.length >= 200
+          ? 0
+          : data.completedQuestionIds.length;
+        return {
+          ...data,
+          version: 2,
+          currentQuestionId: adventureDeck[adventureIndex],
+          adventureDeck,
+          adventureIndex,
+          adventureAnswerSeed: Math.floor(Math.random() * 0x100000000) >>> 0,
+        };
+      },
       cover: './assets/game-covers/math-adventure.webp',
       levelCount: 200,
       offline: true,

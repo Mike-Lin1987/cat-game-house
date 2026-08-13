@@ -21,8 +21,8 @@
     }
     return `<div class="game-status">
       ${homeAction ? '<button class="icon-button" type="button" data-action="home" aria-label="回到遊戲首頁">⌂</button>' : ''}
-      <div class="status-chip">第 ${level.id} 關</div>
-      <div class="status-chip progress-chip"><strong>${level.id} / 26</strong><span class="progress-track"><span style="width:${(level.id / 26) * 100}%"></span></span></div>
+      <div class="status-chip">本輪字母</div>
+      <div class="status-chip progress-chip"><strong>${progress.completedGame ? 26 : progress.deckIndex + 1} / 26</strong><span class="progress-track"><span style="width:${((progress.completedGame ? 26 : progress.deckIndex + 1) / 26) * 100}%"></span></span></div>
       <div class="status-chip" aria-label="已獲得 ${progress.totalStars} 顆星">⭐ ${progress.totalStars}</div>
       ${soundButton(progress)}
     </div>`;
@@ -39,8 +39,8 @@
     const learned = progress.completedLetters.length;
     const actionLabel = progress.completedGame
       ? '查看完成成果'
-      : progress.currentLevel > 1
-        ? `繼續第 ${progress.currentLevel} 個字母`
+      : progress.deckIndex > 0
+        ? `繼續本輪 ${progress.deckIndex + 1} / 26`
         : '開始學習';
     return `<section class="paper home-paper">
       ${headerMarkup(progress, null, portalHref)}
@@ -48,6 +48,7 @@
         <p class="eyebrow">ABC Sound Adventure</p>
         <h1>ABC 發音小冒險</h1>
         <p>看圖片、聽單字，找出正確的英文字母！</p>
+        <p class="round-status">本輪 <strong>${progress.completedGame ? 26 : progress.deckIndex + 1} / 26</strong></p>
       </header>
       <div class="home-layout">
         ${mascotMarkup('idle')}
@@ -136,7 +137,7 @@
           </div>`;
         }).join('')}
       </div>
-      <p class="collection-tip">尚未解鎖時：先完成前面的字母吧！</p>
+      <p class="collection-tip">尚未解鎖時：先在隨機挑戰中完成這個字母吧！</p>
     </section>`;
   }
 
@@ -147,7 +148,7 @@
         <div class="celebration-icon" aria-hidden="true">🌟</div>
         ${mascotMarkup('happy')}
         <h1 id="milestone-title">做得很好！</h1>
-        <p class="group-label">完成 ${milestone.startLetter}～${milestone.endLetter}</p>
+        <p class="group-label">本組字母：${milestone.letters.join('、')}</p>
         <p>你已經學會 ${milestone.learnedCount} 個字母！</p>
         <button class="button button--large" type="button" data-action="accept-milestone">${progress.completedGame ? '查看完成成果' : '繼續下一組字母吧！'}</button>
       </div>

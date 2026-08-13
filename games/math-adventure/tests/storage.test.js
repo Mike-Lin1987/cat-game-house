@@ -12,15 +12,16 @@ function memoryStorage(initial = {}) {
 
 test('學習進度可保存、讀取並在重新整理後繼續', () => {
   const storage = memoryStorage();
-  const progress = Core.recordAnswer(Core.createDefaultProgress(), '001', true, 'adventure');
+  const initial = Core.createDefaultProgress({ seed: 4 });
+  const progress = Core.recordAnswer(initial, initial.currentQuestionId, true, 'adventure');
   assert.equal(Storage.saveProgress(storage, progress), true);
-  assert.equal(Storage.loadProgress(storage).currentQuestionId, '002');
+  assert.equal(Storage.loadProgress(storage).currentQuestionId, progress.currentQuestionId);
   assert.equal(Storage.loadProgress(storage).totalStars, 1);
 });
 
 test('損壞資料安全修復，清除功能只移除版本化 key', () => {
   const storage = memoryStorage({ [Storage.STORAGE_KEY]: '{broken' });
-  assert.equal(Storage.loadProgress(storage).currentQuestionId, '001');
+  assert.equal(Storage.loadProgress(storage).adventureDeck.length, 200);
   Storage.clearProgress(storage);
   assert.equal(storage.getItem(Storage.STORAGE_KEY), null);
 });

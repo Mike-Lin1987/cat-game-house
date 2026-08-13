@@ -1623,14 +1623,14 @@
       context.fillText('🐟  🐟  🐟  🐟  🐟', 790, 390);
       context.fillStyle = '#6f4a38';
       context.font = `800 42px ${FONT}`;
-      context.fillText('每 5 條解鎖新裝飾', 790, 478);
+      context.fillText('每 5 題完成一組並解鎖裝飾', 790, 478);
     } else {
       context.fillStyle = '#f1c15b';
       context.font = `900 128px ${FONT}`;
-      context.fillText('100', 340, 305);
+      context.fillText('500', 340, 305);
       context.fillStyle = '#6f4a38';
       context.font = `900 54px ${FONT}`;
-      context.fillText('完成 100 關', 340, 445);
+      context.fillText('500 題隨機不重複', 340, 445);
       drawZhuyinCat(815, 340, 1.45, 'happy');
       context.fillStyle = '#e36d61';
       context.font = `900 49px ${FONT}`;
@@ -1735,7 +1735,7 @@
     } else {
       context.fillStyle = '#4a2d26';
       context.font = `900 52px ${FONT}`;
-      context.fillText('完成 A～Z，打開字母圖鑑！', 640, 200);
+      context.fillText('隨機完成 A～Z，打開字母圖鑑！', 640, 200);
       const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
       [...alphabet].forEach((letter, index) => {
         const column = index % 13;

@@ -1,0 +1,213 @@
+{
+  "generatedAt": "2026-08-13T01:49:58.523Z",
+  "responsive": [
+    {
+      "origin": "source",
+      "game": "cat-zhuyin-treasure",
+      "viewport": 320,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 3,
+      "title": "貓咪注音尋寶隊｜遊戲小屋",
+      "url": "http://127.0.0.1:54441/games/cat-zhuyin-treasure/index.html"
+    },
+    {
+      "origin": "source",
+      "game": "abc-sound",
+      "viewport": 320,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 3,
+      "title": "ABC 發音小冒險｜遊戲小屋",
+      "url": "http://127.0.0.1:54441/games/abc-sound/index.html"
+    },
+    {
+      "origin": "source",
+      "game": "math-adventure",
+      "viewport": 320,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 8,
+      "loadedLocalVisualCount": 3,
+      "title": "一年級數學冒險｜遊戲小屋",
+      "url": "http://127.0.0.1:54441/games/math-adventure/index.html"
+    },
+    {
+      "origin": "source",
+      "game": "cat-zhuyin-treasure",
+      "viewport": 390,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 3,
+      "title": "貓咪注音尋寶隊｜遊戲小屋",
+      "url": "http://127.0.0.1:54441/games/cat-zhuyin-treasure/index.html"
+    },
+    {
+      "origin": "source",
+      "game": "abc-sound",
+      "viewport": 390,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 3,
+      "title": "ABC 發音小冒險｜遊戲小屋",
+      "url": "http://127.0.0.1:54441/games/abc-sound/index.html"
+    },
+    {
+      "origin": "source",
+      "game": "math-adventure",
+      "viewport": 390,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 1,
+      "loadedLocalVisualCount": 2,
+      "title": "一年級數學冒險｜遊戲小屋",
+      "url": "http://127.0.0.1:54441/games/math-adventure/index.html"
+    },
+    {
+      "origin": "build",
+      "game": "cat-zhuyin-treasure",
+      "viewport": 320,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 1,
+      "loadedLocalVisualCount": 2,
+      "title": "貓咪注音尋寶隊｜遊戲小屋",
+      "url": "http://127.0.0.1:50615/games/cat-zhuyin-treasure/index.html"
+    },
+    {
+      "origin": "build",
+      "game": "abc-sound",
+      "viewport": 320,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 3,
+      "title": "ABC 發音小冒險｜遊戲小屋",
+      "url": "http://127.0.0.1:50615/games/abc-sound/index.html"
+    },
+    {
+      "origin": "build",
+      "game": "math-adventure",
+      "viewport": 320,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 1,
+      "loadedLocalVisualCount": 2,
+      "title": "一年級數學冒險｜遊戲小屋",
+      "url": "http://127.0.0.1:50615/games/math-adventure/index.html"
+    },
+    {
+      "origin": "build",
+      "game": "cat-zhuyin-treasure",
+      "viewport": 390,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 3,
+      "title": "貓咪注音尋寶隊｜遊戲小屋",
+      "url": "http://127.0.0.1:50615/games/cat-zhuyin-treasure/index.html"
+    },
+    {
+      "origin": "build",
+      "game": "abc-sound",
+      "viewport": 390,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 3,
+      "title": "ABC 發音小冒險｜遊戲小屋",
+      "url": "http://127.0.0.1:50615/games/abc-sound/index.html"
+    },
+    {
+      "origin": "build",
+      "game": "math-adventure",
+      "viewport": 390,
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 1,
+      "loadedLocalVisualCount": 2,
+      "title": "一年級數學冒險｜遊戲小屋",
+      "url": "http://127.0.0.1:50615/games/math-adventure/index.html"
+    }
+  ],
+  "file": [
+    {
+      "game": "cat-zhuyin-treasure",
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 0,
+      "title": "貓咪注音尋寶隊｜遊戲小屋",
+      "url": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/random-learning-rounds/games/cat-zhuyin-treasure/index.html"
+    },
+    {
+      "game": "abc-sound",
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 0,
+      "title": "ABC 發音小冒險｜遊戲小屋",
+      "url": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/random-learning-rounds/games/abc-sound/index.html"
+    },
+    {
+      "game": "math-adventure",
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 1,
+      "loadedLocalVisualCount": 0,
+      "title": "一年級數學冒險｜遊戲小屋",
+      "url": "file:///C:/Users/linmi/GeminiCLI/%E9%81%8A%E6%88%B2/Puzzle%20Games-worktrees/random-learning-rounds/games/math-adventure/index.html"
+    }
+  ],
+  "offline": [
+    {
+      "game": "cat-zhuyin-treasure",
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 3,
+      "title": "貓咪注音尋寶隊｜遊戲小屋",
+      "url": "http://127.0.0.1:49677/games/cat-zhuyin-treasure/index.html"
+    },
+    {
+      "game": "abc-sound",
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 2,
+      "loadedLocalVisualCount": 3,
+      "title": "ABC 發音小冒險｜遊戲小屋",
+      "url": "http://127.0.0.1:49677/games/abc-sound/index.html"
+    },
+    {
+      "game": "math-adventure",
+      "appRootPresent": true,
+      "brokenImages": 0,
+      "horizontalOverflow": false,
+      "loadedImageCount": 8,
+      "loadedLocalVisualCount": 3,
+      "title": "一年級數學冒險｜遊戲小屋",
+      "url": "http://127.0.0.1:49677/games/math-adventure/index.html"
+    }
+  ]
+}

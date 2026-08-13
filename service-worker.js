@@ -7,17 +7,19 @@ importScripts(
   './games/cat-gomoku/js/config.js',
   './games/cat-gomoku/js/core.js',
   './games/cat-gomoku/js/storage.js',
+  './js/random-sequence.js',
   './js/game-catalog.js',
 );
 
 const CACHE_PREFIX = 'game-house';
-const CACHE_VERSION = 'v43';
+const CACHE_VERSION = 'v44';
 const CACHE_NAME = `${CACHE_PREFIX}:${CACHE_VERSION}`;
 const PORTAL_ASSETS = [
   './',
   './index.html',
   './portal.css',
   './manifest.webmanifest',
+  './js/random-sequence.js',
   './js/game-catalog.js',
   './js/progress-backup.js',
   './js/progress-ui.js',

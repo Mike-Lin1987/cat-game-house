@@ -66,31 +66,31 @@
     view = 'home';
     answerLocked = false;
     const actionLabel = progress.gameComplete
-      ? '再玩一次'
-      : progress.totalFish ? `繼續第 ${progress.currentLevelId} 關` : '開始尋寶';
+      ? '繼續隨機練習'
+      : progress.totalCorrectAnswers ? '繼續這組注音' : '開始五題尋寶';
     root.innerHTML = `<section class="paper">
       <div class="toolbar"><a class="back-link" href="${PORTAL_HREF}" data-portal-home>← 回遊戲小屋</a>${soundButton()}</div>
       <header class="title"><h1>貓咪注音尋寶隊</h1><p>看圖片、聽一聽，找出正確的注音！</p></header>
       <div class="home-layout">
         ${mascot('idle', false)}
         <button class="button button--large" type="button" data-action="start">${actionLabel}</button>
-        ${progress.totalFish ? '<button class="button button--ghost" type="button" data-action="reset">從第 1 關重新開始</button>' : ''}
+        ${progress.totalCorrectAnswers ? '<button class="button button--ghost" type="button" data-action="reset">清除進度重新開始</button>' : ''}
         <div class="stats" aria-label="遊戲進度">
-          <div><strong>${progress.completedLevelIds.length}</strong><span>已完成 / ${config.TOTAL_LEVELS}</span></div>
-          <div><strong>${progress.totalFish}</strong><span>小魚數量</span></div>
+          <div><strong>${progress.completedLevelIds.length}</strong><span>已學會 / ${config.TOTAL_LEVELS}</span></div>
+          <div><strong>${Math.floor(progress.totalCorrectAnswers / 5)}</strong><span>完成組數</span></div>
           <div><strong>${progress.unlockedCatStyles.length}</strong><span>貓咪 / ${core.CAT_STYLES.length}</span></div>
         </div>
         <section class="collection cat-collection"><h2>選擇探險貓</h2><div class="cat-style-grid">
           ${core.CAT_STYLES.map((style) => {
             const unlocked = progress.unlockedCatStyles.includes(style.id);
             const equipped = progress.equippedCatStyle === style.id;
-            return `<button class="cat-style-card${equipped ? ' is-equipped' : ''}" type="button" data-cat-style="${style.id}" ${unlocked ? '' : 'disabled'} aria-label="${unlocked ? `${equipped ? '目前使用' : '選擇'}${style.label}` : `${style.label}，完成第 ${style.unlockLevel} 關解鎖`}">
+            return `<button class="cat-style-card${equipped ? ' is-equipped' : ''}" type="button" data-cat-style="${style.id}" ${unlocked ? '' : 'disabled'} aria-label="${unlocked ? `${equipped ? '目前使用' : '選擇'}${style.label}` : `${style.label}，學會 ${style.unlockLevel} 題解鎖`}">
               ${unlocked ? `<img src="${style.assets.idle}" alt="">` : '<span class="lock" aria-hidden="true">🔒</span>'}
-              <strong>${style.label}</strong><span>${unlocked ? (equipped ? '使用中' : '可選擇') : `第 ${style.unlockLevel} 關`}</span>
+              <strong>${style.label}</strong><span>${unlocked ? (equipped ? '使用中' : '可選擇') : `學會 ${style.unlockLevel} 題`}</span>
             </button>`;
           }).join('')}
         </div></section>
-        <section class="collection"><h2>小裝飾</h2><p class="collection-note">前 100 關每 5 條魚解鎖一件，可套用到每隻貓咪。</p><div class="accessory-grid">
+        <section class="collection"><h2>小裝飾</h2><p class="collection-note">每完成一組 5 題解鎖一件，集滿 20 件後仍可繼續練習。</p><div class="accessory-grid">
           ${core.ACCESSORIES.map((item) => {
             const unlocked = progress.unlockedAccessories.includes(item.id);
             const equipped = progress.equippedAccessory === item.id;
@@ -104,11 +104,6 @@
   }
 
   function startGame() {
-    if (progress.gameComplete) {
-      const reset = core.createInitialProgress();
-      reset.soundEnabled = progress.soundEnabled;
-      if (!saveProgress(reset)) return;
-    }
     if (progress.pendingMilestones.length) {
       showMilestone();
       return;
@@ -125,16 +120,16 @@
 
   function renderGame(feedback, feedbackType) {
     const level = levels[progress.currentLevelId - 1];
-    const chapterPosition = ((level.id - 1) % 10) + 1;
+    const groupPosition = (progress.totalCorrectAnswers % 5) + 1;
     const visual = level.visual.type === 'image'
       ? `<img src="${level.visual.value}" alt="${level.visual.alt}">`
       : `<span class="emoji" role="img" aria-label="${level.visual.alt}">${level.visual.value}</span>`;
     root.innerHTML = `<section class="paper game-paper">
       <div class="game-status">
         <button class="icon-button" type="button" data-action="home" aria-label="回到遊戲首頁">⌂</button>
-        <div class="status-chip">第 ${level.id} 關</div>
-        <div class="status-chip progress-chip"><strong>${chapterPosition} / 10</strong><span class="progress-track"><span style="width:${chapterPosition * 10}%"></span></span></div>
-        <div class="status-chip" aria-label="小魚數量 ${progress.totalFish}">🐟 ${progress.totalFish}</div>
+        <div class="status-chip">本組 ${groupPosition} / 5</div>
+        <div class="status-chip progress-chip"><strong>已學會 ${progress.totalFish} / ${config.TOTAL_LEVELS}</strong><span class="progress-track"><span style="width:${groupPosition * 20}%"></span></span></div>
+        <div class="status-chip" aria-label="累積答對 ${progress.totalCorrectAnswers} 題">🐟 ${progress.totalCorrectAnswers}</div>
         ${soundButton()}
       </div>
       <div class="game-layout">
@@ -169,7 +164,7 @@
     }
 
     answerLocked = true;
-    const completed = core.completeLevel(progress, level.id, wrongAttempts);
+    const completed = core.completeQuestion(progress, level.id, wrongAttempts);
     if (!saveProgress(completed.progress)) {
       answerLocked = false;
       return;
@@ -199,12 +194,12 @@
     } else if (item.type === 'cat') {
       const style = core.CAT_STYLES.find((value) => value.id === item.catStyleId);
       content = `<div class="milestone-cat">${mascot('happy', false, style)}</div><h2>新夥伴加入！</h2><p>解鎖${style.label}，可以回首頁切換造型。</p>`;
-    } else if (item.type === 'chapter') {
-      content = `<div class="milestone-icon">⭐</div><h2>第 ${item.chapter} 章完成！</h2><p>這十關得到 ${item.stars} / 30 顆星。</p>`;
+    } else if (item.type === 'group') {
+      content = `<div class="milestone-icon">⭐</div><h2>第 ${item.groupNumber} 組完成！</h2><p>20 件裝飾已經全部收集完成，繼續隨機練習吧！</p>`;
     } else {
-      content = '<div class="milestone-icon">🏆</div><h2>500 關全破！</h2><p>你已經完成整趟注音尋寶旅程！</p>';
+      content = '<div class="milestone-icon">🏆</div><h2>500 題全部學會！</h2><p>你已經看過全部題目，接下來會開始新的隨機練習輪次。</p>';
     }
-    const label = item.type === 'complete' ? '回到遊戲首頁' : '繼續尋寶';
+    const label = item.type === 'complete' ? '回首頁看成果' : '繼續下一題';
     root.insertAdjacentHTML('beforeend', `<div class="milestone" role="dialog" aria-modal="true" aria-labelledby="milestone-title"><div class="milestone-card" id="milestone-title">${content}<button class="button" type="button" data-action="milestone">${label}</button></div></div>`);
     root.querySelector('[data-action="milestone"]').focus();
   }
@@ -279,7 +274,7 @@
       if (saveProgress({ ...progress, equippedAccessory })) renderHome();
     }
     if (target.dataset.action === 'reset'
-      && confirm('要清除注音尋寶進度，從第 1 關重新開始嗎？')) {
+      && confirm('要清除注音尋寶進度並重新洗牌嗎？')) {
       const reset = core.createInitialProgress();
       reset.soundEnabled = progress.soundEnabled;
       if (saveProgress(reset)) renderHome();

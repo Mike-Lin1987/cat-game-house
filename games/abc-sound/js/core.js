@@ -1,27 +1,18 @@
 (function (root, factory) {
-  const api = factory();
-  if (typeof module === 'object' && module.exports) module.exports = api;
-  else root.AbcSoundCore = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const LETTERS = Object.freeze('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
+  const randomSequence = typeof module === 'object' && module.exports
+    ? require('../../../js/random-sequence.js')
+    : root.CatRandomSequence;
+  const api = factory(randomSequence);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.AbcSoundCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (RandomSequence) {
+  'use strict';
 
-  function createDefaultProgress() {
-    return {
-      version: 1,
-      currentLevel: 1,
-      highestUnlockedLevel: 1,
-      completedLetters: [],
-      currentRunCompletedLetters: [],
-      totalStars: 0,
-      totalWrongAnswers: 0,
-      wrongAnswerCountByLetter: {},
-      soundEnabled: true,
-      completedGame: false,
-      pendingMilestone: null,
-    };
-  }
+  if (!RandomSequence) throw new Error('英文字母洗牌工具載入失敗');
+  const LETTERS = Object.freeze('ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''));
+  const MILESTONE_COUNTS = Object.freeze([5, 10, 15, 20, 26]);
 
   function finiteNonNegativeInteger(value, fallback = 0) {
     return Number.isFinite(value) && Number.isInteger(value) && value >= 0 ? value : fallback;
@@ -42,49 +33,103 @@
     return result;
   }
 
-  function sanitizeProgress(input) {
-    const source = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
-    const currentRunCompletedLetters = runPrefix(source.currentRunCompletedLetters);
-    const savedCompletedLetters = runPrefix(source.completedLetters);
-    const completedCount = Math.max(savedCompletedLetters.length, currentRunCompletedLetters.length);
-    const completedLetters = LETTERS.slice(0, completedCount);
-    const runComplete = currentRunCompletedLetters.length === 26;
-    const currentLevel = runComplete ? 26 : currentRunCompletedLetters.length + 1;
-    const furthestCompleted = completedLetters.reduce(
-      (highest, letter) => Math.max(highest, LETTERS.indexOf(letter) + 1),
-      0,
-    );
-    const highestUnlockedLevel = Math.min(26, Math.max(1, furthestCompleted + (furthestCompleted < 26 ? 1 : 0)));
+  function isLetterDeck(value) {
+    return Array.isArray(value)
+      && value.length === LETTERS.length
+      && value.every((letter) => LETTERS.includes(letter))
+      && new Set(value).size === LETTERS.length;
+  }
+
+  function createDefaultProgress(options = {}) {
+    const letterDeck = RandomSequence.shuffle(LETTERS, options);
+    return {
+      version: 2,
+      currentLevel: 1,
+      highestUnlockedLevel: 1,
+      currentLetter: letterDeck[0],
+      letterDeck,
+      deckIndex: 0,
+      completedLetters: [],
+      currentRunCompletedLetters: [],
+      totalStars: 0,
+      totalWrongAnswers: 0,
+      wrongAnswerCountByLetter: {},
+      soundEnabled: true,
+      completedGame: false,
+      pendingMilestone: null,
+    };
+  }
+
+  function repairDeck(source, currentRunCompletedLetters, options) {
+    const savedDeck = isLetterDeck(source.letterDeck) ? [...source.letterDeck] : null;
+    const savedIndex = Number.isInteger(source.deckIndex) ? source.deckIndex : currentRunCompletedLetters.length;
+    if (savedDeck
+      && savedIndex === currentRunCompletedLetters.length
+      && savedIndex >= 0
+      && savedIndex <= LETTERS.length
+      && savedDeck.slice(0, savedIndex).every(
+        (letter, index) => letter === currentRunCompletedLetters[index],
+      )) {
+      return { letterDeck: savedDeck, deckIndex: savedIndex };
+    }
+    const completed = new Set(currentRunCompletedLetters);
+    return {
+      letterDeck: [
+        ...currentRunCompletedLetters,
+        ...RandomSequence.shuffle(LETTERS.filter((letter) => !completed.has(letter)), options),
+      ],
+      deckIndex: currentRunCompletedLetters.length,
+    };
+  }
+
+  function sanitizeProgress(input, options = {}) {
+    if (!input || typeof input !== 'object' || Array.isArray(input) || input.version !== 2) {
+      return createDefaultProgress(options);
+    }
+    const source = input;
+    const rawRun = Array.isArray(source.currentRunCompletedLetters)
+      ? source.currentRunCompletedLetters.filter((letter) => LETTERS.includes(letter))
+      : [];
+    const currentRunCompletedLetters = [...new Set(rawRun)];
+    const repairedDeck = repairDeck(source, currentRunCompletedLetters, options);
+    const runComplete = repairedDeck.deckIndex === LETTERS.length;
+    const completedLetters = uniqueLetters([
+      ...(Array.isArray(source.completedLetters) ? source.completedLetters : []),
+      ...currentRunCompletedLetters,
+    ]);
     const wrongAnswerCountByLetter = {};
-    if (source.wrongAnswerCountByLetter && typeof source.wrongAnswerCountByLetter === 'object' && !Array.isArray(source.wrongAnswerCountByLetter)) {
+    if (source.wrongAnswerCountByLetter && typeof source.wrongAnswerCountByLetter === 'object'
+      && !Array.isArray(source.wrongAnswerCountByLetter)) {
       for (const letter of LETTERS) {
-        const value = source.wrongAnswerCountByLetter[letter];
-        if (finiteNonNegativeInteger(value) > 0) wrongAnswerCountByLetter[letter] = value;
+        const count = finiteNonNegativeInteger(source.wrongAnswerCountByLetter[letter]);
+        if (count > 0) wrongAnswerCountByLetter[letter] = count;
       }
     }
     const totalWrongAnswers = Object.values(wrongAnswerCountByLetter)
       .reduce((total, count) => total + count, 0);
-    const totalStars = Math.max(
-      completedLetters.length,
-      finiteNonNegativeInteger(source.totalStars),
-    );
-
-    let pendingMilestone = null;
-    const pending = source.pendingMilestone;
+    const totalStars = Math.max(completedLetters.length, finiteNonNegativeInteger(source.totalStars));
     const learnedCount = currentRunCompletedLetters.length;
-    const shouldHaveMilestone = [5, 10, 15, 20, 26].includes(learnedCount);
-    if (pending && typeof pending === 'object' && shouldHaveMilestone) {
-      const expectedStart = learnedCount === 26 ? 'U' : LETTERS[learnedCount - 5];
-      const expectedEnd = LETTERS[learnedCount - 1];
-      if (pending.startLetter === expectedStart && pending.endLetter === expectedEnd && pending.learnedCount === learnedCount) {
-        pendingMilestone = { startLetter: expectedStart, endLetter: expectedEnd, learnedCount };
-      }
-    }
+    const groupSize = learnedCount === 26 ? 6 : 5;
+    const expectedLetters = currentRunCompletedLetters.slice(Math.max(0, learnedCount - groupSize));
+    const pending = source.pendingMilestone;
+    const pendingMilestone = pending
+      && typeof pending === 'object'
+      && !Array.isArray(pending)
+      && MILESTONE_COUNTS.includes(learnedCount)
+      && pending.learnedCount === learnedCount
+      && Array.isArray(pending.letters)
+      && pending.letters.length === expectedLetters.length
+      && pending.letters.every((letter, index) => letter === expectedLetters[index])
+      ? { letters: expectedLetters, learnedCount }
+      : null;
 
     return {
-      version: 1,
-      currentLevel,
-      highestUnlockedLevel,
+      version: 2,
+      currentLevel: runComplete ? 26 : repairedDeck.deckIndex + 1,
+      highestUnlockedLevel: Math.min(26, Math.max(1, completedLetters.length + 1)),
+      currentLetter: runComplete ? null : repairedDeck.letterDeck[repairedDeck.deckIndex],
+      letterDeck: repairedDeck.letterDeck,
+      deckIndex: repairedDeck.deckIndex,
       completedLetters,
       currentRunCompletedLetters,
       totalStars,
@@ -96,6 +141,34 @@
     };
   }
 
+  function migrateV1(input, options = {}) {
+    const source = input && typeof input === 'object' && !Array.isArray(input) ? input : {};
+    const currentRunCompletedLetters = runPrefix(source.currentRunCompletedLetters);
+    const completedLetters = uniqueLetters([
+      ...runPrefix(source.completedLetters),
+      ...currentRunCompletedLetters,
+    ]);
+    const completed = new Set(currentRunCompletedLetters);
+    const letterDeck = [
+      ...currentRunCompletedLetters,
+      ...RandomSequence.shuffle(LETTERS.filter((letter) => !completed.has(letter)), options),
+    ];
+    const learnedCount = currentRunCompletedLetters.length;
+    const groupSize = learnedCount === 26 ? 6 : 5;
+    const pendingMilestone = source.pendingMilestone && MILESTONE_COUNTS.includes(learnedCount)
+      ? { letters: currentRunCompletedLetters.slice(learnedCount - groupSize), learnedCount }
+      : null;
+    return sanitizeProgress({
+      ...source,
+      version: 2,
+      completedLetters,
+      currentRunCompletedLetters,
+      letterDeck,
+      deckIndex: learnedCount,
+      pendingMilestone,
+    }, options);
+  }
+
   function validateAlphabetLevels(levels) {
     if (!Array.isArray(levels) || levels.length !== 26) return ['題庫必須剛好包含 26 個字母'];
     const errors = [];
@@ -103,7 +176,7 @@
     const letters = new Set();
     const words = new Set();
     for (const [index, level] of levels.entries()) {
-      const label = `第 ${index + 1} 關`;
+      const label = `第 ${index + 1} 題`;
       if (!level || typeof level !== 'object') {
         errors.push(`${label}資料無效`);
         continue;
@@ -114,7 +187,7 @@
       if (level.lowercase !== expectedLetter.toLowerCase()) errors.push(`${label}小寫字母不正確`);
       if (typeof level.word !== 'string' || !level.word.trim() || words.has(level.word)) errors.push(`${label}單字缺少或重複`);
       if (level.word && expectedLetter !== 'X' && level.word[0].toUpperCase() !== expectedLetter) errors.push(`${label}單字開頭與字母不符`);
-      if (expectedLetter === 'X' && level.word !== 'X-ray') errors.push('X 關必須使用 X-ray');
+      if (expectedLetter === 'X' && level.word !== 'X-ray') errors.push('X 題必須使用 X-ray');
       if (!level.meaningZh || !LETTERS.includes(level.distractorLetter) || level.distractorLetter === level.letter) errors.push(`${label}中文或干擾字母無效`);
       if (!level.image || level.image.type !== 'webp' || !/^\.\/assets\/words\/[a-z][a-z-]*\.webp$/.test(level.image.value) || !level.image.alt) errors.push(`${label}圖片資料不完整`);
       if (!level.letterSpeech || !level.wordSpeech || !level.sentenceSpeech) errors.push(`${label}語音文字不完整`);
@@ -143,40 +216,50 @@
     };
   }
 
-  function completeCurrentLevel(input, levelId) {
+  function completeCurrentLetter(input, letter) {
     const progress = sanitizeProgress(input);
-    if (!Number.isInteger(levelId) || levelId !== progress.currentLevel || progress.currentRunCompletedLetters.length >= levelId) return progress;
-    const letter = LETTERS[levelId - 1];
+    if (!LETTERS.includes(letter) || progress.completedGame || letter !== progress.currentLetter) return progress;
     const currentRunCompletedLetters = [...progress.currentRunCompletedLetters, letter];
     const completedLetters = uniqueLetters([...progress.completedLetters, letter]);
-    const completedGame = levelId === 26;
-    const needsMilestone = [5, 10, 15, 20, 26].includes(levelId);
+    const deckIndex = progress.deckIndex + 1;
+    const completedGame = deckIndex === LETTERS.length;
+    const needsMilestone = MILESTONE_COUNTS.includes(deckIndex);
     const groupSize = completedGame ? 6 : 5;
     return {
       ...progress,
-      currentLevel: completedGame ? 26 : levelId + 1,
-      highestUnlockedLevel: Math.max(progress.highestUnlockedLevel, completedGame ? 26 : levelId + 1),
+      currentLevel: completedGame ? 26 : deckIndex + 1,
+      highestUnlockedLevel: Math.min(26, Math.max(progress.highestUnlockedLevel, completedLetters.length + 1)),
+      currentLetter: completedGame ? null : progress.letterDeck[deckIndex],
+      deckIndex,
       completedLetters,
       currentRunCompletedLetters,
       totalStars: progress.totalStars + 1,
       completedGame,
       pendingMilestone: needsMilestone ? {
-        startLetter: LETTERS[levelId - groupSize],
-        endLetter: letter,
-        learnedCount: levelId,
+        letters: currentRunCompletedLetters.slice(deckIndex - groupSize),
+        learnedCount: deckIndex,
       } : null,
     };
+  }
+
+  function completeCurrentLevel(input, levelId) {
+    const letter = Number.isInteger(levelId) ? LETTERS[levelId - 1] : levelId;
+    return completeCurrentLetter(input, letter);
   }
 
   function consumeMilestone(input) {
     return { ...sanitizeProgress(input), pendingMilestone: null };
   }
 
-  function restartRun(input) {
-    const progress = sanitizeProgress(input);
+  function restartRun(input, options = {}) {
+    const progress = sanitizeProgress(input, options);
+    const letterDeck = RandomSequence.shuffle(LETTERS, options);
     return {
       ...progress,
       currentLevel: 1,
+      currentLetter: letterDeck[0],
+      letterDeck,
+      deckIndex: 0,
       currentRunCompletedLetters: [],
       completedGame: false,
       pendingMilestone: null,
@@ -200,9 +283,11 @@
   return Object.freeze({
     LETTERS,
     calculateMostMissedLetter,
+    completeCurrentLetter,
     completeCurrentLevel,
     consumeMilestone,
     createDefaultProgress,
+    migrateV1,
     recordWrongAnswer,
     restartRun,
     sanitizeProgress,

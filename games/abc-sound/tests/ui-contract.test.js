@@ -23,11 +23,12 @@ test('首頁、學習、挑戰、圖鑑、里程碑與完成畫面都有公開 U
   for (const phrase of [
     'ABC 發音小冒險', 'ABC Sound Adventure', '開始學習', '字母圖鑑', '清除所有進度',
     '聽字母', '聽單字', '開始挑戰', '找出正確的字母', '聽一聽', '再聽一次，試試看！',
-    '答對了！', '下一個字母', '先完成前面的字母吧！', '恭喜完成 ABC 發音小冒險！',
+    '答對了！', '下一個字母', '先在隨機挑戰中完成這個字母吧！', '恭喜完成 ABC 發音小冒險！',
     '自由複習', '再玩一次', '回到首頁',
   ]) assert.match(renderer, new RegExp(phrase));
   assert.match(renderer, /role="dialog"/);
   assert.match(renderer, /data-action="sound"/);
+  assert.match(renderer, /class="round-status">本輪/);
 });
 
 test('語音、鍵盤、答題鎖定與注音遊戲一致風格契約存在', () => {

@@ -94,7 +94,7 @@ test('入口與 Service Worker 依序執行五子棋 Config、Core、Storage 後
   const serviceWorkerDependencies = Array.from(
     read('service-worker.js').matchAll(/['"](\.\/[^'"]+\.js)['"]/g),
     (match) => match[1],
-  ).slice(0, 7);
+  ).slice(0, 8);
   const expected = [
     './js/packs.js',
     './games/cat-triple-match/js/config.js',
@@ -102,6 +102,7 @@ test('入口與 Service Worker 依序執行五子棋 Config、Core、Storage 後
     './games/cat-gomoku/js/config.js',
     './games/cat-gomoku/js/core.js',
     './games/cat-gomoku/js/storage.js',
+    './js/random-sequence.js',
     './js/game-catalog.js',
   ];
 
@@ -324,6 +325,6 @@ test('入口與遊戲返回連結避開 Sites 的 index.html 重新導向', () =
 
 test('功能更新會同步更新既有 PWA 離線快取', () => {
   const serviceWorker = read('service-worker.js');
-  assert.match(serviceWorker, /const CACHE_VERSION = 'v43';/);
+  assert.match(serviceWorker, /const CACHE_VERSION = 'v44';/);
   assert.match(serviceWorker, /cacheInChunks\(cache, OFFLINE_ASSETS\)/);
 });

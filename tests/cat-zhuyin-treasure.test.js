@@ -18,17 +18,18 @@ const {
   validateLevels,
 } = require('../games/cat-zhuyin-treasure/js/core.js');
 
-test('損壞的 v2 會回退有效 v1，且遷移寫入失敗不會丟失舊進度', () => {
+test('損壞的 v3 會回退有效 v1，且遷移寫入失敗不會丟失舊進度', () => {
   const legacy = {
     version: 1,
     completedLevelIds: Array.from({ length: 100 }, (_, index) => index + 1),
     levelStars: Object.fromEntries(Array.from({ length: 100 }, (_, index) => [String(index + 1), 3])),
     soundEnabled: false,
   };
-  for (const damagedV2 of ['{broken-json', JSON.stringify({ version: 1 })]) {
+  for (const damagedV3 of ['{broken-json', JSON.stringify({ version: 1 })]) {
     const storage = {
       getItem(key) {
-        return key === Config.STORAGE_KEY ? damagedV2 : JSON.stringify(legacy);
+        if (key === Config.STORAGE_KEY) return damagedV3;
+        return key === Config.ORIGINAL_STORAGE_KEY ? JSON.stringify(legacy) : null;
       },
       setItem() {
         throw new Error('quota exceeded');
@@ -36,16 +37,19 @@ test('損壞的 v2 會回退有效 v1，且遷移寫入失敗不會丟失舊進�
     };
 
     const migrated = loadStoredProgress(storage);
-    assert.equal(migrated.currentLevelId, 101);
+    assert.equal(migrated.version, 3);
+    assert.equal(migrated.deckIndex, 100);
+    assert.equal(migrated.completedLevelIds.includes(migrated.currentLevelId), false);
     assert.equal(migrated.totalFish, 100);
     assert.equal(migrated.soundEnabled, false);
   }
 });
 
-test('進度修復會去除重複里程碑並恢復固定顯示順序', () => {
+test('進度修復會去除重複里程碑並捨棄固定章節成果', () => {
   const completedLevelIds = Array.from({ length: 500 }, (_, index) => index + 1);
   const repaired = sanitizeProgress({
-    version: 2,
+    version: 3,
+    totalCorrectAnswers: 500,
     completedLevelIds,
     levelStars: Object.fromEntries(completedLevelIds.map((id) => [String(id), 3])),
     pendingMilestones: [
@@ -58,7 +62,6 @@ test('進度修復會去除重複里程碑並恢復固定顯示順序', () => {
 
   assert.deepEqual(repaired.pendingMilestones.map((item) => item.type), [
     'cat',
-    'chapter',
     'complete',
   ]);
 });
@@ -172,7 +175,7 @@ test('六種貓咪造型依每 100 關解鎖且保留 20 件小裝飾', () => {
   assert.equal(mascotHashes.size, 18);
 });
 
-test('v1 全破進度遷移到 v2 後從第 101 關繼續', () => {
+test('v1 全破進度遷移到 v3 後從未學過的題目繼續', () => {
   const legacy = {
     version: 1,
     currentLevelId: 100,
@@ -187,8 +190,9 @@ test('v1 全破進度遷移到 v2 後從第 101 關繼續', () => {
   };
 
   const migrated = sanitizeProgress(legacy);
-  assert.equal(migrated.version, 2);
-  assert.equal(migrated.currentLevelId, 101);
+  assert.equal(migrated.version, 3);
+  assert.equal(migrated.deckIndex, 100);
+  assert.equal(migrated.completedLevelIds.includes(migrated.currentLevelId), false);
   assert.equal(migrated.gameComplete, false);
   assert.equal(migrated.soundEnabled, false);
   assert.equal(migrated.equippedAccessory, ACCESSORIES[3].id);
@@ -197,7 +201,7 @@ test('v1 全破進度遷移到 v2 後從第 101 關繼續', () => {
   assert.deepEqual(migrated.pendingMilestones, []);
 });
 
-test('損壞進度修復為連續且有限的 v2 資料', () => {
+test('損壞進度修復為唯一且有限的 v3 資料', () => {
   const repaired = sanitizeProgress({
     version: 999,
     completedLevelIds: [1, 2, 4, 900, '3'],
@@ -208,66 +212,69 @@ test('損壞進度修復為連續且有限的 v2 資料', () => {
     soundEnabled: 'yes',
   });
 
-  assert.equal(repaired.version, 2);
-  assert.deepEqual(repaired.completedLevelIds, [1, 2]);
-  assert.equal(repaired.totalFish, 2);
+  assert.equal(repaired.version, 3);
+  assert.deepEqual(repaired.completedLevelIds, [1, 2, 4]);
+  assert.equal(repaired.totalFish, 3);
   assert.deepEqual(repaired.unlockedAccessories, []);
   assert.deepEqual(repaired.unlockedCatStyles, ['calico-explorer']);
   assert.equal(repaired.equippedCatStyle, 'calico-explorer');
   assert.equal(repaired.soundEnabled, true);
 });
 
-test('第 100 關里程碑依序為小裝飾、貓咪與章節', () => {
-  let progress = createInitialProgress();
-  for (let id = 1; id < 100; id += 1) {
-    progress = completeLevel(progress, id, 0).progress;
+test('第 100 個新題里程碑依序為小裝飾與貓咪', () => {
+  let progress = createInitialProgress({ seed: 123 });
+  for (let count = 1; count < 100; count += 1) {
+    progress = completeLevel(progress, progress.currentLevelId, 0).progress;
     progress.pendingMilestones = [];
   }
 
-  const completed = completeLevel(progress, 100, 1);
-  assert.deepEqual(completed.addedMilestones.map((item) => item.type), ['reward', 'cat', 'chapter']);
-  assert.equal(completed.progress.currentLevelId, 101);
-  assert.equal(completed.progress.levelStars['100'], 2);
+  const questionId = progress.currentLevelId;
+  const completed = completeLevel(progress, questionId, 1);
+  assert.deepEqual(completed.addedMilestones.map((item) => item.type), ['reward', 'cat']);
+  assert.equal(completed.progress.deckIndex, 100);
+  assert.equal(completed.progress.levelStars[String(questionId)], 2);
 
-  const repeated = completeLevel(completed.progress, 100, 0);
+  const repeated = completeLevel(completed.progress, questionId, 0);
   assert.equal(repeated.progress.totalFish, 100);
   assert.deepEqual(repeated.addedMilestones, []);
 });
 
-test('第 500 關依序解鎖貓咪、章節與全破且不再新增小裝飾', () => {
+test('第 500 個新題依序顯示練習組、貓咪與全破且不再新增小裝飾', () => {
   const completedLevelIds = Array.from({ length: 499 }, (_, index) => index + 1);
   const input = sanitizeProgress({
-    version: 2,
+    version: 3,
+    totalCorrectAnswers: 499,
     completedLevelIds,
     levelStars: Object.fromEntries(completedLevelIds.map((id) => [String(id), 3])),
     soundEnabled: true,
   });
 
-  const completed = completeLevel(input, 500, 0);
-  assert.deepEqual(completed.addedMilestones.map((item) => item.type), ['cat', 'chapter', 'complete']);
+  const completed = completeLevel(input, input.currentLevelId, 0, { seed: 456 });
+  assert.deepEqual(completed.addedMilestones.map((item) => item.type), ['group', 'cat', 'complete']);
   assert.equal(completed.progress.gameComplete, true);
-  assert.equal(completed.progress.currentLevelId, 500);
+  assert.equal(completed.progress.deckIndex, 0);
   assert.equal(completed.progress.unlockedAccessories.length, 20);
   assert.equal(completed.progress.unlockedCatStyles.length, 6);
 });
 
-test('第 200、300、400 關各只解鎖一隻新貓且不重複發獎', () => {
-  for (const levelId of [200, 300, 400]) {
-    const completedLevelIds = Array.from({ length: levelId - 1 }, (_, index) => index + 1);
+test('第 200、300、400 個新題各只解鎖一隻新貓且不重複發獎', () => {
+  for (const learnedCount of [200, 300, 400]) {
+    const completedLevelIds = Array.from({ length: learnedCount - 1 }, (_, index) => index + 1);
     const input = sanitizeProgress({
-      version: 2,
+      version: 3,
       completedLevelIds,
+      totalCorrectAnswers: learnedCount - 1,
       levelStars: Object.fromEntries(completedLevelIds.map((id) => [String(id), 3])),
     });
-    const completed = completeLevel(input, levelId, 0);
+    const completed = completeLevel(input, input.currentLevelId, 0);
 
-    assert.deepEqual(completed.addedMilestones.map((item) => item.type), ['cat', 'chapter']);
+    assert.deepEqual(completed.addedMilestones.map((item) => item.type), ['group', 'cat']);
     assert.equal(completed.progress.unlockedAccessories.length, 20);
     assert.equal(
       completed.progress.unlockedCatStyles.at(-1),
-      CAT_STYLES.find((style) => style.unlockLevel === levelId).id,
+      CAT_STYLES.find((style) => style.unlockLevel === learnedCount).id,
     );
-    assert.deepEqual(completeLevel(completed.progress, levelId, 0).addedMilestones, []);
+    assert.deepEqual(completeLevel(completed.progress, input.currentLevelId, 0).addedMilestones, []);
   }
 });
 
@@ -287,6 +294,6 @@ test('瀏覽器介面載入分段題庫、遷移舊進度並提供雙層衣櫃',
   assert.match(app, /core\.loadStoredProgress\(localStorage\)/);
   assert.match(app, /data-cat-style/);
   assert.match(app, /data-accessory/);
-  assert.match(app, /500 關全破/);
+  assert.match(app, /500 題全部學會/);
   assert.match(app, /utterance\.rate = 0\.82/);
 });

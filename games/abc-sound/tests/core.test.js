@@ -32,40 +32,41 @@ test('二選一包含唯一正解且可由亂數決定左右位置', () => {
 });
 
 test('答錯只記錄統計，答對只前進一次並加入星星', () => {
-  const initial = Core.createDefaultProgress();
-  const wrong = Core.recordWrongAnswer(initial, 'A');
+  const initial = Core.createDefaultProgress({ seed: 11 });
+  const firstLetter = initial.currentLetter;
+  const wrong = Core.recordWrongAnswer(initial, firstLetter);
   assert.equal(wrong.currentLevel, 1);
   assert.equal(wrong.totalWrongAnswers, 1);
-  assert.equal(wrong.wrongAnswerCountByLetter.A, 1);
+  assert.equal(wrong.wrongAnswerCountByLetter[firstLetter], 1);
 
-  const completed = Core.completeCurrentLevel(wrong, 1);
+  const completed = Core.completeCurrentLetter(wrong, firstLetter);
   assert.equal(completed.currentLevel, 2);
   assert.equal(completed.totalStars, 1);
-  assert.deepEqual(completed.completedLetters, ['A']);
-  assert.deepEqual(completed.currentRunCompletedLetters, ['A']);
+  assert.deepEqual(completed.completedLetters, [firstLetter]);
+  assert.deepEqual(completed.currentRunCompletedLetters, [firstLetter]);
 
-  assert.deepEqual(Core.completeCurrentLevel(completed, 1), completed);
+  assert.deepEqual(Core.completeCurrentLetter(completed, firstLetter), completed);
 });
 
 test('每五個字母建立一次里程碑，Z 後完成且可保留圖鑑再玩', () => {
-  let progress = Core.createDefaultProgress();
-  for (let id = 1; id <= 26; id += 1) {
-    progress = Core.completeCurrentLevel(progress, id);
-    if ([5, 10, 15, 20].includes(id)) {
+  let progress = Core.createDefaultProgress({ seed: 22 });
+  const deck = [...progress.letterDeck];
+  for (let count = 1; count <= 26; count += 1) {
+    progress = Core.completeCurrentLetter(progress, progress.currentLetter);
+    if ([5, 10, 15, 20].includes(count)) {
       assert.deepEqual(progress.pendingMilestone, {
-        startLetter: String.fromCharCode(64 + id - 4),
-        endLetter: String.fromCharCode(64 + id),
-        learnedCount: id,
+        letters: deck.slice(count - 5, count),
+        learnedCount: count,
       });
       progress = Core.consumeMilestone(progress);
     }
-    if (id === 25) assert.equal(progress.pendingMilestone, null);
+    if (count === 25) assert.equal(progress.pendingMilestone, null);
   }
   assert.equal(progress.completedGame, true);
   assert.equal(progress.completedLetters.length, 26);
-  assert.deepEqual(progress.pendingMilestone, { startLetter: 'U', endLetter: 'Z', learnedCount: 26 });
+  assert.deepEqual(progress.pendingMilestone, { letters: deck.slice(20), learnedCount: 26 });
 
-  const replay = Core.restartRun(progress);
+  const replay = Core.restartRun(progress, { seed: 23 });
   assert.equal(replay.currentLevel, 1);
   assert.equal(replay.completedGame, false);
   assert.deepEqual(replay.completedLetters, progress.completedLetters);
