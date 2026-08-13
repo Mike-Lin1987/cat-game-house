@@ -28,6 +28,7 @@ test('首頁、學習、挑戰、圖鑑、里程碑與完成畫面都有公開 U
   ]) assert.match(renderer, new RegExp(phrase));
   assert.match(renderer, /role="dialog"/);
   assert.match(renderer, /data-action="sound"/);
+  assert.match(renderer, /class="round-status">本輪/);
 });
 
 test('語音、鍵盤、答題鎖定與注音遊戲一致風格契約存在', () => {

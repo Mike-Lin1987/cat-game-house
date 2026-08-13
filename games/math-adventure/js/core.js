@@ -176,9 +176,11 @@
     const wrongQuestionIds = isCorrect
       ? progress.wrongQuestionIds
       : orderedKnownIds([...progress.wrongQuestionIds, questionId]);
-    const reviewedWrongIds = isCorrect && mode === 'wrong' && wrongQuestionIds.includes(questionId)
-      ? orderedKnownIds([...progress.reviewedWrongIds, questionId])
-      : progress.reviewedWrongIds;
+    const reviewedWrongIds = !isCorrect
+      ? orderedKnownIds(progress.reviewedWrongIds.filter((id) => id !== questionId))
+      : mode === 'wrong' && wrongQuestionIds.includes(questionId)
+        ? orderedKnownIds([...progress.reviewedWrongIds, questionId])
+        : progress.reviewedWrongIds;
     const previousAttempt = progress.attemptsById[questionId]
       || { attempts: 0, correctAttempts: 0, firstTryCorrect: false };
     const attemptsById = {
@@ -277,6 +279,8 @@
 
   function getStats(progressValue) {
     const progress = sanitizeProgress(progressValue);
+    const unresolvedWrongIds = progress.wrongQuestionIds
+      .filter((id) => !progress.reviewedWrongIds.includes(id));
     const attempts = Object.values(progress.attemptsById).reduce((sum, item) => sum + item.attempts, 0);
     const correctAttempts = Object.values(progress.attemptsById).reduce((sum, item) => sum + item.correctAttempts, 0);
     const firstTry = Object.values(progress.attemptsById).filter((item) => item.firstTryCorrect).length;
@@ -299,7 +303,7 @@
       firstTryAccuracy: attempts
         ? Math.round(firstTry / progress.completedQuestionIds.length * 100) || 0
         : 0,
-      wrongCount: progress.wrongQuestionIds.length,
+      wrongCount: unresolvedWrongIds.length,
       totalStars: progress.totalStars,
       units,
     };

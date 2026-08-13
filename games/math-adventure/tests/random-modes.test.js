@@ -62,6 +62,20 @@ test('數學答案選項以 seed 洗牌且正解保持唯一', () => {
   assert.equal(first.filter((option) => option === question.correctAnswer).length, 1);
 });
 
+test('已訂正錯題再次答錯時會重新回到尚未訂正題袋', () => {
+  let progress = Core.createDefaultProgress({ seed: 66 });
+  progress = Core.recordAnswer(progress, '001', false, 'unit');
+  assert.deepEqual(Core.createQuestionSequence('wrong', progress, { seed: 1 }), ['001']);
+
+  progress = Core.recordAnswer(progress, '001', true, 'wrong');
+  assert.deepEqual(Core.createQuestionSequence('wrong', progress, { seed: 1 }), []);
+  assert.equal(Core.getStats(progress).wrongCount, 0);
+
+  progress = Core.recordAnswer(progress, '001', false, 'unit');
+  assert.deepEqual(Core.createQuestionSequence('wrong', progress, { seed: 1 }), ['001']);
+  assert.equal(Core.getStats(progress).wrongCount, 1);
+});
+
 test('數學單元徽章由完成集合變化觸發而非題號順序', () => {
   const unit = Questions.UNITS[0];
   const ids = Questions.QUESTIONS.filter((question) => question.unitId === unit.id).map((question) => question.id);

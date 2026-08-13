@@ -103,6 +103,8 @@ button:disabled { cursor: default; }
 .stats div + div { border-left: 2px dashed var(--line); }
 .stats strong { display: block; color: var(--coral-dark); font-size: 1.7rem; }
 .stats span { color: var(--muted); font-size: .84rem; font-weight: 800; }
+.round-status { margin: 10px auto 0; color: var(--coral-dark); font-weight: 900; }
+.round-status strong { font-size: 1.15em; }
 
 .game-paper { display: grid; grid-template-rows: auto 1fr; }
 .game-status { max-width: 760px; width: 100%; margin: 0 auto 12px; }

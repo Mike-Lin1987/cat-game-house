@@ -40,6 +40,22 @@ test('注音備份拒絕重排或重複的里程碑佇列', () => {
     ...valid,
     pendingMilestones: [valid.pendingMilestones[0], valid.pendingMilestones[0]],
   }), false);
+  assert.equal(zhuyin.validateBackup({
+    ...valid,
+    totalCorrectAnswers: 505,
+    pendingMilestones: [{ type: 'group', groupNumber: 100, collectionComplete: true }],
+  }), false);
+});
+
+test('新版學習進度備份拒絕不一致的洗牌游標與總獎盃', () => {
+  const zhuyin = CAT_GAME_CATALOG.find((game) => game.id === 'cat-zhuyin-treasure');
+  const zhuyinProgress = ZhuyinCore.createInitialProgress({ seed: 12 });
+  assert.equal(zhuyin.validateBackup({ ...zhuyinProgress, deckIndex: 1 }), false);
+
+  const math = CAT_GAME_CATALOG.find((game) => game.id === 'math-adventure');
+  const MathCore = require('../games/math-adventure/js/core.js');
+  const mathProgress = MathCore.createDefaultProgress({ seed: 12 });
+  assert.equal(math.validateBackup({ ...mathProgress, hasTrophy: true }), false);
 });
 
 test('遊戲 catalog 提供穩定、唯一且完整的本機遊戲資料', () => {
@@ -335,6 +351,21 @@ test('注音遊戲 catalog 可驗證 v3 並將舊 100 題進度遷移到隨機�
   assert.deepEqual(migrated.unlockedCatStyles, ['calico-explorer', 'forest-scholar']);
   assert.deepEqual(migrated.pendingMilestones, []);
   assert.equal(zhuyin.validateBackup(migrated), true);
+
+  const legacyV2 = {
+    ...legacy,
+    version: 2,
+    currentLevelId: 101,
+    gameComplete: false,
+    unlockedCatStyles: ['calico-explorer', 'forest-scholar'],
+    equippedCatStyle: 'forest-scholar',
+    pendingMilestones: [],
+  };
+  assert.equal(zhuyin.validateBackup(legacyV2), true);
+  assert.equal(
+    zhuyin.migrateBackupData('cat-zhuyin-treasure:v2', legacyV2).equippedCatStyle,
+    'forest-scholar',
+  );
 });
 
 test('首頁十款非注音遊戲使用本機 Image Gen WebP 封面', () => {

@@ -48,6 +48,7 @@
         <p class="eyebrow">ABC Sound Adventure</p>
         <h1>ABC 發音小冒險</h1>
         <p>看圖片、聽單字，找出正確的英文字母！</p>
+        <p class="round-status">本輪 <strong>${progress.completedGame ? 26 : progress.deckIndex + 1} / 26</strong></p>
       </header>
       <div class="home-layout">
         ${mascotMarkup('idle')}

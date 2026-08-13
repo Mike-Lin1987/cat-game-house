@@ -85,6 +85,11 @@
         || data.totalFish !== data.completedLevelIds.length
         || data.gameComplete !== (data.completedLevelIds.length === zhuyinConfig.TOTAL_LEVELS)
         || typeof data.soundEnabled !== 'boolean') return false;
+      const completedIds = new Set(data.completedLevelIds);
+      if (data.completedLevelIds.length < zhuyinConfig.TOTAL_LEVELS
+        && (data.deckIndex !== data.completedLevelIds.length
+          || data.questionDeck.slice(0, data.deckIndex).some((id) => !completedIds.has(id))
+          || data.questionDeck.slice(data.deckIndex).some((id) => completedIds.has(id)))) return false;
       const expectedAccessories = zhuyinAccessoryIds.slice(
         0,
         Math.min(zhuyinAccessoryIds.length, Math.floor(data.totalCorrectAnswers / 5)),
@@ -110,8 +115,18 @@
           if (!item || typeof item !== 'object' || Array.isArray(item)) return false;
           const order = { reward: 0, group: 0, cat: 1, complete: 2 };
           if (!(item.type in order) || (index > 0 && order[item.type] <= order[items[index - 1].type])) return false;
-          if (item.type === 'reward') return expectedAccessories.includes(item.accessoryId) && Number.isInteger(item.groupNumber);
-          if (item.type === 'group') return item.collectionComplete === true && Number.isInteger(item.groupNumber);
+          const expectedGroupNumber = Math.floor(data.totalCorrectAnswers / 5);
+          if (item.type === 'reward') {
+            return item.groupNumber === expectedGroupNumber
+              && expectedGroupNumber >= 1
+              && expectedGroupNumber <= zhuyinAccessoryIds.length
+              && item.accessoryId === zhuyinAccessoryIds[expectedGroupNumber - 1];
+          }
+          if (item.type === 'group') {
+            return item.collectionComplete === true
+              && item.groupNumber === expectedGroupNumber
+              && expectedGroupNumber > zhuyinAccessoryIds.length;
+          }
           if (item.type === 'cat') return expectedCats.includes(item.catStyleId) && item.learnedCount === data.totalFish;
           return item.type === 'complete' && data.gameComplete;
         });
@@ -217,7 +232,9 @@
       questionDeck,
       deckIndex: totalFish >= zhuyinConfig.TOTAL_LEVELS ? 0 : totalFish,
       unlockedCatStyles,
-      equippedCatStyle: zhuyinCatStyleIds[0],
+      equippedCatStyle: unlockedCatStyles.includes(data.equippedCatStyle)
+        ? data.equippedCatStyle
+        : zhuyinCatStyleIds[0],
       gameComplete: totalFish === zhuyinConfig.TOTAL_LEVELS,
       pendingMilestones: [],
     };
@@ -340,7 +357,7 @@
       && Number.isInteger(data.streak) && data.streak >= 0
       && Array.isArray(data.badges) && data.badges.every((id) => Number.isInteger(id) && id >= 1 && id <= 9)
       && new Set(data.badges).size === data.badges.length
-      && typeof data.hasTrophy === 'boolean'
+      && data.hasTrophy === (data.completedQuestionIds.length === 200)
       && typeof data.soundEnabled === 'boolean'
       && (data.lastPlayedAt === null || typeof data.lastPlayedAt === 'string');
   }
